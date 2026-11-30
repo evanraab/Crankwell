@@ -133,6 +133,9 @@ function PlayerCollision:moveAndCollide()
             end
         elseif other:isa(KeyDoor) then
             other:tryUnlock(player)
+        elseif other:isa(PushBlock) and collision.normal.x ~= 0 and wasGrounded then
+            -- normal points away from the block, so push the opposite way
+            other:push(-collision.normal.x)
         elseif other:isa(Switch) and collision.normal.y == -1 then
             other:onJumpedOn(player)
             self:bouncePlayer()

@@ -72,6 +72,7 @@ local entitySpawners <const> = {
     FireTrap = function(x, y, e) FireTrap(x, y, e) end,
     RetractingSpike = function(x, y, e) RetractingSpike(x, y, e) end,
     Chest = function(x, y, e) Chest(x, y, e) end,
+    PushBlock = function(x, y, e) PushBlock(x, y, e) end,
 }
 
 ---@class GameScene
@@ -191,6 +192,17 @@ function GameScene:loadLevel(level_name)
 
 end
 
+-- Puts a level's push blocks back at their spawn points, so a room's puzzle is
+-- fresh every time the player comes back to it. Called when the player leaves it;
+-- unloaded levels respawn their blocks anyway.
+function GameScene:resetPushBlocks(level_name)
+    for _, s in ipairs(self.loadedLevels[level_name] or {}) do
+        if s:isa(PushBlock) then
+            s:resetPosition()
+        end
+    end
+end
+
 function GameScene:unloadLevel(level_name)
     local sprites = self.loadedLevels[level_name]
     if not sprites then return end
@@ -209,6 +221,7 @@ function GameScene:setActiveLevel(level_name, loadNow)
       local previous = self.level_name
     if previous and previous ~= level_name then
         self:removeEnemies(previous)
+        self:resetPushBlocks(previous)
     end
     self.level_name = level_name
     self.levelRect = ldtk.get_rect(level_name)
@@ -384,6 +397,7 @@ function GameScene:resetPlayer()
     TriggeredPlatform.resetAll()
     TimedPlatform.resetAll() -- also restores Crumbling and Bounce platforms
     RetractingSpike.resetAll()
+    PushBlock.resetAll()
     self.player:moveTo(x, y)
 end
 
