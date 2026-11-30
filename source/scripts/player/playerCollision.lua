@@ -4,6 +4,11 @@ local BOUNCE_VELOCITY <const> = -6
 local STOMP_GRACE_FRAMES <const> = 6
 local LANDING_GRACE_PIXELS <const> = 6
 
+-- player.y to the bottom edge of the collide rect (32x32 sprite, centred, rect 6,8,19,23)
+local FEET_OFFSET <const> = 15
+-- how far above the feet a wall's top can be and still be walked onto from a slope
+local SLOPE_STEP <const> = 11
+
 -- default bounce values
 local DEFAULT_BOUNCE <const> = {
     velocity = BOUNCE_VELOCITY,
@@ -17,6 +22,8 @@ class('PlayerCollision').extends()
 function PlayerCollision:init(player)
     self.player = player
     self.stompGrace = 0
+    self.onSlope = false
+    self.feetBeforeMove = 0
 end
 
 function PlayerCollision:getResponse(other)
@@ -33,7 +40,59 @@ function PlayerCollision:getResponse(other)
         return gfx.sprite.kCollisionTypeOverlap
     end
 
+    if self:isSlopeStep(other) then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
+
     return gfx.sprite.kCollisionTypeSlide
+end
+
+-- Walking up a slope, the hitbox's uphill side reaches the block at the top of the slope
+-- while the feet are still lower than that block's top. Let the player pass into a wall
+-- whose top is just above their feet; snapToSlopes then lifts them onto it. Anything
+-- taller still blocks, because the part above the step is its own wall rect.
+function PlayerCollision:isSlopeStep(other)
+    if not (self.onSlope and other.isWall) then return false end
+    local _, spriteY = other:getBounds()
+    local _, rectY = other:getCollideBounds()
+    local top = spriteY + rectY
+    return top < self.feetBeforeMove and top >= self.feetBeforeMove - SLOPE_STEP
+end
+
+-- Slope tiles have no wall sprite, so after moving, put the player's feet on the
+-- diagonal: lift them when they've sunk into a slope (walking uphill or landing) and
+-- pull them down when they were grounded and the slope drops away (walking downhill),
+-- so they don't hop down it. Solid cells count only right after being on a slope, to
+-- finish a step onto the block at the top or the flat ground at the bottom.
+function PlayerCollision:snapToSlopes(wasGrounded)
+    local player = self.player
+    local wasOnSlope = self.onSlope
+    self.onSlope = false
+
+    -- rising (jumping, bouncing): leave the slope alone
+    if player.yVelocity < 0 then return end
+
+    local feet = player.y + FEET_OFFSET
+    local surface, kind = Slopes.surfaceBelow(player.x, feet)
+    if not surface then return end
+
+    local onSlopeCell = Slopes.isSlope(kind)
+    if not (onSlopeCell or wasOnSlope) then return end
+
+    local gap = surface - feet -- > 0: ground is below the feet, < 0: feet are inside it
+    local speedX = math.abs(player.xVelocity)
+    if gap < 0 then
+        -- deeper than this means we came in from the side, not from above or along it
+        if -gap > player.yVelocity + speedX + 2 then return end
+    elseif gap > 0 then
+        if not wasGrounded or gap > speedX + 2 then return end
+    end
+
+    player:moveTo(player.x, surface - FEET_OFFSET)
+    player.yVelocity = 0
+    player.touchingGround = true
+    player.doubleJumpAvailable = true
+    self.onSlope = onSlopeCell
 end
 
 -- Moves the player by its velocity and applies the results of any collisions
@@ -43,6 +102,8 @@ function PlayerCollision:moveAndCollide()
     if self.stompGrace > 0 then self.stompGrace -= 1 end
 
     local player = self.player
+    local wasGrounded = player.grounded
+    self.feetBeforeMove = player.y + FEET_OFFSET
     local _, _, collisions, length = player:moveWithCollisions(player.x + player.xVelocity, player.y + player.yVelocity)
 
     player.touchingGround = false
@@ -101,6 +162,7 @@ function PlayerCollision:moveAndCollide()
         end
     end
 
+    self:snapToSlopes(wasGrounded)
     player.grounded = player.touchingGround
 
     if died then

@@ -61,6 +61,7 @@ local _level_names = {} -- uids to name
 local _level_rects = {}
 local _tilesets = {}
 local _imageTables = {}
+local _intgrid_names = {} -- layer def uid -> { [value] = identifier }
 
 local _use_external_files = false
 local _use_lua_levels = false
@@ -198,6 +199,17 @@ function LDtk.load( ldtk_file, use_lua_levels )
 			tileset.tileIDs_flipped_empty[ enum_def.enumValueId ] = tileIDs_flipped_empty
 		end
 
+	end
+
+	-- IntGrid value names per layer, so levels can expose e.g. "SlopeUR" instead of a raw number
+	for layer_def_index, layer_def in ipairs(data.defs.layers) do
+		if layer_def.intGridValues and #layer_def.intGridValues>0 then
+			local names = {}
+			for value_index, value_def in ipairs(layer_def.intGridValues) do
+				names[ value_def.value ] = value_def.identifier
+			end
+			_intgrid_names[ layer_def.uid ] = names
+		end
 	end
 
 	-- we list the level names (the complete list needs to be ready before calling LDtk.load_level())
@@ -405,6 +417,17 @@ function LDtk.get_empty_tileIDs( level_name, tileset_enum_value, layer_name )
 	end
 
 	return tileset.tileIDs_empty[ tileset_enum_value ]
+end
+
+-- return an IntGrid layer: .intgrid (values row by row, 0 = empty), .intgrid_width (cells),
+-- .intgrid_names ({ [value] = identifier }), .grid_size and .rect (world pixels)
+function LDtk.get_intgrid_layer( level_name, layer_name )
+	local level = _levels[level_name]
+	if not level then return end
+
+	local layer = level.layers[ layer_name ]
+	if not layer or not layer.intgrid then return end
+	return layer
 end
 
 -- return all layers from a level
@@ -622,6 +645,13 @@ function _.process_level_data( level_data )
 			layer.tileset_file = _.convert_relative_folder( layer_data.__tilesetRelPath )
 		end
 		layer.has_flipped_tiles = false
+
+		-- keep IntGrid values (row by row, 0 = empty) and their names
+		if layer_data.intGridCsv and #layer_data.intGridCsv>0 then
+			layer.intgrid = layer_data.intGridCsv
+			layer.intgrid_width = layer_data.__cWid
+			layer.intgrid_names = _intgrid_names[ layer_data.layerDefUid ]
+		end
 
 		-- handle tiles
 		local tiles_data = layer_data.gridTiles

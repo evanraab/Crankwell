@@ -138,7 +138,11 @@ function GameScene:addTileLayers(level_name, offsetX, offsetY)
 
                 local emptyTiles = ldtk.get_empty_tileIDs(level_name, "Solid", layer_name)
                 if emptyTiles then
-                    gfx.sprite.addWallSprites(tilemap, emptyTiles, offsetX, offsetY)
+                    local walls = gfx.sprite.addWallSprites(tilemap, emptyTiles, offsetX, offsetY)
+                    -- marked so slope code can tell level walls from other solid sprites
+                    for _, wall in ipairs(walls or {}) do
+                        wall.isWall = true
+                    end
                 end
             end
         end
@@ -171,6 +175,7 @@ function GameScene:loadLevel(level_name)
     end
 
     self:addTileLayers(level_name, rect.x, rect.y)
+    Slopes.addLevel(level_name)
     self:spawnEntities(level_name, rect, false)   -- non-enemies
 
     local sprites = {}
@@ -193,6 +198,7 @@ function GameScene:unloadLevel(level_name)
         s:remove()
     end
     self.loadedLevels[level_name] = nil
+    Slopes.removeLevel(level_name)
     self:removeEnemies(level_name)
 end
 
