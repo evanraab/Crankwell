@@ -9,13 +9,7 @@ local GRAVITY <const> = 0.5
 local MAX_FALL <const> = 8
 
 -- placeholder art: black square with a white inset border
-local blockImage <const> = gfx.image.new(SIZE, SIZE)
-gfx.pushContext(blockImage)
-    gfx.setColor(gfx.kColorBlack)
-    gfx.fillRect(0, 0, SIZE, SIZE)
-    gfx.setColor(gfx.kColorWhite)
-    gfx.drawRect(3, 3, SIZE - 6, SIZE - 6)
-gfx.popContext()
+local blockImage <const> = gfx.image.new("images/blocks/push-block")
 
 -- weak keys so removed blocks (unloaded levels) get collected
 local instances = setmetatable({}, { __mode = "k" })
