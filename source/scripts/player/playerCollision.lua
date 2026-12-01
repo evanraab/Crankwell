@@ -8,6 +8,8 @@ local LANDING_GRACE_PIXELS <const> = 6
 local FEET_OFFSET <const> = 15
 -- how far above the feet a wall's top can be and still be walked onto from a slope
 local SLOPE_STEP <const> = 11
+-- how close (px) a solid's top must be to the feet for a side hit to count as a floor seam
+local SEAM_TOLERANCE <const> = 1
 
 -- default bounce values
 local DEFAULT_BOUNCE <const> = {
@@ -59,6 +61,34 @@ function PlayerCollision:isSlopeStep(other)
     return top < self.feetBeforeMove and top >= self.feetBeforeMove - SLOPE_STEP
 end
 
+-- Walking along a floor made of separate sprites (e.g. level walls then breakable blocks),
+-- the player can reach a seam with their side exactly touching the next sprite's edge. The
+-- step down from gravity then hits that sprite's top corner, and moveWithCollisions may
+-- resolve it as a side hit, stopping the player every frame. A side hit on a solid whose
+-- top is level with the grounded player's feet is such a seam, not a wall.
+function PlayerCollision:isSeamSnag(collision, wasGrounded)
+    if not wasGrounded or collision.type ~= gfx.sprite.kCollisionTypeSlide then return false end
+    if collision.normal.x == 0 or self.player.yVelocity < 0 then return false end
+    local _, spriteY = collision.other:getBounds()
+    local _, rectY = collision.other:getCollideBounds()
+    local top = spriteY + rectY
+    return math.abs(top - self.feetBeforeMove) <= SEAM_TOLERANCE
+end
+
+-- Returns the collisions without seam snags, their count, and whether any were dropped.
+function PlayerCollision:dropSeamSnags(collisions, length, wasGrounded)
+    local kept, keptLength, snagged = {}, 0, false
+    for i = 1, length do
+        if self:isSeamSnag(collisions[i], wasGrounded) then
+            snagged = true
+        else
+            keptLength += 1
+            kept[keptLength] = collisions[i]
+        end
+    end
+    return kept, keptLength, snagged
+end
+
 -- Slope tiles have no wall sprite, so after moving, put the player's feet on the
 -- diagonal: lift them when they've sunk into a slope (walking uphill or landing) and
 -- pull them down when they were grounded and the slope drops away (walking downhill),
@@ -104,7 +134,17 @@ function PlayerCollision:moveAndCollide()
     local player = self.player
     local wasGrounded = player.grounded
     self.feetBeforeMove = player.y + FEET_OFFSET
-    local _, _, collisions, length = player:moveWithCollisions(player.x + player.xVelocity, player.y + player.yVelocity)
+    local goalX = player.x + player.xVelocity
+    local _, _, collisions, length = player:moveWithCollisions(goalX, player.y + player.yVelocity)
+    local snagged
+    collisions, length, snagged = self:dropSeamSnags(collisions, length, wasGrounded)
+    if snagged then
+        -- redo the horizontal part of the move along the surface
+        local _, _, more, moreLength = player:moveWithCollisions(goalX, player.y)
+        more, moreLength = self:dropSeamSnags(more, moreLength, wasGrounded)
+        for i = 1, moreLength do collisions[length + i] = more[i] end
+        length += moreLength
+    end
 
     player.touchingGround = false
     player.touchingCeiling = false
@@ -165,6 +205,12 @@ function PlayerCollision:moveAndCollide()
                 other:breakBlock() 
             end
         end
+    end
+
+    -- a snag only happens while standing on the seam, so the player is still grounded
+    if snagged then
+        player.touchingGround = true
+        player.doubleJumpAvailable = true
     end
 
     self:snapToSlopes(wasGrounded)
