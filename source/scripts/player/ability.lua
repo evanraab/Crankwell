@@ -11,6 +11,8 @@ end
 function Ability:onPickUp(player)
     if self.abilityName == "DoubleJump" then
         player.doubleJumpAbility = true
+    elseif self.abilityName == "Slam" then
+        player:unlockSlam()
     end
 end
 

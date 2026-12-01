@@ -120,9 +120,29 @@ function Player:init(x, y, gameManager)
 
     -- Abilities
     self.doubleJumpAbility = false
-    
+    self.slamAbility = DEBUG_START_WITH_SLAM == true
+    self:addSlamDebugMenuItem()
+
     -- Double Jump
     self.doubleJumpAvailable = true
+end
+
+-- Pause-menu checkmark to unlock/lock slam while testing. It stays in sync with pickups.
+function Player:addSlamDebugMenuItem()
+    local menu = pd.getSystemMenu()
+    if self.slamMenuItem then
+        menu:removeMenuItem(self.slamMenuItem)
+    end
+    self.slamMenuItem = menu:addCheckmarkMenuItem("slam", self.slamAbility, function(value)
+        self.slamAbility = value
+    end)
+end
+
+function Player:unlockSlam()
+    self.slamAbility = true
+    if self.slamMenuItem then
+        self.slamMenuItem:setValue(true)
+    end
 end
 
 function Player:collisionResponse(other)

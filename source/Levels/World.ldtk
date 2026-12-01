@@ -3700,7 +3700,7 @@
 		}
 	], "enums": [
 		{ "identifier": "TileEnum", "uid": 2, "values": [{ "id": "Solid", "tileRect": null, "color": 12470831 }], "iconTilesetUid": 1, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
-		{ "identifier": "Abilities", "uid": 36, "values": [{ "id": "DoubleJump", "tileRect": null, "color": 12470831 }], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
+		{ "identifier": "Abilities", "uid": 36, "values": [{ "id": "DoubleJump", "tileRect": null, "color": 12470831 }, { "id": "Slam", "tileRect": null, "color": 14971212 }], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "Keys", "uid": 75, "values": [ { "id": "DoorKey", "tileRect": null, "color": 12470831 }, { "id": "BossKey", "tileRect": null, "color": 14120515 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "Switches", "uid": 85, "values": [
 			{ "id": "DoorSwitch", "tileRect": null, "color": 12470831 },

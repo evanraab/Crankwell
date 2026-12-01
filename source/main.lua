@@ -1,3 +1,7 @@
+-- Testing toggles. Flip to false to play the real progression where the ability
+-- must be picked up first. Slam can also be toggled live from the system menu.
+DEBUG_START_WITH_SLAM = true
+
 import "CoreLibs/graphics"
 import "CoreLibs/object"
 import "CoreLibs/timer"

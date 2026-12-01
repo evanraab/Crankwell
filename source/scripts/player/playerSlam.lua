@@ -54,6 +54,10 @@ function PlayerSlam:updateSlam(player, flutter)
     self:updateBreakableHint()
 
     if not self.slamPhase then
+        if not player.slamAbility then
+            return
+        end
+
         -- self.fluttering still holds last frame's value here (updateFlutterState runs later)
         if flutter.fluttering then
             self.slamFlutterGraceTimer = SLAM_FLUTTER_GRACE_FRAMES
@@ -158,7 +162,7 @@ function PlayerSlam:updateBreakableHint()
     local targets = nil
 
     local airborne = (not player.grounded) and (not player.touchingGround)
-    if airborne and self.slamPhase ~= "drop" then
+    if player.slamAbility and airborne and self.slamPhase ~= "drop" then
         local distance, breakables = self:probeGround()
         if distance >= SLAM_MIN_DISTANCE and #breakables > 0 then
             targets = self:getHintTargets(breakables)
