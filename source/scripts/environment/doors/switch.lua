@@ -32,6 +32,11 @@ function Switch:init(x, y, entity)
 end
 
 function Switch:onJumpedOn(player)
+    self:activate()
+    return true
+end
+
+function Switch:activate()
     self.fields.activated = true
     if self.switchId ~= nil then
         for _, s in ipairs(gfx.sprite.getAllSprites()) do

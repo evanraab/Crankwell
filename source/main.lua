@@ -44,6 +44,7 @@ import "scripts/environment/doors/keyDoor"
 import "scripts/environment/doors/switchDoor"
 import "scripts/environment/doors/warpDoor"
 import "scripts/environment/doors/switch"
+import "scripts/environment/doors/slamSwitch"
 
 import "scripts/inventory/inventory"
 import "scripts/inventory/collectible"
