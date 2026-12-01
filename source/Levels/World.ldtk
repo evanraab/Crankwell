@@ -3700,7 +3700,7 @@
 		}
 	], "enums": [
 		{ "identifier": "TileEnum", "uid": 2, "values": [{ "id": "Solid", "tileRect": null, "color": 12470831 }], "iconTilesetUid": 1, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
-		{ "identifier": "Abilities", "uid": 36, "values": [{ "id": "DoubleJump", "tileRect": null, "color": 12470831 }, { "id": "Slam", "tileRect": null, "color": 14971212 }], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
+		{ "identifier": "Abilities", "uid": 36, "values": [ { "id": "DoubleJump", "tileRect": null, "color": 12470831 }, { "id": "Slam", "tileRect": null, "color": 14971212 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "Keys", "uid": 75, "values": [ { "id": "DoorKey", "tileRect": null, "color": 12470831 }, { "id": "BossKey", "tileRect": null, "color": 14120515 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "Switches", "uid": 85, "values": [
 			{ "id": "DoorSwitch", "tileRect": null, "color": 12470831 },
@@ -4618,22 +4618,6 @@
 							"fieldInstances": [],
 							"__worldX": 5088,
 							"__worldY": 828
-						},
-						{
-							"__identifier": "PushBlock",
-							"__grid": [9,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#8B9BB4",
-							"iid": "8c7d5b70-e4f0-11f1-a163-87eb18f5eeb0",
-							"width": 20,
-							"height": 20,
-							"defUid": 221,
-							"px": [180,200],
-							"fieldInstances": [],
-							"__worldX": 3748,
-							"__worldY": 968
 						}
 					]
 				}
