@@ -3,6 +3,7 @@ local gfx <const> = pd.graphics
 
 local CHEST_WIDTH <const> = 20
 local CHEST_HEIGHT <const> = 20 -- matches the LDtk entity and chest_closed.png
+local REWARD_SHOW_MS <const> = 1000 -- how long the ability icon floats above an opened chest
 
 --- @class Chest : playdate.graphics.sprite
 --- @overload fun(...): Chest
@@ -89,12 +90,47 @@ function Chest:open(player)
     self:onOpened(player)
 end
 
--- Hook for what the chest gives the player (coins, keys, abilities...).
+-- Gives the player whatever the LDtk entity's fields say the chest holds.
 function Chest:onOpened(player)
+    local ability = self.fields.ability
+    if ability then
+        player:grantAbility(ability)
+        self:showReward(gfx.image.new("images/PowerUps/" .. ability))
+    end
 end
 
--- the prompt is its own sprite, so take it with the chest when the level unloads
+-- Shows the reward image floating above the open chest, then clears it.
+function Chest:showReward(image)
+    if not image then return end
+    self:hideReward()
+
+    local x, y = self:getPosition() -- bottom-left of the chest
+    local _, h = openImage:getSize()
+    self.reward = gfx.sprite.new(image)
+    self.reward:setZIndex(Z_INDEXES.Player + 1)
+    self.reward:setCenter(0.5, 1)
+    self.reward:moveTo(x + CHEST_WIDTH / 2, y - h - 2)
+    self.reward:add()
+
+    self.rewardTimer = pd.timer.performAfterDelay(REWARD_SHOW_MS, function()
+        self:hideReward()
+    end)
+end
+
+function Chest:hideReward()
+    if self.rewardTimer then
+        self.rewardTimer:remove()
+        self.rewardTimer = nil
+    end
+    if self.reward then
+        self.reward:remove()
+        self.reward = nil
+    end
+end
+
+-- the prompt and reward are their own sprites, so take them with the chest when the level unloads
 function Chest:remove()
     self:setPromptVisible(false)
+    self:hideReward()
     Chest.super.remove(self)
 end

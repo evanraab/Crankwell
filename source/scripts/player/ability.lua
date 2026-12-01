@@ -9,10 +9,6 @@ function Ability:init(x, y, entity)
 end
 
 function Ability:onPickUp(player)
-    if self.abilityName == "DoubleJump" then
-        player.doubleJumpAbility = true
-    elseif self.abilityName == "Slam" then
-        player:unlockSlam()
-    end
+    player:grantAbility(self.abilityName)
 end
 

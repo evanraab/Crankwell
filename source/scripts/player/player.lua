@@ -120,7 +120,7 @@ function Player:init(x, y, gameManager)
 
     -- Abilities
     self.doubleJumpAbility = false
-    self.slamAbility = DEBUG_START_WITH_SLAM == true
+    self.slamAbility = DEBUG_START_WITH_SLAM == false
     self:addSlamDebugMenuItem()
 
     -- Double Jump
@@ -136,6 +136,15 @@ function Player:addSlamDebugMenuItem()
     self.slamMenuItem = menu:addCheckmarkMenuItem("slam", self.slamAbility, function(value)
         self.slamAbility = value
     end)
+end
+
+-- Grants an ability by its LDtk "Abilities" enum name (used by Ability pickups and chests).
+function Player:grantAbility(name)
+    if name == "DoubleJump" then
+        self.doubleJumpAbility = true
+    elseif name == "Slam" then
+        self:unlockSlam()
+    end
 end
 
 function Player:unlockSlam()
