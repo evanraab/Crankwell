@@ -4656,6 +4656,25 @@
 							"fieldInstances": [],
 							"__worldX": 2040,
 							"__worldY": 940
+						},
+						{
+							"__identifier": "SlamSwitch",
+							"__grid": [9,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 1, "x": 112, "y": 0, "w": 16, "h": 16 },
+							"__smartColor": "#733E39",
+							"iid": "e6e9e560-e4f0-11f1-a6b2-4b3715d8ca37",
+							"width": 20,
+							"height": 20,
+							"defUid": 230,
+							"px": [180,200],
+							"fieldInstances": [
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 231, "realEditorValues": [] },
+								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 232, "realEditorValues": [] }
+							],
+							"__worldX": 700,
+							"__worldY": 1080
 						}
 					]
 				}
