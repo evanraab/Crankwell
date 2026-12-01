@@ -24,11 +24,15 @@ function Collectible:init(x, y, entity, imagePath)
     self:setCollideRect(0, 0, self:getSize())
 end
 
--- Shared flow: subclasses don't override this
+-- Shared flow: subclasses don't override this.
+-- An optional `dialogueId` field in LDtk shows that dialogue right after pickup.
 function Collectible:pickUp(player)
     self:onPickUp(player)
     self.fields.pickedUp = true
     self:remove()
+    if self.fields.dialogueId then
+        DialogueBox.show(self.fields.dialogueId)
+    end
 end
 
 -- Override in subclasses

@@ -73,7 +73,8 @@ local entitySpawners <const> = {
     RetractingSpike = function(x, y, e) RetractingSpike(x, y, e) end,
     Chest = function(x, y, e) Chest(x, y, e) end,
     PushBlock = function(x, y, e) PushBlock(x, y, e) end,
-    SlamSwitch = function(x, y, e) SlamSwitch(x, y, e) end
+    SlamSwitch = function(x, y, e) SlamSwitch(x, y, e) end,
+    DialogueTrigger = function(x, y, e) DialogueTrigger(x, y, e) end
 }
 
 ---@class GameScene

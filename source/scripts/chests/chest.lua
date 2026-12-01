@@ -88,6 +88,10 @@ function Chest:open(player)
     self:setChestImage(openImage)
     self:setPromptVisible(false)
     self:onOpened(player)
+    -- optional LDtk field: dialogue shown after opening (the reward stays visible under it)
+    if self.fields.dialogueId then
+        DialogueBox.show(self.fields.dialogueId)
+    end
 end
 
 -- Gives the player whatever the LDtk entity's fields say the chest holds.

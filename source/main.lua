@@ -60,6 +60,10 @@ import "scripts/boss/bossHealth"
 
 import "scripts/checkPoints/checkPoint"
 
+import "scripts/dialogue/dialogues"
+import "scripts/dialogue/dialogueBox"
+import "scripts/dialogue/dialogueTrigger"
+
 local GameScene = import "scripts/GameScene"
 GameScene:init()
 
@@ -116,6 +120,13 @@ end
 function playdate.update()
    if HitStop.frames > 0 then
       HitStop.frames -= 1
+      return
+   end
+
+   -- dialogue pauses the whole game: the last frame stays on screen under the box
+   if DialogueBox.isOpen() then
+      DialogueBox.update()
+      DialogueBox.draw()
       return
    end
 
