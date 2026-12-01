@@ -136,9 +136,11 @@ function PlayerCollision:moveAndCollide()
         elseif other:isa(PushBlock) and collision.normal.x ~= 0 and wasGrounded then
             -- normal points away from the block, so push the opposite way
             other:push(-collision.normal.x)
-        elseif other:isa(Switch) and collision.normal.y == -1 then
-            other:onJumpedOn(player)
-            self:bouncePlayer()
+        elseif other:isa(Switch) and collision.normal.y == -1 and not wasGrounded then
+            -- only on the landing frame, not every frame the player stands on it
+            if other:onJumpedOn(player) then
+                self:bouncePlayer()
+            end
         elseif other:isa(BouncePlatform) and collision.normal.y == -1 then
             -- a slam bounces too: end it here so it doesn't keep driving the player down,
             -- and since we never count as grounded, onLanding's slam shake doesn't fire

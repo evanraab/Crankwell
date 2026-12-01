@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 223,
+	"nextUid": 233,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -815,7 +815,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": null,
+					"defaultOverride": { "id": "V_Float", "params": [1] },
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -1724,6 +1724,119 @@
 					"doc": null,
 					"__type": "Bool",
 					"uid": 91,
+					"type": "F_Bool",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				}
+			]
+		},
+		{
+			"identifier": "SlamSwitch",
+			"uid": 230,
+			"tags": [],
+			"exportToToc": false,
+			"allowOutOfBounds": false,
+			"doc": null,
+			"width": 20,
+			"height": 20,
+			"resizableX": false,
+			"resizableY": false,
+			"minWidth": null,
+			"maxWidth": null,
+			"minHeight": null,
+			"maxHeight": null,
+			"keepAspectRatio": false,
+			"tileOpacity": 1,
+			"fillOpacity": 0.08,
+			"lineOpacity": 0,
+			"hollow": false,
+			"color": "#733E39",
+			"renderMode": "Tile",
+			"showName": true,
+			"tilesetId": 1,
+			"tileRenderMode": "Stretch",
+			"tileRect": { "tilesetUid": 1, "x": 112, "y": 0, "w": 16, "h": 16 },
+			"uiTileRect": null,
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0,
+			"pivotY": 0,
+			"fieldDefs": [
+				{
+					"identifier": "switchId",
+					"doc": null,
+					"__type": "LocalEnum.Switches",
+					"uid": 231,
+					"type": "F_Enum(85)",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": {
+						"id": "V_String",
+						"params": ["DoorSwitch"]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "activated",
+					"doc": null,
+					"__type": "Bool",
+					"uid": 232,
 					"type": "F_Bool",
 					"isArray": false,
 					"canBeNull": false,
@@ -3268,7 +3381,7 @@
 			"pivotY": 0,
 			"fieldDefs": [
 				{
-					"identifier": "Abilities",
+					"identifier": "ability",
 					"doc": null,
 					"__type": "LocalEnum.Abilities",
 					"uid": 222,
@@ -3808,8 +3921,8 @@
 			"identifier": "Level_0",
 			"iid": "5d1a2350-bde0-11f1-a405-254fa8219d56",
 			"uid": 157,
-			"worldX": 3568,
-			"worldY": 768,
+			"worldX": 520,
+			"worldY": 880,
 			"worldDepth": 0,
 			"pxWid": 2220,
 			"pxHei": 240,
@@ -4386,8 +4499,8 @@
 							"defUid": 130,
 							"px": [60,200],
 							"fieldInstances": [],
-							"__worldX": 3628,
-							"__worldY": 968
+							"__worldX": 580,
+							"__worldY": 1080
 						},
 						{
 							"__identifier": "PatrolEnemy",
@@ -4406,8 +4519,8 @@
 								{ "__identifier": "maxDistance", "__type": "Float", "__value": 3, "__tile": null, "defUid": 73, "realEditorValues": [{ "id": "V_Float", "params": [3] }] },
 								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] }
 							],
-							"__worldX": 4688,
-							"__worldY": 908
+							"__worldX": 1640,
+							"__worldY": 1020
 						},
 						{
 							"__identifier": "PatrolEnemy",
@@ -4429,8 +4542,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 5188,
-							"__worldY": 888
+							"__worldX": 2140,
+							"__worldY": 1000
 						},
 						{
 							"__identifier": "Checkpoint",
@@ -4445,8 +4558,8 @@
 							"defUid": 129,
 							"px": [1980,40],
 							"fieldInstances": [],
-							"__worldX": 5548,
-							"__worldY": 808
+							"__worldX": 2500,
+							"__worldY": 920
 						},
 						{
 							"__identifier": "Spike",
@@ -4461,8 +4574,8 @@
 							"defUid": 27,
 							"px": [820,220],
 							"fieldInstances": [],
-							"__worldX": 4388,
-							"__worldY": 988
+							"__worldX": 1340,
+							"__worldY": 1100
 						},
 						{
 							"__identifier": "Spike",
@@ -4477,8 +4590,8 @@
 							"defUid": 27,
 							"px": [840,220],
 							"fieldInstances": [],
-							"__worldX": 4408,
-							"__worldY": 988
+							"__worldX": 1360,
+							"__worldY": 1100
 						},
 						{
 							"__identifier": "Spike",
@@ -4493,8 +4606,8 @@
 							"defUid": 27,
 							"px": [960,220],
 							"fieldInstances": [],
-							"__worldX": 4528,
-							"__worldY": 988
+							"__worldX": 1480,
+							"__worldY": 1100
 						},
 						{
 							"__identifier": "Spike",
@@ -4509,8 +4622,8 @@
 							"defUid": 27,
 							"px": [980,220],
 							"fieldInstances": [],
-							"__worldX": 4548,
-							"__worldY": 988
+							"__worldX": 1500,
+							"__worldY": 1100
 						},
 						{
 							"__identifier": "Spike",
@@ -4525,8 +4638,8 @@
 							"defUid": 27,
 							"px": [1000,220],
 							"fieldInstances": [],
-							"__worldX": 4568,
-							"__worldY": 988
+							"__worldX": 1520,
+							"__worldY": 1100
 						},
 						{
 							"__identifier": "Checkpoint",
@@ -4541,13 +4654,13 @@
 							"defUid": 129,
 							"px": [1520,60],
 							"fieldInstances": [],
-							"__worldX": 5088,
-							"__worldY": 828
+							"__worldX": 2040,
+							"__worldY": 940
 						}
 					]
 				}
 			],
-			"__neighbours": []
+			"__neighbours": [ { "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "e" }, { "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "ne" }, { "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "se" } ]
 		},
 		{
 			"identifier": "Level_1",
@@ -6173,7 +6286,7 @@
 							"defUid": 28,
 							"px": [360,40],
 							"fieldInstances": [
-								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 29, "realEditorValues": [] },
+								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 29, "realEditorValues": [] },
 								{ "__identifier": "yVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 30, "realEditorValues": [] }
 							],
 							"__worldX": 6968,
@@ -6400,7 +6513,7 @@
 							"defUid": 28,
 							"px": [400,180],
 							"fieldInstances": [
-								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 29, "realEditorValues": [] },
+								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 29, "realEditorValues": [] },
 								{ "__identifier": "yVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 30, "realEditorValues": [{ "id": "V_Float", "params": [1] }] }
 							],
 							"__worldX": 7408,
@@ -6874,8 +6987,8 @@
 			"identifier": "Level_11",
 			"iid": "c17a3a10-e4f0-11f1-8174-155805852c91",
 			"uid": 201,
-			"worldX": 3660,
-			"worldY": 1500,
+			"worldX": 5840,
+			"worldY": 2600,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -7009,8 +7122,8 @@
 							"defUid": 130,
 							"px": [20,160],
 							"fieldInstances": [],
-							"__worldX": 3680,
-							"__worldY": 1660
+							"__worldX": 5860,
+							"__worldY": 2760
 						},
 						{
 							"__identifier": "BouncePlatform",
@@ -7028,8 +7141,8 @@
 								{ "__identifier": "bounceVelocity", "__type": "Float", "__value": 8, "__tile": null, "defUid": 187, "realEditorValues": [{ "id": "V_Float", "params": [8] }] },
 								{ "__identifier": "respawnTime", "__type": "Int", "__value": 40, "__tile": null, "defUid": 188, "realEditorValues": [{ "id": "V_Int", "params": [40] }] }
 							],
-							"__worldX": 3740,
-							"__worldY": 1640
+							"__worldX": 5920,
+							"__worldY": 2740
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7044,8 +7157,8 @@
 							"defUid": 169,
 							"px": [40,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3700,
-							"__worldY": 1720
+							"__worldX": 5880,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7060,8 +7173,8 @@
 							"defUid": 169,
 							"px": [60,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3720,
-							"__worldY": 1720
+							"__worldX": 5900,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7076,8 +7189,8 @@
 							"defUid": 169,
 							"px": [80,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3740,
-							"__worldY": 1720
+							"__worldX": 5920,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7092,8 +7205,8 @@
 							"defUid": 169,
 							"px": [100,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3760,
-							"__worldY": 1720
+							"__worldX": 5940,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7108,8 +7221,8 @@
 							"defUid": 169,
 							"px": [120,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3780,
-							"__worldY": 1720
+							"__worldX": 5960,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7124,8 +7237,8 @@
 							"defUid": 169,
 							"px": [140,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3800,
-							"__worldY": 1720
+							"__worldX": 5980,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7140,8 +7253,8 @@
 							"defUid": 169,
 							"px": [160,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3820,
-							"__worldY": 1720
+							"__worldX": 6000,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7156,8 +7269,8 @@
 							"defUid": 169,
 							"px": [180,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3840,
-							"__worldY": 1720
+							"__worldX": 6020,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7172,8 +7285,8 @@
 							"defUid": 169,
 							"px": [200,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3860,
-							"__worldY": 1720
+							"__worldX": 6040,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7188,8 +7301,8 @@
 							"defUid": 169,
 							"px": [220,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3880,
-							"__worldY": 1720
+							"__worldX": 6060,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7204,8 +7317,8 @@
 							"defUid": 169,
 							"px": [240,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3900,
-							"__worldY": 1720
+							"__worldX": 6080,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7220,8 +7333,8 @@
 							"defUid": 169,
 							"px": [260,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3920,
-							"__worldY": 1720
+							"__worldX": 6100,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7236,8 +7349,8 @@
 							"defUid": 169,
 							"px": [280,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3940,
-							"__worldY": 1720
+							"__worldX": 6120,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7252,8 +7365,8 @@
 							"defUid": 169,
 							"px": [300,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3960,
-							"__worldY": 1720
+							"__worldX": 6140,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7268,8 +7381,8 @@
 							"defUid": 169,
 							"px": [320,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 3980,
-							"__worldY": 1720
+							"__worldX": 6160,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7284,8 +7397,8 @@
 							"defUid": 169,
 							"px": [340,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 4000,
-							"__worldY": 1720
+							"__worldX": 6180,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7300,8 +7413,8 @@
 							"defUid": 169,
 							"px": [360,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 4020,
-							"__worldY": 1720
+							"__worldX": 6200,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "FireTrap",
@@ -7316,8 +7429,8 @@
 							"defUid": 169,
 							"px": [380,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 4040,
-							"__worldY": 1720
+							"__worldX": 6220,
+							"__worldY": 2820
 						},
 						{
 							"__identifier": "BouncePlatform",
@@ -7335,8 +7448,8 @@
 								{ "__identifier": "bounceVelocity", "__type": "Float", "__value": 8, "__tile": null, "defUid": 187, "realEditorValues": [] },
 								{ "__identifier": "respawnTime", "__type": "Int", "__value": 40, "__tile": null, "defUid": 188, "realEditorValues": [] }
 							],
-							"__worldX": 3820,
-							"__worldY": 1600
+							"__worldX": 6000,
+							"__worldY": 2700
 						},
 						{
 							"__identifier": "BouncePlatform",
@@ -7354,8 +7467,8 @@
 								{ "__identifier": "bounceVelocity", "__type": "Float", "__value": 8, "__tile": null, "defUid": 187, "realEditorValues": [] },
 								{ "__identifier": "respawnTime", "__type": "Int", "__value": 40, "__tile": null, "defUid": 188, "realEditorValues": [] }
 							],
-							"__worldX": 3960,
-							"__worldY": 1620
+							"__worldX": 6140,
+							"__worldY": 2720
 						}
 					]
 				}
@@ -7366,8 +7479,8 @@
 			"identifier": "Level_12",
 			"iid": "5ffdad20-e4f0-11f1-8fa3-27372cc29172",
 			"uid": 215,
-			"worldX": 4300,
-			"worldY": 1500,
+			"worldX": 6720,
+			"worldY": 2600,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -7500,11 +7613,11 @@
 							"defUid": 28,
 							"px": [200,140],
 							"fieldInstances": [
-								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 29, "realEditorValues": [] },
+								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 29, "realEditorValues": [] },
 								{ "__identifier": "yVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 30, "realEditorValues": [{ "id": "V_Float", "params": [1] }] }
 							],
-							"__worldX": 4500,
-							"__worldY": 1640
+							"__worldX": 6920,
+							"__worldY": 2740
 						},
 						{
 							"__identifier": "Spike",
@@ -7519,8 +7632,8 @@
 							"defUid": 27,
 							"px": [280,200],
 							"fieldInstances": [],
-							"__worldX": 4580,
-							"__worldY": 1700
+							"__worldX": 7000,
+							"__worldY": 2800
 						},
 						{
 							"__identifier": "ProjectileShooter",
@@ -7539,8 +7652,8 @@
 								{ "__identifier": "fireInterval", "__type": "Int", "__value": 5, "__tile": null, "defUid": 167, "realEditorValues": [] },
 								{ "__identifier": "bulletSpeed", "__type": "Float", "__value": 3, "__tile": null, "defUid": 168, "realEditorValues": [] }
 							],
-							"__worldX": 4660,
-							"__worldY": 1620
+							"__worldX": 7080,
+							"__worldY": 2720
 						},
 						{
 							"__identifier": "Spike",
@@ -7555,8 +7668,8 @@
 							"defUid": 27,
 							"px": [260,200],
 							"fieldInstances": [],
-							"__worldX": 4560,
-							"__worldY": 1700
+							"__worldX": 6980,
+							"__worldY": 2800
 						},
 						{
 							"__identifier": "Spike",
@@ -7571,8 +7684,8 @@
 							"defUid": 27,
 							"px": [240,200],
 							"fieldInstances": [],
-							"__worldX": 4540,
-							"__worldY": 1700
+							"__worldX": 6960,
+							"__worldY": 2800
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -7587,8 +7700,8 @@
 							"defUid": 130,
 							"px": [20,200],
 							"fieldInstances": [],
-							"__worldX": 4320,
-							"__worldY": 1700
+							"__worldX": 6740,
+							"__worldY": 2800
 						}
 					]
 				}
@@ -7599,8 +7712,8 @@
 			"identifier": "Level_13",
 			"iid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e",
 			"uid": 216,
-			"worldX": 4880,
-			"worldY": 1500,
+			"worldX": 7580,
+			"worldY": 2360,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -7726,8 +7839,8 @@
 							"defUid": 27,
 							"px": [60,220],
 							"fieldInstances": [],
-							"__worldX": 4940,
-							"__worldY": 1720
+							"__worldX": 7640,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7742,8 +7855,8 @@
 							"defUid": 27,
 							"px": [80,220],
 							"fieldInstances": [],
-							"__worldX": 4960,
-							"__worldY": 1720
+							"__worldX": 7660,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7758,8 +7871,8 @@
 							"defUid": 27,
 							"px": [120,220],
 							"fieldInstances": [],
-							"__worldX": 5000,
-							"__worldY": 1720
+							"__worldX": 7700,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7774,8 +7887,8 @@
 							"defUid": 27,
 							"px": [100,220],
 							"fieldInstances": [],
-							"__worldX": 4980,
-							"__worldY": 1720
+							"__worldX": 7680,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7790,8 +7903,8 @@
 							"defUid": 27,
 							"px": [140,220],
 							"fieldInstances": [],
-							"__worldX": 5020,
-							"__worldY": 1720
+							"__worldX": 7720,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7806,8 +7919,8 @@
 							"defUid": 27,
 							"px": [160,220],
 							"fieldInstances": [],
-							"__worldX": 5040,
-							"__worldY": 1720
+							"__worldX": 7740,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7822,8 +7935,8 @@
 							"defUid": 27,
 							"px": [200,220],
 							"fieldInstances": [],
-							"__worldX": 5080,
-							"__worldY": 1720
+							"__worldX": 7780,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7838,8 +7951,8 @@
 							"defUid": 27,
 							"px": [220,220],
 							"fieldInstances": [],
-							"__worldX": 5100,
-							"__worldY": 1720
+							"__worldX": 7800,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7854,8 +7967,8 @@
 							"defUid": 27,
 							"px": [180,220],
 							"fieldInstances": [],
-							"__worldX": 5060,
-							"__worldY": 1720
+							"__worldX": 7760,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7870,8 +7983,8 @@
 							"defUid": 27,
 							"px": [240,220],
 							"fieldInstances": [],
-							"__worldX": 5120,
-							"__worldY": 1720
+							"__worldX": 7820,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7886,8 +7999,8 @@
 							"defUid": 27,
 							"px": [260,220],
 							"fieldInstances": [],
-							"__worldX": 5140,
-							"__worldY": 1720
+							"__worldX": 7840,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7902,8 +8015,8 @@
 							"defUid": 27,
 							"px": [280,220],
 							"fieldInstances": [],
-							"__worldX": 5160,
-							"__worldY": 1720
+							"__worldX": 7860,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7918,8 +8031,8 @@
 							"defUid": 27,
 							"px": [300,220],
 							"fieldInstances": [],
-							"__worldX": 5180,
-							"__worldY": 1720
+							"__worldX": 7880,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7934,8 +8047,8 @@
 							"defUid": 27,
 							"px": [320,220],
 							"fieldInstances": [],
-							"__worldX": 5200,
-							"__worldY": 1720
+							"__worldX": 7900,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7950,8 +8063,8 @@
 							"defUid": 27,
 							"px": [340,220],
 							"fieldInstances": [],
-							"__worldX": 5220,
-							"__worldY": 1720
+							"__worldX": 7920,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7966,8 +8079,8 @@
 							"defUid": 27,
 							"px": [360,220],
 							"fieldInstances": [],
-							"__worldX": 5240,
-							"__worldY": 1720
+							"__worldX": 7940,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "Spike",
@@ -7982,8 +8095,8 @@
 							"defUid": 27,
 							"px": [380,220],
 							"fieldInstances": [],
-							"__worldX": 5260,
-							"__worldY": 1720
+							"__worldX": 7960,
+							"__worldY": 2580
 						},
 						{
 							"__identifier": "FlyingEnemy",
@@ -8001,8 +8114,8 @@
 								{ "__identifier": "oscillationAmplitude", "__type": "Float", "__value": 0, "__tile": null, "defUid": 132, "realEditorValues": [] },
 								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0, "__tile": null, "defUid": 133, "realEditorValues": [] }
 							],
-							"__worldX": 5260,
-							"__worldY": 1640
+							"__worldX": 7960,
+							"__worldY": 2500
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -8023,8 +8136,8 @@
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
-							"__worldX": 4980,
-							"__worldY": 1600
+							"__worldX": 7680,
+							"__worldY": 2460
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -8045,8 +8158,8 @@
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
-							"__worldX": 5000,
-							"__worldY": 1600
+							"__worldX": 7700,
+							"__worldY": 2460
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -8067,8 +8180,8 @@
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
-							"__worldX": 5020,
-							"__worldY": 1600
+							"__worldX": 7720,
+							"__worldY": 2460
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -8089,8 +8202,8 @@
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
-							"__worldX": 5140,
-							"__worldY": 1580
+							"__worldX": 7840,
+							"__worldY": 2440
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -8111,8 +8224,8 @@
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
-							"__worldX": 5160,
-							"__worldY": 1580
+							"__worldX": 7860,
+							"__worldY": 2440
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -8133,8 +8246,8 @@
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
-							"__worldX": 5180,
-							"__worldY": 1580
+							"__worldX": 7880,
+							"__worldY": 2440
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -8149,13 +8262,1297 @@
 							"defUid": 130,
 							"px": [0,40],
 							"fieldInstances": [],
-							"__worldX": 4880,
-							"__worldY": 1540
+							"__worldX": 7580,
+							"__worldY": 2400
 						}
 					]
 				}
 			],
 			"__neighbours": []
+		},
+		{
+			"identifier": "Level_14",
+			"iid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8",
+			"uid": 223,
+			"worldX": 3140,
+			"worldY": 880,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "ee0be3f1-e4f0-11f1-a6b2-8bd3bb43e75b",
+					"levelId": 223,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,1,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [380,0], "src": [0,40], "f": 0, "t": 12, "d": [152,19], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [0,0], "src": [80,40], "f": 0, "t": 16, "d": [150,0], "a": 1 },
+						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [0,220], "src": [20,0], "f": 0, "t": 1, "d": [149,220], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
+						{ "px": [140,220], "src": [20,0], "f": 0, "t": 1, "d": [149,227], "a": 1 },
+						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [149,228], "a": 1 },
+						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,229], "a": 1 },
+						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [149,230], "a": 1 },
+						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [149,231], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
+						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
+						{ "px": [380,220], "src": [20,0], "f": 0, "t": 1, "d": [149,239], "a": 1 },
+						{ "px": [380,140], "src": [0,80], "f": 0, "t": 24, "d": [148,159], "a": 1 },
+						{ "px": [0,120], "src": [80,80], "f": 0, "t": 28, "d": [147,120], "a": 1 },
+						{ "px": [100,60], "src": [20,100], "f": 0, "t": 31, "d": [141,65], "a": 1 },
+						{ "px": [280,120], "src": [20,100], "f": 0, "t": 31, "d": [141,134], "a": 1 },
+						{ "px": [120,60], "src": [80,100], "f": 0, "t": 34, "d": [140,66], "a": 1 },
+						{ "px": [300,120], "src": [80,100], "f": 0, "t": 34, "d": [140,135], "a": 1 },
+						{ "px": [80,60], "src": [0,100], "f": 0, "t": 30, "d": [139,64], "a": 1 },
+						{ "px": [260,120], "src": [0,100], "f": 0, "t": 30, "d": [139,133], "a": 1 }
+					],
+					"seed": 6101878,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "ee0be3f2-e4f0-11f1-a6b2-2360001dbea1",
+					"levelId": 223,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 1564104,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "SwitchDoor",
+							"__grid": [19,8],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 189, "x": 0, "y": 0, "w": 10, "h": 10 },
+							"__smartColor": "#E4A672",
+							"iid": "6e2a8140-e4f0-11f1-a6b2-e3197e4cf413",
+							"width": 20,
+							"height": 20,
+							"defUid": 82,
+							"px": [380,160],
+							"fieldInstances": [
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+							],
+							"__worldX": 3520,
+							"__worldY": 1040
+						},
+						{
+							"__identifier": "SwitchDoor",
+							"__grid": [19,9],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 189, "x": 0, "y": 0, "w": 10, "h": 10 },
+							"__smartColor": "#E4A672",
+							"iid": "6ea46c30-e4f0-11f1-a6b2-d1f78d91d9e8",
+							"width": 20,
+							"height": 20,
+							"defUid": 82,
+							"px": [380,180],
+							"fieldInstances": [
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+							],
+							"__worldX": 3520,
+							"__worldY": 1060
+						},
+						{
+							"__identifier": "SwitchDoor",
+							"__grid": [19,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 189, "x": 0, "y": 0, "w": 10, "h": 10 },
+							"__smartColor": "#E4A672",
+							"iid": "6ed1e4d0-e4f0-11f1-a6b2-9b3f3930f4ee",
+							"width": 20,
+							"height": 20,
+							"defUid": 82,
+							"px": [380,200],
+							"fieldInstances": [
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+							],
+							"__worldX": 3520,
+							"__worldY": 1080
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [5,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 1, "x": 128, "y": 0, "w": 16, "h": 16 },
+							"__smartColor": "#733E39",
+							"iid": "7223cef0-e4f0-11f1-a6b2-8bff79995729",
+							"width": 20,
+							"height": 20,
+							"defUid": 87,
+							"px": [100,40],
+							"fieldInstances": [
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 90, "realEditorValues": [] },
+								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
+							],
+							"__worldX": 3240,
+							"__worldY": 920
+						},
+						{
+							"__identifier": "Spikeball",
+							"__grid": [9,6],
+							"__pivot": [0,0],
+							"__tags": ["Hazzard"],
+							"__tile": null,
+							"__smartColor": "#D77643",
+							"iid": "a606bca0-e4f0-11f1-a6b2-077152f03788",
+							"width": 20,
+							"height": 20,
+							"defUid": 28,
+							"px": [180,120],
+							"fieldInstances": [
+								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 29, "realEditorValues": [{ "id": "V_Float", "params": [1] }] },
+								{ "__identifier": "yVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 30, "realEditorValues": [] }
+							],
+							"__worldX": 3320,
+							"__worldY": 1000
+						}
+					]
+				}
+			],
+			"__neighbours": [
+				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "w" },
+				{ "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "e" },
+				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "n" },
+				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "nw" },
+				{ "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "sw" }
+			]
+		},
+		{
+			"identifier": "Level_15",
+			"iid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe",
+			"uid": 224,
+			"worldX": 2740,
+			"worldY": 880,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "c11e9e91-e4f0-11f1-a6b2-3f1d7058a573",
+					"levelId": 224,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [380,0], "src": [0,40], "f": 0, "t": 12, "d": [152,19], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [0,220], "src": [20,0], "f": 0, "t": 1, "d": [149,220], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
+						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
+						{ "px": [380,220], "src": [20,0], "f": 0, "t": 1, "d": [149,239], "a": 1 },
+						{ "px": [380,140], "src": [0,80], "f": 0, "t": 24, "d": [148,159], "a": 1 },
+						{ "px": [140,220], "src": [80,0], "f": 0, "t": 4, "d": [146,227], "a": 1 },
+						{ "px": [220,220], "src": [0,0], "f": 0, "t": 0, "d": [145,231], "a": 1 }
+					],
+					"seed": 7123480,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "c11e9e92-e4f0-11f1-a6b2-9308acfe848f",
+					"levelId": 224,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 3199867,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "Breakable",
+							"__grid": [8,11],
+							"__pivot": [0,0],
+							"__tags": ["Breakable"],
+							"__tile": null,
+							"__smartColor": "#EAD4AA",
+							"iid": "d4722110-e4f0-11f1-a6b2-f1c0252b743b",
+							"width": 20,
+							"height": 20,
+							"defUid": 72,
+							"px": [160,220],
+							"fieldInstances": [],
+							"__worldX": 2900,
+							"__worldY": 1100
+						},
+						{
+							"__identifier": "Breakable",
+							"__grid": [9,11],
+							"__pivot": [0,0],
+							"__tags": ["Breakable"],
+							"__tile": null,
+							"__smartColor": "#EAD4AA",
+							"iid": "d4a4f0e0-e4f0-11f1-a6b2-b5db76f9f086",
+							"width": 20,
+							"height": 20,
+							"defUid": 72,
+							"px": [180,220],
+							"fieldInstances": [],
+							"__worldX": 2920,
+							"__worldY": 1100
+						},
+						{
+							"__identifier": "Breakable",
+							"__grid": [10,11],
+							"__pivot": [0,0],
+							"__tags": ["Breakable"],
+							"__tile": null,
+							"__smartColor": "#EAD4AA",
+							"iid": "d4d8f930-e4f0-11f1-a6b2-336b21f040a1",
+							"width": 20,
+							"height": 20,
+							"defUid": 72,
+							"px": [200,220],
+							"fieldInstances": [],
+							"__worldX": 2940,
+							"__worldY": 1100
+						}
+					]
+				}
+			],
+			"__neighbours": [
+				{ "levelIid": "5d1a2350-bde0-11f1-a405-254fa8219d56", "dir": "w" },
+				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "e" },
+				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "ne" },
+				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "n" },
+				{ "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "s" }
+			]
+		},
+		{
+			"identifier": "Level_16",
+			"iid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b",
+			"uid": 225,
+			"worldX": 3540,
+			"worldY": 640,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 480,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 24,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "dbe04a31-e4f0-11f1-a6b2-37e28d8d3226",
+					"levelId": 225,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [380,0], "src": [40,40], "f": 0, "t": 14, "d": [153,19], "a": 1 },
+						{ "px": [0,100], "src": [40,40], "f": 0, "t": 14, "d": [153,100], "a": 1 },
+						{ "px": [0,240], "src": [40,40], "f": 0, "t": 14, "d": [153,240], "a": 1 },
+						{ "px": [380,360], "src": [40,40], "f": 0, "t": 14, "d": [153,379], "a": 1 },
+						{ "px": [380,460], "src": [40,40], "f": 0, "t": 14, "d": [153,479], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [380,160], "src": [0,40], "f": 0, "t": 12, "d": [152,179], "a": 1 },
+						{ "px": [380,180], "src": [0,40], "f": 0, "t": 12, "d": [152,199], "a": 1 },
+						{ "px": [380,200], "src": [0,40], "f": 0, "t": 12, "d": [152,219], "a": 1 },
+						{ "px": [380,220], "src": [0,40], "f": 0, "t": 12, "d": [152,239], "a": 1 },
+						{ "px": [380,240], "src": [0,40], "f": 0, "t": 12, "d": [152,259], "a": 1 },
+						{ "px": [380,260], "src": [0,40], "f": 0, "t": 12, "d": [152,279], "a": 1 },
+						{ "px": [380,280], "src": [0,40], "f": 0, "t": 12, "d": [152,299], "a": 1 },
+						{ "px": [380,300], "src": [0,40], "f": 0, "t": 12, "d": [152,319], "a": 1 },
+						{ "px": [380,320], "src": [0,40], "f": 0, "t": 12, "d": [152,339], "a": 1 },
+						{ "px": [380,340], "src": [0,40], "f": 0, "t": 12, "d": [152,359], "a": 1 },
+						{ "px": [380,380], "src": [0,40], "f": 0, "t": 12, "d": [152,399], "a": 1 },
+						{ "px": [380,400], "src": [0,40], "f": 0, "t": 12, "d": [152,419], "a": 1 },
+						{ "px": [380,420], "src": [0,40], "f": 0, "t": 12, "d": [152,439], "a": 1 },
+						{ "px": [380,440], "src": [0,40], "f": 0, "t": 12, "d": [152,459], "a": 1 },
+						{ "px": [0,0], "src": [40,80], "f": 0, "t": 26, "d": [151,0], "a": 1 },
+						{ "px": [20,0], "src": [40,80], "f": 0, "t": 26, "d": [151,1], "a": 1 },
+						{ "px": [40,0], "src": [40,80], "f": 0, "t": 26, "d": [151,2], "a": 1 },
+						{ "px": [60,0], "src": [40,80], "f": 0, "t": 26, "d": [151,3], "a": 1 },
+						{ "px": [80,0], "src": [40,80], "f": 0, "t": 26, "d": [151,4], "a": 1 },
+						{ "px": [100,0], "src": [40,80], "f": 0, "t": 26, "d": [151,5], "a": 1 },
+						{ "px": [120,0], "src": [40,80], "f": 0, "t": 26, "d": [151,6], "a": 1 },
+						{ "px": [140,0], "src": [40,80], "f": 0, "t": 26, "d": [151,7], "a": 1 },
+						{ "px": [160,0], "src": [40,80], "f": 0, "t": 26, "d": [151,8], "a": 1 },
+						{ "px": [180,0], "src": [40,80], "f": 0, "t": 26, "d": [151,9], "a": 1 },
+						{ "px": [200,0], "src": [40,80], "f": 0, "t": 26, "d": [151,10], "a": 1 },
+						{ "px": [220,0], "src": [40,80], "f": 0, "t": 26, "d": [151,11], "a": 1 },
+						{ "px": [240,0], "src": [40,80], "f": 0, "t": 26, "d": [151,12], "a": 1 },
+						{ "px": [260,0], "src": [40,80], "f": 0, "t": 26, "d": [151,13], "a": 1 },
+						{ "px": [280,0], "src": [40,80], "f": 0, "t": 26, "d": [151,14], "a": 1 },
+						{ "px": [300,0], "src": [40,80], "f": 0, "t": 26, "d": [151,15], "a": 1 },
+						{ "px": [320,0], "src": [40,80], "f": 0, "t": 26, "d": [151,16], "a": 1 },
+						{ "px": [340,0], "src": [40,80], "f": 0, "t": 26, "d": [151,17], "a": 1 },
+						{ "px": [360,0], "src": [40,80], "f": 0, "t": 26, "d": [151,18], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
+						{ "px": [0,140], "src": [80,40], "f": 0, "t": 16, "d": [150,140], "a": 1 },
+						{ "px": [0,160], "src": [80,40], "f": 0, "t": 16, "d": [150,160], "a": 1 },
+						{ "px": [0,180], "src": [80,40], "f": 0, "t": 16, "d": [150,180], "a": 1 },
+						{ "px": [0,200], "src": [80,40], "f": 0, "t": 16, "d": [150,200], "a": 1 },
+						{ "px": [0,220], "src": [80,40], "f": 0, "t": 16, "d": [150,220], "a": 1 },
+						{ "px": [0,260], "src": [80,40], "f": 0, "t": 16, "d": [150,260], "a": 1 },
+						{ "px": [0,280], "src": [80,40], "f": 0, "t": 16, "d": [150,280], "a": 1 },
+						{ "px": [0,300], "src": [80,40], "f": 0, "t": 16, "d": [150,300], "a": 1 },
+						{ "px": [0,320], "src": [80,40], "f": 0, "t": 16, "d": [150,320], "a": 1 },
+						{ "px": [0,340], "src": [80,40], "f": 0, "t": 16, "d": [150,340], "a": 1 },
+						{ "px": [0,360], "src": [80,40], "f": 0, "t": 16, "d": [150,360], "a": 1 },
+						{ "px": [0,460], "src": [20,0], "f": 0, "t": 1, "d": [149,460], "a": 1 },
+						{ "px": [20,460], "src": [20,0], "f": 0, "t": 1, "d": [149,461], "a": 1 },
+						{ "px": [40,460], "src": [20,0], "f": 0, "t": 1, "d": [149,462], "a": 1 },
+						{ "px": [60,460], "src": [20,0], "f": 0, "t": 1, "d": [149,463], "a": 1 },
+						{ "px": [80,460], "src": [20,0], "f": 0, "t": 1, "d": [149,464], "a": 1 },
+						{ "px": [100,460], "src": [20,0], "f": 0, "t": 1, "d": [149,465], "a": 1 },
+						{ "px": [120,460], "src": [20,0], "f": 0, "t": 1, "d": [149,466], "a": 1 },
+						{ "px": [140,460], "src": [20,0], "f": 0, "t": 1, "d": [149,467], "a": 1 },
+						{ "px": [160,460], "src": [20,0], "f": 0, "t": 1, "d": [149,468], "a": 1 },
+						{ "px": [180,460], "src": [20,0], "f": 0, "t": 1, "d": [149,469], "a": 1 },
+						{ "px": [200,460], "src": [20,0], "f": 0, "t": 1, "d": [149,470], "a": 1 },
+						{ "px": [220,460], "src": [20,0], "f": 0, "t": 1, "d": [149,471], "a": 1 },
+						{ "px": [240,460], "src": [20,0], "f": 0, "t": 1, "d": [149,472], "a": 1 },
+						{ "px": [260,460], "src": [20,0], "f": 0, "t": 1, "d": [149,473], "a": 1 },
+						{ "px": [280,460], "src": [20,0], "f": 0, "t": 1, "d": [149,474], "a": 1 },
+						{ "px": [300,460], "src": [20,0], "f": 0, "t": 1, "d": [149,475], "a": 1 },
+						{ "px": [320,460], "src": [20,0], "f": 0, "t": 1, "d": [149,476], "a": 1 },
+						{ "px": [340,460], "src": [20,0], "f": 0, "t": 1, "d": [149,477], "a": 1 },
+						{ "px": [360,460], "src": [20,0], "f": 0, "t": 1, "d": [149,478], "a": 1 },
+						{ "px": [0,380], "src": [80,80], "f": 0, "t": 28, "d": [147,380], "a": 1 },
+						{ "px": [0,60], "src": [80,0], "f": 0, "t": 4, "d": [146,60], "a": 1 },
+						{ "px": [20,100], "src": [20,100], "f": 0, "t": 31, "d": [141,101], "a": 1 },
+						{ "px": [40,100], "src": [20,100], "f": 0, "t": 31, "d": [141,102], "a": 1 },
+						{ "px": [180,160], "src": [20,100], "f": 0, "t": 31, "d": [141,169], "a": 1 },
+						{ "px": [200,160], "src": [20,100], "f": 0, "t": 31, "d": [141,170], "a": 1 },
+						{ "px": [20,240], "src": [20,100], "f": 0, "t": 31, "d": [141,241], "a": 1 },
+						{ "px": [40,240], "src": [20,100], "f": 0, "t": 31, "d": [141,242], "a": 1 },
+						{ "px": [60,240], "src": [20,100], "f": 0, "t": 31, "d": [141,243], "a": 1 },
+						{ "px": [180,300], "src": [20,100], "f": 0, "t": 31, "d": [141,309], "a": 1 },
+						{ "px": [200,300], "src": [20,100], "f": 0, "t": 31, "d": [141,310], "a": 1 },
+						{ "px": [340,360], "src": [20,100], "f": 0, "t": 31, "d": [141,377], "a": 1 },
+						{ "px": [360,360], "src": [20,100], "f": 0, "t": 31, "d": [141,378], "a": 1 },
+						{ "px": [60,100], "src": [80,100], "f": 0, "t": 34, "d": [140,103], "a": 1 },
+						{ "px": [220,160], "src": [80,100], "f": 0, "t": 34, "d": [140,171], "a": 1 },
+						{ "px": [80,240], "src": [80,100], "f": 0, "t": 34, "d": [140,244], "a": 1 },
+						{ "px": [220,300], "src": [80,100], "f": 0, "t": 34, "d": [140,311], "a": 1 },
+						{ "px": [160,160], "src": [0,100], "f": 0, "t": 30, "d": [139,168], "a": 1 },
+						{ "px": [160,300], "src": [0,100], "f": 0, "t": 30, "d": [139,308], "a": 1 },
+						{ "px": [320,360], "src": [0,100], "f": 0, "t": 30, "d": [139,376], "a": 1 }
+					],
+					"seed": 369925,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 24,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "dbe04a32-e4f0-11f1-a6b2-e12b7ef21674",
+					"levelId": 225,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 510982,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": [ { "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "w" }, { "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "w" }, { "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "nw" } ]
+		},
+		{
+			"identifier": "Level_17",
+			"iid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535",
+			"uid": 226,
+			"worldX": 3140,
+			"worldY": 640,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "8675e041-e4f0-11f1-a6b2-3fbda3d6f1b7",
+					"levelId": 226,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [0,20], "src": [40,40], "f": 0, "t": 14, "d": [153,20], "a": 1 },
+						{ "px": [0,120], "src": [40,40], "f": 0, "t": 14, "d": [153,120], "a": 1 },
+						{ "px": [380,220], "src": [40,40], "f": 0, "t": 14, "d": [153,239], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [380,160], "src": [0,40], "f": 0, "t": 12, "d": [152,179], "a": 1 },
+						{ "px": [380,180], "src": [0,40], "f": 0, "t": 12, "d": [152,199], "a": 1 },
+						{ "px": [380,200], "src": [0,40], "f": 0, "t": 12, "d": [152,219], "a": 1 },
+						{ "px": [160,0], "src": [40,80], "f": 0, "t": 26, "d": [151,8], "a": 1 },
+						{ "px": [180,0], "src": [40,80], "f": 0, "t": 26, "d": [151,9], "a": 1 },
+						{ "px": [200,0], "src": [40,80], "f": 0, "t": 26, "d": [151,10], "a": 1 },
+						{ "px": [220,0], "src": [40,80], "f": 0, "t": 26, "d": [151,11], "a": 1 },
+						{ "px": [240,0], "src": [40,80], "f": 0, "t": 26, "d": [151,12], "a": 1 },
+						{ "px": [360,0], "src": [40,80], "f": 0, "t": 26, "d": [151,18], "a": 1 },
+						{ "px": [380,0], "src": [40,80], "f": 0, "t": 26, "d": [151,19], "a": 1 },
+						{ "px": [0,0], "src": [80,40], "f": 0, "t": 16, "d": [150,0], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [0,220], "src": [20,0], "f": 0, "t": 1, "d": [149,220], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
+						{ "px": [140,220], "src": [20,0], "f": 0, "t": 1, "d": [149,227], "a": 1 },
+						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [149,228], "a": 1 },
+						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,229], "a": 1 },
+						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [149,230], "a": 1 },
+						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [149,231], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
+						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
+						{ "px": [140,0], "src": [0,80], "f": 0, "t": 24, "d": [148,7], "a": 1 },
+						{ "px": [340,0], "src": [0,80], "f": 0, "t": 24, "d": [148,17], "a": 1 },
+						{ "px": [260,0], "src": [80,80], "f": 0, "t": 28, "d": [147,13], "a": 1 },
+						{ "px": [0,140], "src": [80,80], "f": 0, "t": 28, "d": [147,140], "a": 1 },
+						{ "px": [380,60], "src": [0,0], "f": 0, "t": 0, "d": [145,79], "a": 1 },
+						{ "px": [20,20], "src": [20,100], "f": 0, "t": 31, "d": [141,21], "a": 1 },
+						{ "px": [40,20], "src": [20,100], "f": 0, "t": 31, "d": [141,22], "a": 1 },
+						{ "px": [140,80], "src": [20,100], "f": 0, "t": 31, "d": [141,87], "a": 1 },
+						{ "px": [20,120], "src": [20,100], "f": 0, "t": 31, "d": [141,121], "a": 1 },
+						{ "px": [40,120], "src": [20,100], "f": 0, "t": 31, "d": [141,122], "a": 1 },
+						{ "px": [60,20], "src": [80,100], "f": 0, "t": 34, "d": [140,23], "a": 1 },
+						{ "px": [160,80], "src": [80,100], "f": 0, "t": 34, "d": [140,88], "a": 1 },
+						{ "px": [60,120], "src": [80,100], "f": 0, "t": 34, "d": [140,123], "a": 1 },
+						{ "px": [120,80], "src": [0,100], "f": 0, "t": 30, "d": [139,86], "a": 1 }
+					],
+					"seed": 6790342,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "8675e042-e4f0-11f1-a6b2-bd30b5d5ec65",
+					"levelId": 226,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 4942105,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "SlamSwitch",
+							"__grid": [10,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 1, "x": 112, "y": 0, "w": 16, "h": 16 },
+							"__smartColor": "#733E39",
+							"iid": "4f76fdd0-e4f0-11f1-a6b2-87e0472f0464",
+							"width": 20,
+							"height": 20,
+							"defUid": 230,
+							"px": [200,200],
+							"fieldInstances": [
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 231, "realEditorValues": [] },
+								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 232, "realEditorValues": [] }
+							],
+							"__worldX": 3340,
+							"__worldY": 840
+						},
+						{
+							"__identifier": "SwitchDoor",
+							"__grid": [0,8],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 189, "x": 0, "y": 0, "w": 10, "h": 10 },
+							"__smartColor": "#E4A672",
+							"iid": "517035c0-e4f0-11f1-a6b2-658d5a9c9270",
+							"width": 20,
+							"height": 20,
+							"defUid": 82,
+							"px": [0,160],
+							"fieldInstances": [
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+							],
+							"__worldX": 3140,
+							"__worldY": 800
+						},
+						{
+							"__identifier": "SwitchDoor",
+							"__grid": [0,9],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 189, "x": 0, "y": 0, "w": 10, "h": 10 },
+							"__smartColor": "#E4A672",
+							"iid": "51a99540-e4f0-11f1-a6b2-b78d32f67ace",
+							"width": 20,
+							"height": 20,
+							"defUid": 82,
+							"px": [0,180],
+							"fieldInstances": [
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+							],
+							"__worldX": 3140,
+							"__worldY": 820
+						},
+						{
+							"__identifier": "SwitchDoor",
+							"__grid": [0,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 189, "x": 0, "y": 0, "w": 10, "h": 10 },
+							"__smartColor": "#E4A672",
+							"iid": "51e3b810-e4f0-11f1-a6b2-39c68d67fe68",
+							"width": 20,
+							"height": 20,
+							"defUid": 82,
+							"px": [0,200],
+							"fieldInstances": [
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+							],
+							"__worldX": 3140,
+							"__worldY": 840
+						}
+					]
+				}
+			],
+			"__neighbours": [
+				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "s" },
+				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "sw" },
+				{ "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "e" },
+				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "w" },
+				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "n" }
+			]
+		},
+		{
+			"identifier": "Level_18",
+			"iid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86",
+			"uid": 227,
+			"worldX": 2740,
+			"worldY": 640,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "acec1bd1-e4f0-11f1-a6b2-43e025e972ef",
+					"levelId": 227,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [0,0], "src": [40,40], "f": 0, "t": 14, "d": [153,0], "a": 1 },
+						{ "px": [380,0], "src": [40,40], "f": 0, "t": 14, "d": [153,19], "a": 1 },
+						{ "px": [0,220], "src": [40,40], "f": 0, "t": 14, "d": [153,220], "a": 1 },
+						{ "px": [380,220], "src": [40,40], "f": 0, "t": 14, "d": [153,239], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [380,160], "src": [0,40], "f": 0, "t": 12, "d": [152,179], "a": 1 },
+						{ "px": [380,180], "src": [0,40], "f": 0, "t": 12, "d": [152,199], "a": 1 },
+						{ "px": [380,200], "src": [0,40], "f": 0, "t": 12, "d": [152,219], "a": 1 },
+						{ "px": [20,0], "src": [40,80], "f": 0, "t": 26, "d": [151,1], "a": 1 },
+						{ "px": [40,0], "src": [40,80], "f": 0, "t": 26, "d": [151,2], "a": 1 },
+						{ "px": [60,0], "src": [40,80], "f": 0, "t": 26, "d": [151,3], "a": 1 },
+						{ "px": [80,0], "src": [40,80], "f": 0, "t": 26, "d": [151,4], "a": 1 },
+						{ "px": [100,0], "src": [40,80], "f": 0, "t": 26, "d": [151,5], "a": 1 },
+						{ "px": [120,0], "src": [40,80], "f": 0, "t": 26, "d": [151,6], "a": 1 },
+						{ "px": [140,0], "src": [40,80], "f": 0, "t": 26, "d": [151,7], "a": 1 },
+						{ "px": [160,0], "src": [40,80], "f": 0, "t": 26, "d": [151,8], "a": 1 },
+						{ "px": [180,0], "src": [40,80], "f": 0, "t": 26, "d": [151,9], "a": 1 },
+						{ "px": [200,0], "src": [40,80], "f": 0, "t": 26, "d": [151,10], "a": 1 },
+						{ "px": [220,0], "src": [40,80], "f": 0, "t": 26, "d": [151,11], "a": 1 },
+						{ "px": [240,0], "src": [40,80], "f": 0, "t": 26, "d": [151,12], "a": 1 },
+						{ "px": [260,0], "src": [40,80], "f": 0, "t": 26, "d": [151,13], "a": 1 },
+						{ "px": [280,0], "src": [40,80], "f": 0, "t": 26, "d": [151,14], "a": 1 },
+						{ "px": [300,0], "src": [40,80], "f": 0, "t": 26, "d": [151,15], "a": 1 },
+						{ "px": [320,0], "src": [40,80], "f": 0, "t": 26, "d": [151,16], "a": 1 },
+						{ "px": [340,0], "src": [40,80], "f": 0, "t": 26, "d": [151,17], "a": 1 },
+						{ "px": [360,0], "src": [40,80], "f": 0, "t": 26, "d": [151,18], "a": 1 },
+						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
+						{ "px": [0,140], "src": [80,40], "f": 0, "t": 16, "d": [150,140], "a": 1 },
+						{ "px": [0,160], "src": [80,40], "f": 0, "t": 16, "d": [150,160], "a": 1 },
+						{ "px": [0,180], "src": [80,40], "f": 0, "t": 16, "d": [150,180], "a": 1 },
+						{ "px": [0,200], "src": [80,40], "f": 0, "t": 16, "d": [150,200], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
+						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
+						{ "px": [140,220], "src": [80,0], "f": 0, "t": 4, "d": [146,227], "a": 1 },
+						{ "px": [220,220], "src": [0,0], "f": 0, "t": 0, "d": [145,231], "a": 1 }
+					],
+					"seed": 2375160,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "acec1bd2-e4f0-11f1-a6b2-0368d93c89ff",
+					"levelId": 227,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 2235166,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": [
+				{ "levelIid": "5d1a2350-bde0-11f1-a405-254fa8219d56", "dir": "sw" },
+				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "se" },
+				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "s" },
+				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "e" },
+				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "ne" }
+			]
+		},
+		{
+			"identifier": "Level_19",
+			"iid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04",
+			"uid": 228,
+			"worldX": 3140,
+			"worldY": 400,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "dd5720d1-e4f0-11f1-a6b2-8dc593921284",
+					"levelId": 228,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [0,0], "src": [40,40], "f": 0, "t": 14, "d": [153,0], "a": 1 },
+						{ "px": [380,0], "src": [40,40], "f": 0, "t": 14, "d": [153,19], "a": 1 },
+						{ "px": [0,140], "src": [40,40], "f": 0, "t": 14, "d": [153,140], "a": 1 },
+						{ "px": [380,220], "src": [40,40], "f": 0, "t": 14, "d": [153,239], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [380,160], "src": [0,40], "f": 0, "t": 12, "d": [152,179], "a": 1 },
+						{ "px": [380,180], "src": [0,40], "f": 0, "t": 12, "d": [152,199], "a": 1 },
+						{ "px": [380,200], "src": [0,40], "f": 0, "t": 12, "d": [152,219], "a": 1 },
+						{ "px": [140,220], "src": [0,40], "f": 0, "t": 12, "d": [152,227], "a": 1 },
+						{ "px": [20,0], "src": [40,80], "f": 0, "t": 26, "d": [151,1], "a": 1 },
+						{ "px": [40,0], "src": [40,80], "f": 0, "t": 26, "d": [151,2], "a": 1 },
+						{ "px": [60,0], "src": [40,80], "f": 0, "t": 26, "d": [151,3], "a": 1 },
+						{ "px": [80,0], "src": [40,80], "f": 0, "t": 26, "d": [151,4], "a": 1 },
+						{ "px": [100,0], "src": [40,80], "f": 0, "t": 26, "d": [151,5], "a": 1 },
+						{ "px": [120,0], "src": [40,80], "f": 0, "t": 26, "d": [151,6], "a": 1 },
+						{ "px": [140,0], "src": [40,80], "f": 0, "t": 26, "d": [151,7], "a": 1 },
+						{ "px": [160,0], "src": [40,80], "f": 0, "t": 26, "d": [151,8], "a": 1 },
+						{ "px": [180,0], "src": [40,80], "f": 0, "t": 26, "d": [151,9], "a": 1 },
+						{ "px": [200,0], "src": [40,80], "f": 0, "t": 26, "d": [151,10], "a": 1 },
+						{ "px": [220,0], "src": [40,80], "f": 0, "t": 26, "d": [151,11], "a": 1 },
+						{ "px": [240,0], "src": [40,80], "f": 0, "t": 26, "d": [151,12], "a": 1 },
+						{ "px": [260,0], "src": [40,80], "f": 0, "t": 26, "d": [151,13], "a": 1 },
+						{ "px": [280,0], "src": [40,80], "f": 0, "t": 26, "d": [151,14], "a": 1 },
+						{ "px": [300,0], "src": [40,80], "f": 0, "t": 26, "d": [151,15], "a": 1 },
+						{ "px": [320,0], "src": [40,80], "f": 0, "t": 26, "d": [151,16], "a": 1 },
+						{ "px": [340,0], "src": [40,80], "f": 0, "t": 26, "d": [151,17], "a": 1 },
+						{ "px": [360,0], "src": [40,80], "f": 0, "t": 26, "d": [151,18], "a": 1 },
+						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [140,100], "src": [80,40], "f": 0, "t": 16, "d": [150,107], "a": 1 },
+						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
+						{ "px": [0,160], "src": [80,40], "f": 0, "t": 16, "d": [150,160], "a": 1 },
+						{ "px": [0,180], "src": [80,40], "f": 0, "t": 16, "d": [150,180], "a": 1 },
+						{ "px": [140,180], "src": [80,40], "f": 0, "t": 16, "d": [150,187], "a": 1 },
+						{ "px": [0,200], "src": [80,40], "f": 0, "t": 16, "d": [150,200], "a": 1 },
+						{ "px": [0,220], "src": [80,40], "f": 0, "t": 16, "d": [150,220], "a": 1 },
+						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [149,228], "a": 1 },
+						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,229], "a": 1 },
+						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [149,230], "a": 1 },
+						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [149,231], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
+						{ "px": [260,220], "src": [80,0], "f": 0, "t": 4, "d": [146,233], "a": 1 },
+						{ "px": [340,220], "src": [0,0], "f": 0, "t": 0, "d": [145,237], "a": 1 },
+						{ "px": [140,80], "src": [100,40], "f": 0, "t": 17, "d": [144,87], "a": 1 },
+						{ "px": [140,120], "src": [100,40], "f": 0, "t": 17, "d": [144,127], "a": 1 },
+						{ "px": [140,140], "src": [100,40], "f": 0, "t": 17, "d": [144,147], "a": 1 },
+						{ "px": [140,160], "src": [100,40], "f": 0, "t": 17, "d": [144,167], "a": 1 },
+						{ "px": [140,200], "src": [100,40], "f": 0, "t": 17, "d": [144,207], "a": 1 },
+						{ "px": [140,60], "src": [100,0], "f": 0, "t": 5, "d": [142,67], "a": 1 },
+						{ "px": [120,100], "src": [20,100], "f": 0, "t": 31, "d": [141,106], "a": 1 },
+						{ "px": [20,140], "src": [20,100], "f": 0, "t": 31, "d": [141,141], "a": 1 },
+						{ "px": [120,180], "src": [20,100], "f": 0, "t": 31, "d": [141,186], "a": 1 },
+						{ "px": [40,140], "src": [80,100], "f": 0, "t": 34, "d": [140,142], "a": 1 },
+						{ "px": [100,100], "src": [0,100], "f": 0, "t": 30, "d": [139,105], "a": 1 },
+						{ "px": [100,180], "src": [0,100], "f": 0, "t": 30, "d": [139,185], "a": 1 }
+					],
+					"seed": 9435782,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "dd5720d2-e4f0-11f1-a6b2-6daac967c6cc",
+					"levelId": 228,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 160850,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "Breakable",
+							"__grid": [14,11],
+							"__pivot": [0,0],
+							"__tags": ["Breakable"],
+							"__tile": null,
+							"__smartColor": "#EAD4AA",
+							"iid": "0b6968c0-e4f0-11f1-a6b2-31725f446732",
+							"width": 20,
+							"height": 20,
+							"defUid": 72,
+							"px": [280,220],
+							"fieldInstances": [],
+							"__worldX": 3420,
+							"__worldY": 620
+						},
+						{
+							"__identifier": "Breakable",
+							"__grid": [15,11],
+							"__pivot": [0,0],
+							"__tags": ["Breakable"],
+							"__tile": null,
+							"__smartColor": "#EAD4AA",
+							"iid": "0b91b140-e4f0-11f1-a6b2-63a4e9446e65",
+							"width": 20,
+							"height": 20,
+							"defUid": 72,
+							"px": [300,220],
+							"fieldInstances": [],
+							"__worldX": 3440,
+							"__worldY": 620
+						},
+						{
+							"__identifier": "Breakable",
+							"__grid": [16,11],
+							"__pivot": [0,0],
+							"__tags": ["Breakable"],
+							"__tile": null,
+							"__smartColor": "#EAD4AA",
+							"iid": "0bb8c140-e4f0-11f1-a6b2-2fe09ac612bb",
+							"width": 20,
+							"height": 20,
+							"defUid": 72,
+							"px": [320,220],
+							"fieldInstances": [],
+							"__worldX": 3460,
+							"__worldY": 620
+						},
+						{
+							"__identifier": "Chest",
+							"__grid": [18,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#0099DB",
+							"iid": "3e2143f0-e4f0-11f1-a6b2-394391935b9c",
+							"width": 20,
+							"height": 20,
+							"defUid": 197,
+							"px": [360,200],
+							"fieldInstances": [{ "__identifier": "ability", "__type": "LocalEnum.Abilities", "__value": "Slam", "__tile": null, "defUid": 222, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["Slam"]
+							}] }],
+							"__worldX": 3500,
+							"__worldY": 600
+						}
+					]
+				}
+			],
+			"__neighbours": [ { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "se" }, { "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "s" }, { "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "sw" } ]
+		},
+		{
+			"identifier": "Level_20",
+			"iid": "7d115370-e4f0-11f1-a6b2-3d554159a180",
+			"uid": 229,
+			"worldX": 2740,
+			"worldY": 1120,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "7d115371-e4f0-11f1-a6b2-b1b42b353396",
+					"levelId": 229,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [0,220], "src": [40,40], "f": 0, "t": 14, "d": [153,220], "a": 1 },
+						{ "px": [380,220], "src": [40,40], "f": 0, "t": 14, "d": [153,239], "a": 1 },
+						{ "px": [380,0], "src": [0,40], "f": 0, "t": 12, "d": [152,19], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [380,160], "src": [0,40], "f": 0, "t": 12, "d": [152,179], "a": 1 },
+						{ "px": [380,180], "src": [0,40], "f": 0, "t": 12, "d": [152,199], "a": 1 },
+						{ "px": [380,200], "src": [0,40], "f": 0, "t": 12, "d": [152,219], "a": 1 },
+						{ "px": [0,0], "src": [80,40], "f": 0, "t": 16, "d": [150,0], "a": 1 },
+						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
+						{ "px": [0,140], "src": [80,40], "f": 0, "t": 16, "d": [150,140], "a": 1 },
+						{ "px": [0,160], "src": [80,40], "f": 0, "t": 16, "d": [150,160], "a": 1 },
+						{ "px": [0,180], "src": [80,40], "f": 0, "t": 16, "d": [150,180], "a": 1 },
+						{ "px": [0,200], "src": [80,40], "f": 0, "t": 16, "d": [150,200], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
+						{ "px": [140,220], "src": [20,0], "f": 0, "t": 1, "d": [149,227], "a": 1 },
+						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [149,228], "a": 1 },
+						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,229], "a": 1 },
+						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [149,230], "a": 1 },
+						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [149,231], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
+						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 }
+					],
+					"seed": 6259956,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "7d115372-e4f0-11f1-a6b2-535933b80563",
+					"levelId": 229,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 6591764,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": [ { "levelIid": "5d1a2350-bde0-11f1-a405-254fa8219d56", "dir": "nw" }, { "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "ne" }, { "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "n" } ]
 		}
 	],
 	"worlds": [],
