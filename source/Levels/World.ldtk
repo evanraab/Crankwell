@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 237,
+	"nextUid": 238,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -3453,6 +3453,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "dialogueId",
+					"doc": null,
+					"__type": "String",
+					"uid": 237,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
 				}
 			]
 		},
@@ -4805,6 +4842,31 @@
 							"fieldInstances": [],
 							"__worldX": 2040,
 							"__worldY": 940
+						},
+						{
+							"__identifier": "DialogueTrigger",
+							"__grid": [72,7],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"iid": "d15f5ca0-e4f0-11f1-9924-91ba80c757f9",
+							"width": 20,
+							"height": 20,
+							"defUid": 233,
+							"px": [1440,140],
+							"fieldInstances": [
+								{ "__identifier": "dialogueId", "__type": "String", "__value": "flutterHint", "__tile": null, "defUid": 234, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["flutterHint"]
+								}] },
+								{ "__identifier": "once", "__type": "Bool", "__value": true, "__tile": null, "defUid": 235, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							],
+							"__worldX": 1960,
+							"__worldY": 1020
 						}
 					]
 				}
@@ -9767,10 +9829,13 @@
 							"height": 20,
 							"defUid": 197,
 							"px": [360,200],
-							"fieldInstances": [{ "__identifier": "ability", "__type": "LocalEnum.Abilities", "__value": "Slam", "__tile": null, "defUid": 222, "realEditorValues": [{
-								"id": "V_String",
-								"params": ["Slam"]
-							}] }],
+							"fieldInstances": [
+								{ "__identifier": "ability", "__type": "LocalEnum.Abilities", "__value": "Slam", "__tile": null, "defUid": 222, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Slam"]
+								}] },
+								{ "__identifier": "dialogueId", "__type": "String", "__value": null, "__tile": null, "defUid": 237, "realEditorValues": [] }
+							],
 							"__worldX": 3500,
 							"__worldY": 600
 						},
