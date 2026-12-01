@@ -3857,7 +3857,9 @@
 			{ "id": "DoorSwitch", "tileRect": null, "color": 12470831 },
 			{ "id": "FireSwitch", "tileRect": null, "color": 14120515 },
 			{ "id": "FireA", "tileRect": null, "color": 15389866 },
-			{ "id": "FireB", "tileRect": null, "color": 14984818 }
+			{ "id": "FireB", "tileRect": null, "color": 14984818 },
+			{ "id": "DoorA", "tileRect": null, "color": 7552569 },
+			{ "id": "DoorB", "tileRect": null, "color": 4073265 }
 		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "CameraPeek", "uid": 121, "values": [
 			{ "id": "None", "tileRect": null, "color": 15389866 },
@@ -8424,7 +8426,10 @@
 							"px": [380,160],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorA", "__tile": null, "defUid": 86, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorA"]
+								}] }
 							],
 							"__worldX": 3520,
 							"__worldY": 1040
@@ -8443,7 +8448,10 @@
 							"px": [380,180],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorA", "__tile": null, "defUid": 86, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorA"]
+								}] }
 							],
 							"__worldX": 3520,
 							"__worldY": 1060
@@ -8462,7 +8470,10 @@
 							"px": [380,200],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorA", "__tile": null, "defUid": 86, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorA"]
+								}] }
 							],
 							"__worldX": 3520,
 							"__worldY": 1080
@@ -8480,7 +8491,10 @@
 							"defUid": 87,
 							"px": [100,60],
 							"fieldInstances": [
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 90, "realEditorValues": [] },
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorA", "__tile": null, "defUid": 90, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorA"]
+								}] },
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
 							],
 							"__worldX": 3240,
@@ -9120,7 +9134,10 @@
 							"defUid": 230,
 							"px": [120,180],
 							"fieldInstances": [
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 231, "realEditorValues": [] },
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorB", "__tile": null, "defUid": 231, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorB"]
+								}] },
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 232, "realEditorValues": [] }
 							],
 							"__worldX": 3260,
@@ -9140,7 +9157,10 @@
 							"px": [0,160],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorB", "__tile": null, "defUid": 86, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorB"]
+								}] }
 							],
 							"__worldX": 3140,
 							"__worldY": 800
@@ -9159,7 +9179,10 @@
 							"px": [0,180],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorB", "__tile": null, "defUid": 86, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorB"]
+								}] }
 							],
 							"__worldX": 3140,
 							"__worldY": 820
@@ -9194,7 +9217,10 @@
 							"px": [0,140],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorB", "__tile": null, "defUid": 86, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorB"]
+								}] }
 							],
 							"__worldX": 3140,
 							"__worldY": 780
