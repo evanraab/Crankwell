@@ -78,7 +78,8 @@ function Player:init(x, y, gameManager)
     self:addState("run", 2, 4, {tickStep = 4})
     self:addState("jump", 4, 4)
     self:addState("fall", 6, 6)
-    self:addState("flutter", 7, 10, {tickStep = 4})
+    self:addState("land", 7, 8, {tickStep = 4, nextAnimation = "idle"}) -- plays once, then hands off to idle
+    self:addState("flutter", 9, 12, {tickStep = 4})
     self:playAnimation()
 
     -- sprite stuff
@@ -224,7 +225,7 @@ function Player:handleState()
         state = self.airState
     end
 
-    if state == "idle" or state == "run" then
+    if state == "idle" or state == "run" or state == "land" then
         self:applyGravity()
         self.movement:handleGroundInput(self)
         if (not self.touchingGround) and self.coyoteTimer <= 0 then
@@ -243,7 +244,7 @@ function Player:handleState()
     self.movement:handleAirInput(self)
     elseif state == "fall" then
         if self.touchingGround then
-            self:changeToIdleState()
+            self:changeToLandState()
         end
         self.movement:handleAirInput(self)
         self:handleAirJumpInput()
@@ -352,6 +353,11 @@ end
 function Player:changeToIdleState()
     self.flutter:refillFlutterFuel()
     self:changeState("idle")
+end
+
+function Player:changeToLandState()
+    self.flutter:refillFlutterFuel()
+    self:changeState("land")
 end
 
 -- physics helper functions
