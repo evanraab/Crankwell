@@ -76,9 +76,9 @@ function Player:init(x, y, gameManager)
 
     self:addState("idle", 1, 1)
     self:addState("run", 2, 4, {tickStep = 4})
-    self:addState("jump", 4, 4)
+    self:addState("jump", 5, 6, {tickStep = 4})
     self:addState("fall", 6, 6)
-    self:addState("land", 7, 8, {tickStep = 4, nextAnimation = "idle"}) -- plays once, then hands off to idle
+    self:addState("land", 7, 8, {tickStep = 2, nextAnimation = "idle"}) -- plays once, then hands off to idle
     self:addState("flutter", 9, 12, {tickStep = 4})
     self:playAnimation()
 
@@ -206,6 +206,20 @@ function Player:update()
     self:handleCoyoteTime()
     self:checkForConsumeJump()
     self:updateFlutterAnimation()
+end
+
+-- States that play once and then hold their last frame. AnimatedSprite's own `loop = false`
+-- can't do this: with no nextAnimation it stops the sprite and clears currentState.
+-- changeState() calls playAnimation(), so the next state change resumes animating.
+local HOLD_LAST_FRAME_STATES <const> = { jump = true }
+
+function Player:updateAnimation()
+    Player.super.updateAnimation(self)
+    local state = self:getCurrentState()
+    if state and HOLD_LAST_FRAME_STATES[self.currentState]
+        and self:getCurrentFrameLocalIndex() >= state.framesCount then
+        self:pauseAnimation()
+    end
 end
 
 -- "flutter" is a visual-only state layered over the jump/fall physics state.
