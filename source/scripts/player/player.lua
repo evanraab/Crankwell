@@ -31,6 +31,10 @@ local DOOR_COOLDOWN_FRAMES = 30 -- ~1s at 30fps before the player can use anothe
 local DEATH_SHAKE_MAGNITUDE = 3 -- pixels
 local DEATH_SHAKE_FRAMES = 10
 
+-- dust puffs
+local LAND_DUST_MIN_FALL_SPEED = 2 -- px/frame; tiny drops (step-downs) don't kick up dust
+local FEET_OFFSET_Y = 15 -- sprite centre to the bottom of the 32px frame
+
 local DEBUG = false
 
 -- cranking logic
@@ -195,7 +199,7 @@ function Player:update()
     if not self.slam.slamPhase then
         self.flutter:updateFlutterState(prevVy, self)
     end
-    self:onLanding(wasGrounded)
+    self:onLanding(wasGrounded, prevVy)
     self.flutter:updateFlutterFuel()
     self:handlePlayerFall()
     self:handleCoyoteTime()
@@ -263,6 +267,9 @@ function Player:handleCoyoteTime()
 end
 
 function Player:changeToJumpState()
+    if self.grounded then
+        self:kickUpDust(DustParticles.JUMP)
+    end
     self.yVelocity = self.jumpVelocity
     self.flutter:resetForJump()
     self.apexGlide:resetApexGlide()
@@ -280,6 +287,9 @@ end
 
 function Player:checkForConsumeJump()
     if self.jumpBufferTimer > 0 and (self.grounded or self.coyoteTimer > 0) then
+        if self.grounded then
+            self:kickUpDust(DustParticles.JUMP)
+        end
         self.yVelocity = JUMP_VELOCITY
         self.grounded = false
         self.jumpBufferTimer = 0
@@ -384,7 +394,14 @@ function Player:checkForCoyoteTime()
     end
 end
 
-function Player:onLanding(wasGrounded)
+function Player:kickUpDust(style)
+    DustParticles.puff(self.x, self.y + FEET_OFFSET_Y, style)
+end
+
+function Player:onLanding(wasGrounded, prevVy)
+    if self.grounded and not wasGrounded and (prevVy or 0) >= LAND_DUST_MIN_FALL_SPEED then
+        self:kickUpDust(DustParticles.LAND)
+    end
     if self.grounded then
         if self.slam:isPowerSlamming() and self.gameManager then
             self.gameManager.camera:shake(SLAM_SHAKE_MAGNITUDE, SLAM_SHAKE_FRAMES)

@@ -11,6 +11,7 @@ import "CoreLibs/animation"
 import "scripts/libraries/LDtk"
 import "scripts/libraries/AnimatedSprite"
 import "scripts/effects/deathParticles" -- before enemies: they reference its styles at load time
+import "scripts/effects/dustParticles"
 import "scripts/environment/slopes"
 import "scripts/player/playerCollision"
 import "scripts/player/player"
