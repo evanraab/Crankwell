@@ -96,7 +96,7 @@ function Player:init(x, y, gameManager)
     self.movement = PlayerMovement(self)
     self.apexGlide = PlayerApexGlide()
    
-    -- physics properties
+    -- physics propderties
     self.x = x
     self.y = y
     self.xVelocity = 0

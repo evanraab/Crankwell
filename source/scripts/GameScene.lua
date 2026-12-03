@@ -5,6 +5,10 @@ local gfx <const> = playdate.graphics
 local ldtk <const> = LDtk
 
 local TILE_SIZE = 20
+-- The LDtk "Background" tile layer is drawn behind every other
+-- sprite, including ones left at the default z of 0
+local BACKGROUND_LAYER <const> = "Background"
+local BACKGROUND_Z <const> = -1000
 -- player.y to the bottom of its collide rect (32x32 sprite, centred, rect 6,8,19,23), plus 1px clearance
 local PLAYER_FEET_OFFSET <const> = 16
 
@@ -136,7 +140,7 @@ function GameScene:addTileLayers(level_name, offsetX, offsetY)
                 layerSprite:setTilemap(tilemap)
                 layerSprite:setCenter(0, 0)
                 layerSprite:moveTo(offsetX, offsetY)
-                layerSprite:setZIndex(layer.zIndex)
+                layerSprite:setZIndex(layer_name == BACKGROUND_LAYER and BACKGROUND_Z or layer.zIndex)
                 layerSprite:add()
 
                 local emptyTiles = ldtk.get_empty_tileIDs(level_name, "Solid", layer_name)
