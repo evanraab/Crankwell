@@ -101,7 +101,7 @@ function GameScene:init()
 
     Checkpoint.onActivated = function(cp) self:setCheckpoint(cp) end
 
-    self.spawnLevel = "Level_0"
+    self.spawnLevel = "Level_19"
     gfx.setBackgroundColor(gfx.kColorBlack)
     gfx.clear()
     local spawnRect = ldtk.get_rect(self.spawnLevel)

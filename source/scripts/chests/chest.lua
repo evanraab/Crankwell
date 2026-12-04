@@ -16,13 +16,31 @@ local openImage <const> = gfx.image.new("images/chests/chest_opened") -- taller:
 assert(closedImage and openImage, "missing images/chests/chest_closed.png or chest_opened.png")
 
 -- little "A" bubble shown above the chest while the player can open it
-local promptImage <const> = gfx.image.new(14, 16)
+-- The letter is drawn pixel by pixel: the system font's "A" is taller than the bubble and got clipped.
+local PROMPT_GLYPH <const> = {
+    "..###..",
+    ".##.##.",
+    "##...##",
+    "##...##",
+    "#######",
+    "#######",
+    "##...##",
+    "##...##",
+    "##...##",
+}
+local promptImage <const> = gfx.image.new(15, 15)
 gfx.pushContext(promptImage)
     gfx.setColor(gfx.kColorWhite)
-    gfx.fillRoundRect(0, 0, 14, 16, 4)
+    gfx.fillRoundRect(0, 0, 15, 15, 4)
     gfx.setColor(gfx.kColorBlack)
-    gfx.drawRoundRect(0, 0, 14, 16, 4)
-    gfx.drawTextAligned("A", 7, 1, kTextAlignment.center)
+    gfx.drawRoundRect(0, 0, 15, 15, 4)
+    for row, line in ipairs(PROMPT_GLYPH) do
+        for col = 1, #line do
+            if line:sub(col, col) == "#" then
+                gfx.fillRect(3 + col, 2 + row, 1, 1)
+            end
+        end
+    end
 gfx.popContext()
 
 function Chest:init(x, y, entity)

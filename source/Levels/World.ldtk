@@ -4790,7 +4790,7 @@
 						},
 						{
 							"__identifier": "Checkpoint",
-							"__grid": [99,2],
+							"__grid": [100,2],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
@@ -4799,9 +4799,9 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 129,
-							"px": [1980,40],
+							"px": [2000,40],
 							"fieldInstances": [],
-							"__worldX": 2500,
+							"__worldX": 2520,
 							"__worldY": 920
 						},
 						{
@@ -10729,7 +10729,7 @@
 						},
 						{
 							"__identifier": "PlayerStart",
-							"__grid": [6,10],
+							"__grid": [2,10],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
@@ -10738,9 +10738,9 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 130,
-							"px": [120,200],
+							"px": [40,200],
 							"fieldInstances": [],
-							"__worldX": 3260,
+							"__worldX": 3180,
 							"__worldY": 600
 						}
 					]
