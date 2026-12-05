@@ -15,4 +15,8 @@ Dialogues = {
         "You learned *Ground Pound*!",
         "Crank counterclockwise while midair to slam down!",
     },
+
+    flutterHint_2 = {
+        "Tip: you don't need to crank that hard either"
+    },
 }
