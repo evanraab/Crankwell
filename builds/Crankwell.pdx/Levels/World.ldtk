@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 243,
+	"nextUid": 244,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -4074,6 +4074,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "helperImage",
+					"doc": null,
+					"__type": "String",
+					"uid": 243,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
 				}
 			]
 		}
@@ -5010,10 +5047,16 @@
 							"height": 20,
 							"defUid": 241,
 							"px": [160,200],
-							"fieldInstances": [{ "__identifier": "dialogueId", "__type": "String", "__value": "flutterHint_2", "__tile": null, "defUid": 242, "realEditorValues": [{
-								"id": "V_String",
-								"params": ["flutterHint_2"]
-							}] }],
+							"fieldInstances": [
+								{ "__identifier": "dialogueId", "__type": "String", "__value": "flutterHint_2", "__tile": null, "defUid": 242, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["flutterHint_2"]
+								}] },
+								{ "__identifier": "helperImage", "__type": "String", "__value": "crank", "__tile": null, "defUid": 243, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crank"]
+								}] }
+							],
 							"__worldX": 680,
 							"__worldY": 1080
 						}

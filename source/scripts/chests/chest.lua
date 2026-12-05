@@ -80,7 +80,7 @@ function Chest:open(player)
     self:onOpened(player)
     -- optional LDtk field: dialogue shown after opening (the reward stays visible under it)
     if self.fields.dialogueId then
-        DialogueBox.show(self.fields.dialogueId)
+        DialogueBox.show(self.fields.dialogueId, nil, self.fields.helperImage)
     end
 end
 

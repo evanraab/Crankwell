@@ -31,7 +31,7 @@ function Collectible:pickUp(player)
     self.fields.pickedUp = true
     self:remove()
     if self.fields.dialogueId then
-        DialogueBox.show(self.fields.dialogueId)
+        DialogueBox.show(self.fields.dialogueId, nil, self.fields.helperImage)
     end
 end
 

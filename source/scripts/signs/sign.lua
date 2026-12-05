@@ -6,6 +6,7 @@ local gfx <const> = pd.graphics
 --
 -- LDtk entity "Sign" (32x32, pivot top-left), fields:
 --   dialogueId (String)  key into Dialogues (scripts/dialogue/dialogues.lua)
+--   helperImage (String) optional: picture shown in the box, a name in images/helpers/
 
 local SIGN_SIZE <const> = 20
 
@@ -43,7 +44,7 @@ function Sign:update()
 
     -- the game pauses while dialogue is open, so this only runs when the box is closed
     if playerHere and self.dialogueId and pd.buttonJustPressed(pd.kButtonA) then
-        DialogueBox.show(self.dialogueId)
+        DialogueBox.show(self.dialogueId, nil, self.fields.helperImage)
     end
 end
 

@@ -7,6 +7,8 @@ local gfx <const> = playdate.graphics
 --   dialogueId (String)  key into Dialogues (scripts/dialogue/dialogues.lua)
 --   once       (Bool)    optional, default true: only ever fires once.
 --                        false: fires every time the player enters the area.
+--   helperImage (String) optional: picture shown in the box, a name in images/helpers/
+--                        (e.g. "crank", "crank_ccw"). Overrides the dialogue's own.
 
 --- @class DialogueTrigger: playdate.graphics.sprite
 --- @overload fun(...): DialogueTrigger
@@ -48,7 +50,7 @@ function DialogueTrigger:update()
 
     -- fire on entering, not every frame spent inside
     if inside and not self.playerInside and not DialogueBox.isOpen() then
-        if DialogueBox.show(self.dialogueId) and self.once then
+        if DialogueBox.show(self.dialogueId, nil, self.fields.helperImage) and self.once then
             self.fields.triggered = true
             self:remove()
             return

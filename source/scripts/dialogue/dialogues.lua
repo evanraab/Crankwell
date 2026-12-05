@@ -1,13 +1,18 @@
 -- All dialogue text, keyed by id. A DialogueTrigger's `dialogueId` field in LDtk
 -- must match one of these keys. Each entry is a list of pages; A advances a page.
 -- Note: playdate's drawText treats *text* as bold and _text_ as italic.
+-- Optional helperImage = "<name>" shows a picture from images/helpers/ above the
+-- box ("crank" turns clockwise, "crank_ccw" counterclockwise). An LDtk helperImage field
+-- on the trigger/sign/chest overrides it.
 Dialogues = {
     flutterHint = {
         "Turn the crank to get a jump boost.",
+        helperImage = "crank",
     },
 
     slamHint = {
         "Crank counterclockwise to ground pound!",
+        helperImage = "crank_ccw",
     },
 
     -- shown after collecting an item / opening a chest whose LDtk dialogueId is "gotSlam"
