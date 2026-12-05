@@ -78,7 +78,8 @@ local entitySpawners <const> = {
     Chest = function(x, y, e) Chest(x, y, e) end,
     PushBlock = function(x, y, e) PushBlock(x, y, e) end,
     SlamSwitch = function(x, y, e) SlamSwitch(x, y, e) end,
-    DialogueTrigger = function(x, y, e) DialogueTrigger(x, y, e) end
+    DialogueTrigger = function(x, y, e) DialogueTrigger(x, y, e) end,
+    Sign = function(x, y, e) Sign(x, y, e) end
 }
 
 ---@class GameScene
@@ -101,7 +102,7 @@ function GameScene:init()
 
     Checkpoint.onActivated = function(cp) self:setCheckpoint(cp) end
 
-    self.spawnLevel = "Level_19"
+    self.spawnLevel = "Level_0"
     gfx.setBackgroundColor(gfx.kColorBlack)
     gfx.clear()
     local spawnRect = ldtk.get_rect(self.spawnLevel)

@@ -51,7 +51,9 @@ import "scripts/inventory/inventory"
 import "scripts/inventory/collectible"
 import "scripts/player/ability"
 import "scripts/inventory/key"
+import "scripts/ui/promptBubble" -- before chest and sign: they use its "A" bubble image
 import "scripts/chests/chest"
+import "scripts/signs/sign"
 
 import "scripts/stateMachine/stateMachine"
 

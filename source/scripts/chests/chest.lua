@@ -15,34 +15,6 @@ local closedImage <const> = gfx.image.new("images/chests/chest_closed")
 local openImage <const> = gfx.image.new("images/chests/chest_opened") -- taller: the lid sticks up
 assert(closedImage and openImage, "missing images/chests/chest_closed.png or chest_opened.png")
 
--- little "A" bubble shown above the chest while the player can open it
--- The letter is drawn pixel by pixel: the system font's "A" is taller than the bubble and got clipped.
-local PROMPT_GLYPH <const> = {
-    "..###..",
-    ".##.##.",
-    "##...##",
-    "##...##",
-    "#######",
-    "#######",
-    "##...##",
-    "##...##",
-    "##...##",
-}
-local promptImage <const> = gfx.image.new(15, 15)
-gfx.pushContext(promptImage)
-    gfx.setColor(gfx.kColorWhite)
-    gfx.fillRoundRect(0, 0, 15, 15, 4)
-    gfx.setColor(gfx.kColorBlack)
-    gfx.drawRoundRect(0, 0, 15, 15, 4)
-    for row, line in ipairs(PROMPT_GLYPH) do
-        for col = 1, #line do
-            if line:sub(col, col) == "#" then
-                gfx.fillRect(3 + col, 2 + row, 1, 1)
-            end
-        end
-    end
-gfx.popContext()
-
 function Chest:init(x, y, entity)
     Chest.super.init(self)
 
@@ -58,7 +30,7 @@ function Chest:init(x, y, entity)
     self:setTag(TAGS.Interactable)
     self:add()
 
-    self.prompt = gfx.sprite.new(promptImage)
+    self.prompt = gfx.sprite.new(A_PROMPT_IMAGE) -- "A" bubble, from scripts/ui/promptBubble
     self.prompt:setZIndex(Z_INDEXES.Player + 1)
     self.prompt:moveTo(x + CHEST_WIDTH / 2, y - 10)
 end
