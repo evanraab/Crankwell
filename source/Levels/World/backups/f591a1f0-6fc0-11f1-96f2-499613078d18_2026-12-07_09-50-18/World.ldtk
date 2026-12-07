@@ -9181,7 +9181,10 @@
 								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
 								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							],
 							"__worldX": 3880,
 							"__worldY": 1220
@@ -9203,7 +9206,10 @@
 								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
 								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							],
 							"__worldX": 3900,
 							"__worldY": 1220
@@ -9225,7 +9231,10 @@
 								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
 								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							],
 							"__worldX": 3920,
 							"__worldY": 1220
@@ -9247,7 +9256,10 @@
 								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
 								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							],
 							"__worldX": 4040,
 							"__worldY": 1200
@@ -9268,8 +9280,11 @@
 								{ "__identifier": "upTime", "__type": "Int", "__value": 45, "__tile": null, "defUid": 210, "realEditorValues": [] },
 								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
 								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
-								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
+								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							],
 							"__worldX": 4060,
 							"__worldY": 1200
@@ -9290,15 +9305,18 @@
 								{ "__identifier": "upTime", "__type": "Int", "__value": 45, "__tile": null, "defUid": 210, "realEditorValues": [] },
 								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
 								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
-								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
+								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							],
 							"__worldX": 4080,
 							"__worldY": 1200
 						},
 						{
 							"__identifier": "PlayerStart",
-							"__grid": [0,2],
+							"__grid": [1,2],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
@@ -9307,9 +9325,9 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 130,
-							"px": [0,40],
+							"px": [20,40],
 							"fieldInstances": [],
-							"__worldX": 3780,
+							"__worldX": 3800,
 							"__worldY": 1160
 						}
 					]
@@ -11303,6 +11321,22 @@
 							],
 							"__worldX": 3700,
 							"__worldY": 1240
+						},
+						{
+							"__identifier": "PlayerStart",
+							"__grid": [1,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FEE761",
+							"iid": "f9205990-e4f0-11f1-96b2-937568940f75",
+							"width": 20,
+							"height": 20,
+							"defUid": 130,
+							"px": [20,200],
+							"fieldInstances": [],
+							"__worldX": 3160,
+							"__worldY": 1320
 						}
 					]
 				},

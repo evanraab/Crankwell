@@ -8798,9 +8798,9 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,
-						0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
-						1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,
-						0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+						1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 					],
 					"autoLayerTiles": [
@@ -8833,16 +8833,16 @@
 						{ "px": [40,60], "src": [80,0], "f": 0, "t": 4, "d": [146,62], "a": 1 },
 						{ "px": [360,40], "src": [20,100], "f": 0, "t": 31, "d": [141,58], "a": 1 },
 						{ "px": [380,40], "src": [20,100], "f": 0, "t": 31, "d": [141,59], "a": 1 },
-						{ "px": [280,100], "src": [20,100], "f": 0, "t": 31, "d": [141,114], "a": 1 },
+						{ "px": [260,100], "src": [20,100], "f": 0, "t": 31, "d": [141,113], "a": 1 },
 						{ "px": [120,120], "src": [20,100], "f": 0, "t": 31, "d": [141,126], "a": 1 },
-						{ "px": [200,160], "src": [20,100], "f": 0, "t": 31, "d": [141,170], "a": 1 },
-						{ "px": [300,100], "src": [80,100], "f": 0, "t": 34, "d": [140,115], "a": 1 },
+						{ "px": [200,180], "src": [20,100], "f": 0, "t": 31, "d": [141,190], "a": 1 },
+						{ "px": [280,100], "src": [80,100], "f": 0, "t": 34, "d": [140,114], "a": 1 },
 						{ "px": [140,120], "src": [80,100], "f": 0, "t": 34, "d": [140,127], "a": 1 },
-						{ "px": [220,160], "src": [80,100], "f": 0, "t": 34, "d": [140,171], "a": 1 },
+						{ "px": [220,180], "src": [80,100], "f": 0, "t": 34, "d": [140,191], "a": 1 },
 						{ "px": [340,40], "src": [0,100], "f": 0, "t": 30, "d": [139,57], "a": 1 },
-						{ "px": [260,100], "src": [0,100], "f": 0, "t": 30, "d": [139,113], "a": 1 },
+						{ "px": [240,100], "src": [0,100], "f": 0, "t": 30, "d": [139,112], "a": 1 },
 						{ "px": [100,120], "src": [0,100], "f": 0, "t": 30, "d": [139,125], "a": 1 },
-						{ "px": [180,160], "src": [0,100], "f": 0, "t": 30, "d": [139,169], "a": 1 }
+						{ "px": [180,180], "src": [0,100], "f": 0, "t": 30, "d": [139,189], "a": 1 }
 					],
 					"seed": 4727455,
 					"overrideTilesetUid": null,
@@ -9241,12 +9241,37 @@
 						},
 						{
 							"__identifier": "RetractingSpike",
-							"__grid": [13,4],
+							"__grid": [12,4],
 							"__pivot": [0,0],
 							"__tags": ["Hazzard"],
 							"__tile": null,
 							"__smartColor": "#E43B44",
 							"iid": "3aacd760-e4f0-11f1-8fa3-4d852fd3a5e6",
+							"width": 20,
+							"height": 20,
+							"defUid": 209,
+							"px": [240,80],
+							"fieldInstances": [
+								{ "__identifier": "upTime", "__type": "Int", "__value": 45, "__tile": null, "defUid": 210, "realEditorValues": [] },
+								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
+								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
+								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							],
+							"__worldX": 4020,
+							"__worldY": 1200
+						},
+						{
+							"__identifier": "RetractingSpike",
+							"__grid": [13,4],
+							"__pivot": [0,0],
+							"__tags": ["Hazzard"],
+							"__tile": null,
+							"__smartColor": "#E43B44",
+							"iid": "3ad85430-e4f0-11f1-8fa3-21d1f744ff83",
 							"width": 20,
 							"height": 20,
 							"defUid": 209,
@@ -9256,7 +9281,10 @@
 								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
 								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							],
 							"__worldX": 4040,
 							"__worldY": 1200
@@ -9268,7 +9296,7 @@
 							"__tags": ["Hazzard"],
 							"__tile": null,
 							"__smartColor": "#E43B44",
-							"iid": "3ad85430-e4f0-11f1-8fa3-21d1f744ff83",
+							"iid": "3b0075a0-e4f0-11f1-8fa3-97f46942f9b8",
 							"width": 20,
 							"height": 20,
 							"defUid": 209,
@@ -9278,36 +9306,17 @@
 								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
 								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
+								{ "__identifier": "startUp", "__type": "Bool", "__value": true, "__tile": null, "defUid": 214, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							],
 							"__worldX": 4060,
 							"__worldY": 1200
 						},
 						{
-							"__identifier": "RetractingSpike",
-							"__grid": [15,4],
-							"__pivot": [0,0],
-							"__tags": ["Hazzard"],
-							"__tile": null,
-							"__smartColor": "#E43B44",
-							"iid": "3b0075a0-e4f0-11f1-8fa3-97f46942f9b8",
-							"width": 20,
-							"height": 20,
-							"defUid": 209,
-							"px": [300,80],
-							"fieldInstances": [
-								{ "__identifier": "upTime", "__type": "Int", "__value": 45, "__tile": null, "defUid": 210, "realEditorValues": [] },
-								{ "__identifier": "downTime", "__type": "Int", "__value": 120, "__tile": null, "defUid": 211, "realEditorValues": [{ "id": "V_Int", "params": [120] }] },
-								{ "__identifier": "warnTime", "__type": "Int", "__value": 20, "__tile": null, "defUid": 212, "realEditorValues": [] },
-								{ "__identifier": "startOffset", "__type": "Int", "__value": 20, "__tile": null, "defUid": 213, "realEditorValues": [{ "id": "V_Int", "params": [20] }] },
-								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
-							],
-							"__worldX": 4080,
-							"__worldY": 1200
-						},
-						{
 							"__identifier": "PlayerStart",
-							"__grid": [0,2],
+							"__grid": [1,2],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
@@ -9316,9 +9325,9 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 130,
-							"px": [0,40],
+							"px": [20,40],
 							"fieldInstances": [],
-							"__worldX": 3780,
+							"__worldX": 3800,
 							"__worldY": 1160
 						}
 					]
@@ -11312,6 +11321,22 @@
 							],
 							"__worldX": 3700,
 							"__worldY": 1240
+						},
+						{
+							"__identifier": "PlayerStart",
+							"__grid": [1,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FEE761",
+							"iid": "f9205990-e4f0-11f1-96b2-937568940f75",
+							"width": 20,
+							"height": 20,
+							"defUid": 130,
+							"px": [20,200],
+							"fieldInstances": [],
+							"__worldX": 3160,
+							"__worldY": 1320
 						}
 					]
 				},
