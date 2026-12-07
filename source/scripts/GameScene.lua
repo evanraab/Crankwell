@@ -97,6 +97,7 @@ function GameScene:init()
 
     self.wantedLevels = {}   -- active level + its neighbours
     self.visitedLevels = {}  -- level name -> true once the player has been in it (map screen)
+    self.visitOrder = {}     -- visited level names, first visit first (map orders regions by it)
     self.pendingLoads = {}
     self.levelStarts = {}     -- level name -> {x, y} from PlayerStart entities
     self.checkpoint = nil     -- { level = "Level_2", x = ..., y = ..., sprite = cp }
@@ -233,7 +234,10 @@ function GameScene:setActiveLevel(level_name, loadNow)
     end
     self.level_name = level_name
     self.levelRect = ldtk.get_rect(level_name)
-    self.visitedLevels[level_name] = true -- revealed on the map screen
+    if not self.visitedLevels[level_name] then -- revealed on the map screen
+        self.visitedLevels[level_name] = true
+        self.visitOrder[#self.visitOrder + 1] = level_name
+    end
 
     local wanted = { [level_name] = true }
     for _, dir in ipairs(NEIGHBOUR_DIRECTIONS) do

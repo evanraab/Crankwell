@@ -2,43 +2,78 @@ local pd <const> = playdate
 local gfx <const> = pd.graphics
 local ldtk <const> = LDtk
 
--- Full-screen map, opened and closed with B. Only rooms the player has been in are drawn
--- (GameScene.visitedLevels, filled in by setActiveLevel). It opens centered on the player;
--- the d-pad scrolls it. While it is open main.lua pauses the game.
+-- Full-screen map, opened and closed with B. While it is open main.lua pauses the game.
+--
+-- The map has one page per region. A room's region is its LDtk level field "region"
+-- (String); rooms without one count as DEFAULT_REGION. Each page is scaled to fit all of
+-- that region's rooms, but only rooms the player has been in are drawn
+-- (GameScene.visitedLevels). Left/right flips between regions the player has found, in the
+-- order they were found. The only marker is a blinking dot where the player is.
 MapScreen = {
     scene = nil,
-    panX = 0, panY = 0, -- world point at the center of the screen
+    pages = {},   -- region names, in the order the player found them
+    page = 1,
 }
 
 local SCREEN_W <const> = 400
 local SCREEN_H <const> = 240
-local SCALE <const> = 1 / 10         -- a 400x240 room is drawn 40x24
-local SCROLL_SPEED <const> = 4       -- screen pixels per frame while the d-pad is held
-local BLINK_MS <const> = 300         -- current room / player marker blink
+local HEADER_H <const> = 24           -- region title strip
+local FOOTER_H <const> = 20           -- controls strip
+local MARGIN <const> = 12             -- space between the rooms and the screen/strips
+local MAX_SCALE <const> = 1 / 5       -- a small region isn't blown up past this (a 400x240 room -> 80x48)
+local BLINK_MS <const> = 300
+local DEFAULT_REGION <const> = "Hub"
+
+-- level name -> region name, and region name -> world bounds of ALL its rooms (visited or
+-- not, so a page's scale and layout stay the same as more of it is revealed)
+local regionOfLevel = nil
+local regionBounds = nil
+
+local function buildRegionTables()
+    regionOfLevel, regionBounds = {}, {}
+    for _, name in ipairs(ldtk.get_level_names()) do
+        local region = ldtk.get_custom_data(name, "region")
+        if type(region) ~= "string" or region == "" then region = DEFAULT_REGION end
+        regionOfLevel[name] = region
+
+        local r = ldtk.get_rect(name)
+        local b = regionBounds[region]
+        if not b then
+            regionBounds[region] = { minX = r.x, minY = r.y, maxX = r.x + r.width, maxY = r.y + r.height }
+        else
+            b.minX = math.min(b.minX, r.x)
+            b.minY = math.min(b.minY, r.y)
+            b.maxX = math.max(b.maxX, r.x + r.width)
+            b.maxY = math.max(b.maxY, r.y + r.height)
+        end
+    end
+end
 
 function MapScreen.isOpen()
     return MapScreen.scene ~= nil
 end
 
--- Bounds of every visited room, in world pixels, so scrolling can't wander off into nothing.
-local function visitedBounds(scene)
-    local minX, minY, maxX, maxY
-    for name in pairs(scene.visitedLevels) do
-        local r = ldtk.get_rect(name)
-        if r then
-            minX = math.min(minX or r.x, r.x)
-            minY = math.min(minY or r.y, r.y)
-            maxX = math.max(maxX or r.x + r.width, r.x + r.width)
-            maxY = math.max(maxY or r.y + r.height, r.y + r.height)
+function MapScreen.open(scene)
+    if not regionOfLevel then buildRegionTables() end
+    MapScreen.scene = scene
+
+    -- one page per region with at least one visited room, in order of discovery
+    local pages, seen = {}, {}
+    for _, name in ipairs(scene.visitOrder) do
+        local region = regionOfLevel[name]
+        if region and not seen[region] then
+            seen[region] = true
+            pages[#pages + 1] = region
         end
     end
-    return minX, minY, maxX, maxY
-end
+    MapScreen.pages = pages
 
-function MapScreen.open(scene)
-    MapScreen.scene = scene
-    local player = scene.player
-    MapScreen.panX, MapScreen.panY = player.x, player.y
+    -- open on the region the player is in
+    MapScreen.page = 1
+    local current = regionOfLevel[scene.level_name]
+    for i, region in ipairs(pages) do
+        if region == current then MapScreen.page = i end
+    end
 end
 
 function MapScreen.close()
@@ -54,66 +89,66 @@ function MapScreen.update()
         return
     end
 
-    local step = SCROLL_SPEED / SCALE
-    if pd.buttonIsPressed(pd.kButtonLeft) then MapScreen.panX -= step end
-    if pd.buttonIsPressed(pd.kButtonRight) then MapScreen.panX += step end
-    if pd.buttonIsPressed(pd.kButtonUp) then MapScreen.panY -= step end
-    if pd.buttonIsPressed(pd.kButtonDown) then MapScreen.panY += step end
-
-    local minX, minY, maxX, maxY = visitedBounds(MapScreen.scene)
-    if minX then
-        MapScreen.panX = math.max(minX, math.min(maxX, MapScreen.panX))
-        MapScreen.panY = math.max(minY, math.min(maxY, MapScreen.panY))
+    local count = #MapScreen.pages
+    if count > 1 then
+        if pd.buttonJustPressed(pd.kButtonLeft) then
+            MapScreen.page = (MapScreen.page - 2) % count + 1
+        elseif pd.buttonJustPressed(pd.kButtonRight) then
+            MapScreen.page = MapScreen.page % count + 1
+        end
     end
-end
-
-local function toScreen(wx, wy)
-    return SCREEN_W / 2 + (wx - MapScreen.panX) * SCALE,
-           SCREEN_H / 2 + (wy - MapScreen.panY) * SCALE
 end
 
 function MapScreen.draw()
     local scene = MapScreen.scene
     if not scene then return end
-    local blinkOn = (pd.getCurrentTimeMilliseconds() // BLINK_MS) % 2 == 0
+    local region = MapScreen.pages[MapScreen.page]
 
     gfx.pushContext()
     gfx.setDrawOffset(0, 0)
     gfx.setColor(gfx.kColorBlack)
     gfx.fillRect(0, 0, SCREEN_W, SCREEN_H)
 
-    -- visited rooms: white blocks with a 1px black gap, so neighbouring rooms stay distinct
-    for name in pairs(scene.visitedLevels) do
-        local r = ldtk.get_rect(name)
-        if r then
-            local x, y = toScreen(r.x, r.y)
-            local w, h = r.width * SCALE, r.height * SCALE
-            gfx.setColor(gfx.kColorWhite)
-            gfx.fillRect(x, y, w - 1, h - 1)
-            if name == scene.level_name then
-                -- the room you're in: dithered so it stands out
-                gfx.setDitherPattern(0.5, gfx.image.kDitherTypeBayer2x2)
-                gfx.fillRect(x + 2, y + 2, w - 5, h - 5)
-                gfx.setColor(gfx.kColorWhite)
+    local b = region and regionBounds[region]
+    if b then
+        -- fit the whole region into the space between the strips, centered
+        local areaW = SCREEN_W - MARGIN * 2
+        local areaH = SCREEN_H - HEADER_H - FOOTER_H - MARGIN * 2
+        local worldW, worldH = b.maxX - b.minX, b.maxY - b.minY
+        local scale = math.min(areaW / worldW, areaH / worldH, MAX_SCALE)
+        local originX = (SCREEN_W - worldW * scale) / 2
+        local originY = HEADER_H + MARGIN + (areaH - worldH * scale) / 2
+
+        local function toScreen(wx, wy)
+            return math.floor(originX + (wx - b.minX) * scale),
+                   math.floor(originY + (wy - b.minY) * scale)
+        end
+
+        -- visited rooms of this region: white blocks with a 1px black gap between neighbours
+        gfx.setColor(gfx.kColorWhite)
+        for name in pairs(scene.visitedLevels) do
+            if regionOfLevel[name] == region then
+                local r = ldtk.get_rect(name)
+                local x0, y0 = toScreen(r.x, r.y)
+                local x1, y1 = toScreen(r.x + r.width, r.y + r.height)
+                gfx.fillRect(x0, y0, x1 - x0 - 1, y1 - y0 - 1)
             end
+        end
+
+        -- blinking player dot, only on the player's own region
+        local blinkOn = (pd.getCurrentTimeMilliseconds() // BLINK_MS) % 2 == 0
+        if blinkOn and regionOfLevel[scene.level_name] == region then
+            local px, py = toScreen(scene.player.x, scene.player.y)
+            gfx.setColor(gfx.kColorWhite)
+            gfx.fillCircleAtPoint(px, py, 4)
+            gfx.setColor(gfx.kColorBlack)
+            gfx.fillCircleAtPoint(px, py, 2)
         end
     end
 
-    -- player marker
-    if blinkOn then
-        local px, py = toScreen(scene.player.x, scene.player.y)
-        gfx.setColor(gfx.kColorWhite)
-        gfx.fillCircleAtPoint(px, py, 4)
-        gfx.setColor(gfx.kColorBlack)
-        gfx.fillCircleAtPoint(px, py, 2)
-    end
-
-    -- header and controls, on black strips so rooms scroll underneath them
-    gfx.setColor(gfx.kColorBlack)
-    gfx.fillRect(0, 0, SCREEN_W, 20)
-    gfx.fillRect(0, SCREEN_H - 20, SCREEN_W, 20)
     gfx.setImageDrawMode(gfx.kDrawModeFillWhite)
-    gfx.drawTextAligned("*MAP*", SCREEN_W / 2, 3, kTextAlignment.center)
-    gfx.drawTextAligned("B: close   D-pad: scroll", SCREEN_W / 2, SCREEN_H - 18, kTextAlignment.center)
+    gfx.drawTextAligned("*" .. (region or DEFAULT_REGION) .. "*", SCREEN_W / 2, 4, kTextAlignment.center)
+    local controls = #MapScreen.pages > 1 and "Left/Right: region    B: close" or "B: close"
+    gfx.drawTextAligned(controls, SCREEN_W / 2, SCREEN_H - FOOTER_H + 2, kTextAlignment.center)
     gfx.popContext()
 end
