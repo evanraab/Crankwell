@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 250,
+	"nextUid": 247,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -1340,43 +1340,6 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
-				},
-				{
-					"identifier": "dropKeyId",
-					"doc": null,
-					"__type": "LocalEnum.Keys",
-					"uid": 247,
-					"type": "F_Enum(75)",
-					"isArray": false,
-					"canBeNull": true,
-					"arrayMinLength": null,
-					"arrayMaxLength": null,
-					"editorDisplayMode": "Hidden",
-					"editorDisplayScale": 1,
-					"editorDisplayPos": "Above",
-					"editorLinkStyle": "StraightArrow",
-					"editorDisplayColor": null,
-					"editorAlwaysShow": false,
-					"editorShowInWorld": true,
-					"editorCutLongValues": true,
-					"editorTextSuffix": null,
-					"editorTextPrefix": null,
-					"useForSmartColor": false,
-					"exportToToc": false,
-					"searchable": false,
-					"min": null,
-					"max": null,
-					"regex": null,
-					"acceptFileTypes": null,
-					"defaultOverride": null,
-					"textLanguageMode": null,
-					"symmetricalRef": false,
-					"autoChainRef": true,
-					"allowOutOfLevelRef": true,
-					"allowedRefs": "OnlySame",
-					"allowedRefsEntityUid": null,
-					"allowedRefTags": [],
-					"tilesetUid": null
 				}
 			]
 		},
@@ -2271,43 +2234,6 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
-				},
-				{
-					"identifier": "dropKeyId",
-					"doc": null,
-					"__type": "LocalEnum.Keys",
-					"uid": 249,
-					"type": "F_Enum(75)",
-					"isArray": false,
-					"canBeNull": true,
-					"arrayMinLength": null,
-					"arrayMaxLength": null,
-					"editorDisplayMode": "Hidden",
-					"editorDisplayScale": 1,
-					"editorDisplayPos": "Above",
-					"editorLinkStyle": "StraightArrow",
-					"editorDisplayColor": null,
-					"editorAlwaysShow": false,
-					"editorShowInWorld": true,
-					"editorCutLongValues": true,
-					"editorTextSuffix": null,
-					"editorTextPrefix": null,
-					"useForSmartColor": false,
-					"exportToToc": false,
-					"searchable": false,
-					"min": null,
-					"max": null,
-					"regex": null,
-					"acceptFileTypes": null,
-					"defaultOverride": null,
-					"textLanguageMode": null,
-					"symmetricalRef": false,
-					"autoChainRef": true,
-					"allowOutOfLevelRef": true,
-					"allowedRefs": "OnlySame",
-					"allowedRefsEntityUid": null,
-					"allowedRefTags": [],
-					"tilesetUid": null
 				}
 			]
 		},
@@ -2460,43 +2386,6 @@
 					"type": "F_Float",
 					"isArray": false,
 					"canBeNull": false,
-					"arrayMinLength": null,
-					"arrayMaxLength": null,
-					"editorDisplayMode": "Hidden",
-					"editorDisplayScale": 1,
-					"editorDisplayPos": "Above",
-					"editorLinkStyle": "StraightArrow",
-					"editorDisplayColor": null,
-					"editorAlwaysShow": false,
-					"editorShowInWorld": true,
-					"editorCutLongValues": true,
-					"editorTextSuffix": null,
-					"editorTextPrefix": null,
-					"useForSmartColor": false,
-					"exportToToc": false,
-					"searchable": false,
-					"min": null,
-					"max": null,
-					"regex": null,
-					"acceptFileTypes": null,
-					"defaultOverride": null,
-					"textLanguageMode": null,
-					"symmetricalRef": false,
-					"autoChainRef": true,
-					"allowOutOfLevelRef": true,
-					"allowedRefs": "OnlySame",
-					"allowedRefsEntityUid": null,
-					"allowedRefTags": [],
-					"tilesetUid": null
-				},
-				{
-					"identifier": "dropKeyId",
-					"doc": null,
-					"__type": "LocalEnum.Keys",
-					"uid": 248,
-					"type": "F_Enum(75)",
-					"isArray": false,
-					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "Hidden",
@@ -4308,14 +4197,14 @@
 			}
 		},
 		{
-			"__cWid": 1,
-			"__cHei": 1,
+			"__cWid": 2,
+			"__cHei": 4,
 			"identifier": "Switch_door",
 			"uid": 189,
 			"relPath": "../images/doors/switch-door.png",
 			"embedAtlas": null,
-			"pxWid": 10,
-			"pxHei": 10,
+			"pxWid": 20,
+			"pxHei": 40,
 			"tileGridSize": 10,
 			"spacing": 0,
 			"padding": 0,
@@ -4324,7 +4213,7 @@
 			"enumTags": [],
 			"customData": [],
 			"savedSelections": [],
-			"cachedPixelData": { "opaqueTiles": "1", "averageColors": "feee" }
+			"cachedPixelData": { "opaqueTiles": "11111111", "averageColors": "fffffffffcccfcccfcccfcccfcccfccc" }
 		},
 		{
 			"__cWid": 10,
@@ -5018,8 +4907,7 @@
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 44, "realEditorValues": [{ "id": "V_Float", "params": [1] }] },
 								{ "__identifier": "maxDistance", "__type": "Float", "__value": 3, "__tile": null, "defUid": 73, "realEditorValues": [{ "id": "V_Float", "params": [3] }] },
-								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] },
-								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 247, "realEditorValues": [] }
+								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] }
 							],
 							"__worldX": 1640,
 							"__worldY": 1020
@@ -5042,8 +4930,7 @@
 								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": true, "__tile": null, "defUid": 107, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ true ]
-								}] },
-								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 247, "realEditorValues": [] }
+								}] }
 							],
 							"__worldX": 2140,
 							"__worldY": 1000
@@ -5704,8 +5591,7 @@
 							"px": [180,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
-								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 249, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
 							],
 							"__worldX": 8388,
 							"__worldY": 1428
@@ -5917,8 +5803,7 @@
 							"px": [180,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
-								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 249, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
 							],
 							"__worldX": 8000,
 							"__worldY": 1820
@@ -6134,8 +6019,7 @@
 							"px": [180,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
-								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 249, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
 							],
 							"__worldX": 8480,
 							"__worldY": 1800
@@ -7636,8 +7520,7 @@
 								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": true, "__tile": null, "defUid": 107, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ true ]
-								}] },
-								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 247, "realEditorValues": [] }
+								}] }
 							],
 							"__worldX": 7688,
 							"__worldY": 1088
@@ -9335,8 +9218,7 @@
 							"px": [380,140],
 							"fieldInstances": [
 								{ "__identifier": "oscillationAmplitude", "__type": "Float", "__value": 20, "__tile": null, "defUid": 132, "realEditorValues": [{ "id": "V_Float", "params": [20] }] },
-								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.1, "__tile": null, "defUid": 133, "realEditorValues": [{ "id": "V_Float", "params": [0.1] }] },
-								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 248, "realEditorValues": [] }
+								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.1, "__tile": null, "defUid": 133, "realEditorValues": [{ "id": "V_Float", "params": [0.1] }] }
 							],
 							"__worldX": 4160,
 							"__worldY": 1260
@@ -12020,7 +11902,10 @@
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1.5, "__tile": null, "defUid": 95, "realEditorValues": [{ "id": "V_Float", "params": [1.5] }] },
 								{ "__identifier": "maxDistance", "__type": "Float", "__value": 4, "__tile": null, "defUid": 96, "realEditorValues": [{ "id": "V_Float", "params": [4] }] },
 								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 108, "realEditorValues": [] },
-								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 246, "realEditorValues": [] }
+								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 246, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorKey"]
+								}] }
 							],
 							"__worldX": 4380,
 							"__worldY": 1560
