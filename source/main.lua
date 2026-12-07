@@ -66,6 +66,7 @@ import "scripts/checkPoints/checkPoint"
 import "scripts/dialogue/dialogues"
 import "scripts/dialogue/dialogueBox"
 import "scripts/dialogue/dialogueTrigger"
+import "scripts/ui/mapScreen"
 
 local GameScene = import "scripts/GameScene"
 GameScene:init()
@@ -130,6 +131,17 @@ function playdate.update()
    if DialogueBox.isOpen() then
       DialogueBox.update()
       DialogueBox.draw()
+      return
+   end
+
+   -- B opens the map, which also pauses the game until B closes it
+   if MapScreen.isOpen() then
+      MapScreen.update()
+      MapScreen.draw()
+      return
+   elseif playdate.buttonJustPressed(playdate.kButtonB) then
+      MapScreen.open(GameScene) -- not updated this frame, so the same B press can't close it
+      MapScreen.draw()
       return
    end
 
