@@ -22,7 +22,7 @@ local FOOTER_H <const> = 20           -- controls strip
 local MARGIN <const> = 12             -- space between the rooms and the screen/strips
 local MAX_SCALE <const> = 1 / 5       -- a small region isn't blown up past this (a 400x240 room -> 80x48)
 local BLINK_MS <const> = 300
-local DEFAULT_REGION <const> = "Hub"
+local DEFAULT_REGION <const> = "Cave"
 
 -- level name -> region name, and region name -> world bounds of ALL its rooms (visited or
 -- not, so a page's scale and layout stay the same as more of it is revealed)
