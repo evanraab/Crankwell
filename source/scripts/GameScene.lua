@@ -34,6 +34,7 @@ Z_INDEXES = {
 local ENEMY_ENTITIES <const> = {
     PatrolEnemy = true,
     ArmoredEnemy = true,
+    FlyingEnemy = true,
     Spikeball = true,
     SpikeBall_FixedDistance = true,
     BigHelmet = true,   -- bosses must be listed so resetBosses can respawn them
@@ -102,6 +103,7 @@ function GameScene:init()
     self.checkpoint = nil     -- { level = "Level_2", x = ..., y = ..., sprite = cp }
 
     Checkpoint.onActivated = function(cp) self:setCheckpoint(cp) end
+    Enemy.onItemDropped = function(enemy, item) self:trackDroppedItem(enemy, item) end
 
     self.spawnLevel = "Level_0"
     gfx.setBackgroundColor(gfx.kColorBlack)
@@ -411,13 +413,19 @@ function GameScene:resetPlayer()
 end
 
 
--- enemies == true spawns only enemy entities, false spawns everything else
+-- enemies == true spawns only enemy entities, false spawns everything else.
+-- Killed enemies stay dead: only their uncollected drop (if any) is spawned instead.
 function GameScene:spawnEntities(level_name, rect, enemies)
     for _, entity in ipairs(ldtk.get_entities(level_name) or {}) do
         if (ENEMY_ENTITIES[entity.name] == true) == enemies then
             local x = rect.x + entity.position.x
             local y = rect.y + entity.position.y
-            if entity.name == "PlayerStart" then
+            if entity.fields.killed then
+                local drop = entity.fields.drop
+                if drop and not drop.pickedUp then
+                    Key(drop.x, drop.y, { fields = drop })
+                end
+            elseif entity.name == "PlayerStart" then
                 self.levelStarts[level_name] = { x = x, y = y }
             else
                 local spawn = entitySpawners[entity.name]
@@ -443,6 +451,46 @@ function GameScene:removeEnemies(level_name)
     if not sprites then return end
     for _, s in ipairs(sprites) do s:remove() end
     self.enemySprites[level_name] = nil
+end
+
+-- Adds an enemy's death drop to whichever sprite list holds the enemy, so it's removed
+-- (and later respawned from entity.fields.drop) along with the rest of that level.
+function GameScene:trackDroppedItem(enemy, item)
+    for _, lists in ipairs({ self.enemySprites, self.loadedLevels }) do
+        for _, sprites in pairs(lists) do
+            for _, s in ipairs(sprites) do
+                if s == enemy then
+                    sprites[#sprites + 1] = item
+                    return
+                end
+            end
+        end
+    end
+end
+
+-- Brings killed enemies back. Pass a level name to revive just that level, or nil for every
+-- level the player has visited or has loaded (the only places an enemy can have died).
+-- Not called anywhere yet: hook it up to checkpoint reloads / player death when ready.
+-- Loaded levels respawn their enemies right away; the rest respawn them on load. An
+-- uncollected drop disappears and is dropped again on the next kill; a collected one never is.
+function GameScene:reviveEnemies(level_name)
+    local levels = {}
+    if level_name then
+        levels[level_name] = true
+    else
+        for name in pairs(self.visitedLevels) do levels[name] = true end
+        for name in pairs(self.loadedLevels) do levels[name] = true end
+    end
+
+    for name in pairs(levels) do
+        for _, entity in ipairs(ldtk.get_entities(name) or {}) do
+            entity.fields.killed = nil
+        end
+        if self.loadedLevels[name] then
+            self:removeEnemies(name) -- also removes drops lying in the level
+            self:spawnEnemies(name)
+        end
+    end
 end
 
 -- Spawns enemies only if the level doesn't currently have any

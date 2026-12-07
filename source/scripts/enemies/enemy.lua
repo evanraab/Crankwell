@@ -15,6 +15,10 @@ Enemy.TILE_SIZE = 20
 Enemy.COLLIDE_RECT = { 6, 12, 20, 18 }
 Enemy.DEATH_FX = DeathParticles.ENEMY  -- particle style for the death burst; subclasses can override
 
+-- Set by GameScene: called with (enemy, itemSprite) when a death drop is spawned, so the
+-- scene can track the item with the enemy's level and remove it when the level unloads.
+Enemy.onItemDropped = nil
+
 
 function Enemy:init(x, y, entity, sheetPath)
     self:setZIndex(Z_INDEXES.Enemy)
@@ -31,13 +35,14 @@ function Enemy:init(x, y, entity, sheetPath)
     self:setTag(TAGS.Enemy)
     self:setCollideRect(table.unpack(self.COLLIDE_RECT))
 
-    self.isDead = false;
     self.canHurtPlayer = true
     self.stunFrames = 0
 
     self.x = x
     self.y = y
     local fields = entity.fields
+    -- entity.fields persists for the session: `killed` and `drop` are stored here so they survive level reloads
+    self.entityFields = fields
     self.jumpProtected = false; -- check this true if this enemy can only be hurt by slam
 
     self.xVelocity = fields.xVelocity or 1
@@ -124,7 +129,8 @@ function Enemy:moveAndCollide(prevX, prevY)
 
     for i = 1, length do
         local collision = collisions[i]
-        if collision.other:getTag() ~= TAGS.Player then
+        local tag = collision.other:getTag()
+        if tag ~= TAGS.Player and tag ~= TAGS.Pickup then
             if collision.normal.y ~= 0 and self.affectedByGravity then
                 self.fallSpeed = 0
                 self.yVelocity = 0
@@ -209,9 +215,36 @@ function Enemy:damageEnemy()
     self.xVelocity = 0
     self.yVelocity = 0
     self.dead = true
+    self.entityFields.killed = true -- GameScene won't respawn it until reviveEnemies clears this
     self:setCollisionsEnabled(false)
     DeathParticles.burst(self.x, self.y, self.DEATH_FX)
+    self:dropItem()
     self:destroy()
+end
+
+-- Optional LDtk field `dropKeyId` (Keys enum): the key this enemy leaves where it died.
+-- The drop's state lives in entity.fields.drop, so an uncollected key is still there when
+-- the level reloads, and a collected one isn't dropped again if the enemy is revived.
+function Enemy:dropItem()
+    local fields = self.entityFields
+    local keyId = fields.dropKeyId
+    if not keyId then return end
+    if fields.drop and fields.drop.pickedUp then return end
+
+    local drop = { keyId = keyId, pickedUp = false }
+    fields.drop = drop
+    local item = Key(0, 0, { fields = drop })
+
+    -- centred on the enemy's hitbox, bottom aligned with its feet
+    local rect = self:getCollideRect()
+    local w, h = item:getSize()
+    drop.x = math.floor(self.x + rect.x + (rect.width - w) / 2)
+    drop.y = math.floor(self.y + rect.y + rect.height - h)
+    item:moveTo(drop.x, drop.y)
+
+    if Enemy.onItemDropped then
+        Enemy.onItemDropped(self, item)
+    end
 end
 
 function Enemy:destroy()
@@ -219,7 +252,8 @@ function Enemy:destroy()
 end
 
 function Enemy:collisionResponse(other)
-    if other:getTag() == TAGS.Player then
+    local tag = other:getTag()
+    if tag == TAGS.Player or tag == TAGS.Pickup then -- walk through keys and other pickups
         return gfx.sprite.kCollisionTypeOverlap
     end
     return gfx.sprite.kCollisionTypeSlide
