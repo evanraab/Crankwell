@@ -6,24 +6,18 @@ local gfx <const> = playdate.graphics
 Switch = {}
 class('Switch').extends(gfx.sprite)
 
-function Switch:init(x, y, entity)
+local switchImage <const> = gfx.image.new("images/switches/door-switch")
+    assert(switchImage, "switch entity has no tile image")
+
+-- image is optional: subclasses (e.g. SlamSwitch) pass their own art, otherwise the default switch art is used
+function Switch:init(x, y, entity, image)
     self.fields = entity.fields
     self.switchId = entity.fields.switchId
     if self.fields.activated then
         return
     end
-    local image = LDtk.generate_image_from_entity(entity)
-    assert(image, "door entity has no tile image")
 
-    -- LDtk's "Stretch" tile render mode is editor-only; the importer returns the
-    -- raw tileset rect (16x16), so scale it to the entity's size (20x20) here.
-    local imgW, imgH = image:getSize()
-    local w, h = entity.size.width, entity.size.height
-    if imgW ~= w or imgH ~= h then
-        image = image:scaledImage(w / imgW, h / imgH)
-    end
-
-    self:setImage(image)
+    self:setImage(image or switchImage)
     self:setCenter(0, 0)
     self:moveTo(x, y)
     self:add()

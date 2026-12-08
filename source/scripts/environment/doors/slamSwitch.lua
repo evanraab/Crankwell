@@ -10,8 +10,12 @@ local PRESS_FRAMES <const> = 8
 SlamSwitch = {}
 class("SlamSwitch").extends(Switch)
 
+local switchImage <const> = gfx.image.new("images/switches/slam-switch")
+assert(switchImage, "switch entity has no tile image")
+
+
 function SlamSwitch:init(x, y, entity)
-    SlamSwitch.super.init(self, x, y, entity)
+    SlamSwitch.super.init(self, x, y, entity, switchImage)
     self.restY = y
     self.pressTimer = 0
 end
