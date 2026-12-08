@@ -150,6 +150,7 @@ function PlayerCollision:moveAndCollide()
     player.touchingCeiling = false
     player.touchingWall = false
     local hazardHit = nil -- the hazard to take damage from this frame, if any
+    local killed = false  -- touched a hazard marked instantKill (spikes, fire)
     -- moveWithCollisions can report the same enemy twice in one landing (e.g. a
     -- corner hit yields both a vertical and a horizontal normal), so track which
     -- enemies were already hit this frame to guarantee one stomp/slam per landing.
@@ -197,7 +198,11 @@ function PlayerCollision:moveAndCollide()
             end
             self:bouncePlayer(other:onBounced())
         elseif other:getTag() == TAGS.Hazzard then
-            hazardHit = hazardHit or other
+            if other.instantKill then
+                killed = true
+            else
+                hazardHit = hazardHit or other
+            end
         elseif other:getTag() == TAGS.Pickup then
             other:pickUp(player)
         elseif other:getTag() == TAGS.Breakable then
@@ -216,7 +221,9 @@ function PlayerCollision:moveAndCollide()
     self:snapToSlopes(wasGrounded)
     player.grounded = player.touchingGround
 
-    if hazardHit then
+    if killed then
+        player:die()
+    elseif hazardHit then
         player:takeDamage(1, hazardHit)
     end
 end

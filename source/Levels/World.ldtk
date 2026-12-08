@@ -5096,6 +5096,22 @@
 							],
 							"__worldX": 680,
 							"__worldY": 1080
+						},
+						{
+							"__identifier": "Spike",
+							"__grid": [6,10],
+							"__pivot": [0,0],
+							"__tags": ["Hazzard"],
+							"__tile": null,
+							"__smartColor": "#BE4A2F",
+							"iid": "24f1bee0-e4f0-11f1-baae-835eb9ab4608",
+							"width": 20,
+							"height": 20,
+							"defUid": 27,
+							"px": [120,200],
+							"fieldInstances": [],
+							"__worldX": 640,
+							"__worldY": 1080
 						}
 					]
 				},

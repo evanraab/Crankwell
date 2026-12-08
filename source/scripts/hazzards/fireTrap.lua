@@ -8,6 +8,9 @@ local DEFAULT_OFF_TIME <const> = 2 -- seconds the fire stays out
 FireTrap = {}
 class('FireTrap').extends(AnimatedSprite)
 
+-- touching it kills outright instead of costing a heart (checked in PlayerCollision)
+FireTrap.instantKill = true
+
 FireTrap.COLLIDE_RECT = { 0, 0, 20, 20 }
 
 

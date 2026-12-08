@@ -71,6 +71,9 @@ local instances = setmetatable({}, { __mode = "k" })
 RetractingSpike = {}
 class('RetractingSpike').extends(gfx.sprite)
 
+-- touching it kills outright instead of costing a heart (checked in PlayerCollision)
+RetractingSpike.instantKill = true
+
 function RetractingSpike:init(x, y, entity)
     self.frames = getFrames()
     self.animLength = (#self.frames - 1) * FRAME_TICKS

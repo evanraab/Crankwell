@@ -8,6 +8,9 @@ local spikeImage <const> = gfx.image.new("images/hazzards/spikes/spike")
 Spike = {}
 class('Spike').extends(gfx.sprite)
 
+-- touching it kills outright instead of costing a heart (checked in PlayerCollision)
+Spike.instantKill = true
+
 
 function Spike:init(x, y)
     self:setZIndex(Z_INDEXES.Hazzard)
