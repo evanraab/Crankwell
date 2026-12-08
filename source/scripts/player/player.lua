@@ -31,6 +31,16 @@ local DOOR_COOLDOWN_FRAMES = 30 -- ~1s at 30fps before the player can use anothe
 local DEATH_SHAKE_MAGNITUDE = 3 -- pixels
 local DEATH_SHAKE_FRAMES = 10
 
+-- getting hit (without dying)
+local HIT_KNOCKBACK_X = 3.5      -- px/frame pushed away from whatever hit the player
+local HIT_KNOCKBACK_Y = -4.5     -- px/frame upward pop
+local HIT_STUN_FRAMES = 12       -- frames of knockback where input is ignored
+local HIT_STUN_DRAG = 0.25       -- horizontal slowdown per frame while stunned
+local HIT_FLICKER_INTERVAL = 3   -- frames per visible/hidden toggle while invulnerable
+local HIT_STOP_FRAMES = 3
+local HIT_SHAKE_MAGNITUDE = 2
+local HIT_SHAKE_FRAMES = 6
+
 -- dust puffs
 local LAND_DUST_MIN_FALL_SPEED = 2 -- px/frame; tiny drops (step-downs) don't kick up dust
 local FEET_OFFSET_Y = 15 -- sprite centre to the bottom of the 32px frame
@@ -116,6 +126,10 @@ function Player:init(x, y, gameManager)
     self.dead = false
     self.airState = "fall"
 
+    -- health
+    self.health = PlayerHealth()
+    self.hitStunTimer = 0
+
     -- doors
     self.inDoor = false
     self.doorCooldown = 0   -- frames until the player can use a door again
@@ -170,6 +184,8 @@ function Player:update()
         return
     end
 
+    self:updateInvulnerability()
+
     -- going through a door: stand still until the scene moves us
     if self.inDoor then
         self:updateAnimation()
@@ -183,6 +199,11 @@ function Player:update()
     local prevVy = self.yVelocity
 
     self:updateAnimation()
+
+    if self.hitStunTimer > 0 then
+        self:updateHitStun()
+        return
+    end
 
     self:handleState()
     self.slam:updateSlam(self, self.flutter)
@@ -315,10 +336,95 @@ function Player:checkForConsumeJump()
     end
 end
 
+-- Costs `amount` hearts (default 1). `source` (a sprite, optional) is what hit the player:
+-- the knockback pushes away from it. Ignored while invulnerable; the last heart kills.
+-- Returns true if the hit landed.
+function Player:takeDamage(amount, source)
+    if self.dead or self.inDoor or not self.health:damage(amount or 1) then
+        return false
+    end
+    if self.health:isDead() then
+        self:die()
+        return true
+    end
+
+    -- cancel anything that drives velocity on its own, so the knockback isn't overwritten
+    self.slam.slamPhase = nil
+    self.slam.powered = false
+    self.flutter:cancelFlutterAndGlide()
+    self:setRotation(0)
+
+    -- away from the source; straight back from the facing direction if there's no source
+    local dir
+    if source and source.x ~= self.x then
+        dir = self.x < source.x and -1 or 1
+    else
+        dir = self.globalFlip == 1 and 1 or -1
+    end
+    self.xVelocity = dir * HIT_KNOCKBACK_X
+    self.yVelocity = HIT_KNOCKBACK_Y
+    self.grounded = false
+    self.coyoteTimer = 0
+    self.jumpBufferTimer = 0
+    self.hitStunTimer = HIT_STUN_FRAMES
+    self:changeState("fall")
+
+    HitStop.start(HIT_STOP_FRAMES)
+    self.gameManager.camera:shake(HIT_SHAKE_MAGNITUDE, HIT_SHAKE_FRAMES)
+    return true
+end
+
+-- Knockback: no input, just gravity and the push from the hit
+function Player:updateHitStun()
+    self.hitStunTimer -= 1
+    self:applyGravity()
+    if self.yVelocity > MAX_FALL_SPEED then
+        self.yVelocity = MAX_FALL_SPEED
+    end
+    self.collision:moveAndCollide()
+    if self.dead then return end
+    if self.grounded then
+        self:applyDrag(HIT_STUN_DRAG)
+        if self.yVelocity > 0 then self.yVelocity = 0 end
+    end
+    if self.hitStunTimer <= 0 then
+        self.doubleJumpAvailable = true
+        if self.grounded then
+            self:changeToIdleState()
+        else
+            self:changeToFallState()
+        end
+    end
+end
+
+-- Flickers the sprite while the post-hit immunity runs
+function Player:updateInvulnerability()
+    local health = self.health
+    health:update()
+    if health:isInvulnerable() then
+        self:setVisible(math.floor(health.invulnerableTimer / HIT_FLICKER_INTERVAL) % 2 == 0)
+    elseif not self:isVisible() then
+        self:setVisible(true)
+    end
+end
+
+-- Restores `amount` hearts (default 1). Returns how many were actually restored.
+function Player:heal(amount)
+    return self.health:heal(amount)
+end
+
+-- Heart-container upgrade: `amount` more max hearts (default 1), arriving full.
+-- refill = true also tops up every other heart. Returns how many were added.
+function Player:addMaxHealth(amount, refill)
+    return self.health:increaseMax(amount, refill)
+end
+
 function Player:die()
     if self.dead then
         return
     end
+    self.health:empty() -- instant deaths (crushing) skip the hearts
+    self.hitStunTimer = 0
     self.slam.slamPhase = nil
     self.xVelocity = 0
     self.yVelocity = 0
@@ -359,6 +465,8 @@ end
 
 -- Called by the scene while the screen is black during the respawn fade
 function Player:revive()
+    self.health:refill()
+    self.hitStunTimer = 0
     self:setVisible(true)
     self:setCollisionsEnabled(true)
     self.dead = false

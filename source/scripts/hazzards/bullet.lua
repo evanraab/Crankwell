@@ -54,7 +54,7 @@ function Bullet:update()
         -- bullets pass through each other instead of destroying themselves
         if not other:isa(Bullet) then
             if other:getTag() == TAGS.Player then
-                other:die()
+                other:takeDamage(1, self)
             elseif other.onBulletCollision then
                 other:onBulletCollision(self)
             end

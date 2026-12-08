@@ -14,6 +14,7 @@ import "scripts/effects/deathParticles" -- before enemies: they reference its st
 import "scripts/effects/dustParticles"
 import "scripts/environment/slopes"
 import "scripts/player/playerCollision"
+import "scripts/player/playerHealth"
 import "scripts/player/player"
 import "scripts/player/playerFlutter"
 import "scripts/player/playerSlam"
@@ -67,6 +68,7 @@ import "scripts/dialogue/dialogues"
 import "scripts/dialogue/dialogueBox"
 import "scripts/dialogue/dialogueTrigger"
 import "scripts/ui/mapScreen"
+import "scripts/ui/healthHud"
 
 local GameScene = import "scripts/GameScene"
 GameScene:init()
@@ -163,6 +165,8 @@ function playdate.update()
 
    gfx.pushContext()
    gfx.setDrawOffset(0, 0)
+
+   HealthHud.draw(player.health)
 
    --[[
    gfx.drawRect(10, 10, 100, 8)
