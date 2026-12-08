@@ -5096,6 +5096,26 @@
 							],
 							"__worldX": 680,
 							"__worldY": 1080
+						},
+						{
+							"__identifier": "PatrolEnemy",
+							"__grid": [15,10],
+							"__pivot": [0,0],
+							"__tags": ["Enemy"],
+							"__tile": null,
+							"__smartColor": "#FF0044",
+							"iid": "b1d6f530-e4f0-11f1-b91a-1b719cc041cf",
+							"width": 20,
+							"height": 20,
+							"defUid": 43,
+							"px": [300,200],
+							"fieldInstances": [
+								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 44, "realEditorValues": [] },
+								{ "__identifier": "maxDistance", "__type": "Float", "__value": 0, "__tile": null, "defUid": 73, "realEditorValues": [] },
+								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] }
+							],
+							"__worldX": 820,
+							"__worldY": 1080
 						}
 					]
 				},

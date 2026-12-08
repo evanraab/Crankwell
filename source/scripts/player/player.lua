@@ -32,9 +32,9 @@ local DEATH_SHAKE_MAGNITUDE = 3 -- pixels
 local DEATH_SHAKE_FRAMES = 10
 
 -- getting hit (without dying)
-local HIT_KNOCKBACK_X = 3.5      -- px/frame pushed away from whatever hit the player
-local HIT_KNOCKBACK_Y = -4.5     -- px/frame upward pop
-local HIT_STUN_FRAMES = 12       -- frames of knockback where input is ignored
+local HIT_KNOCKBACK_X = 2        -- px/frame pushed away from whatever hit the player
+local HIT_KNOCKBACK_Y = -3       -- px/frame upward pop
+local HIT_STUN_FRAMES = 8        -- frames of knockback where input is ignored
 local HIT_STUN_DRAG = 0.25       -- horizontal slowdown per frame while stunned
 local HIT_FLICKER_INTERVAL = 3   -- frames per visible/hidden toggle while invulnerable
 local HIT_STOP_FRAMES = 3
