@@ -80,7 +80,8 @@ local entitySpawners <const> = {
     PushBlock = function(x, y, e) PushBlock(x, y, e) end,
     SlamSwitch = function(x, y, e) SlamSwitch(x, y, e) end,
     DialogueTrigger = function(x, y, e) DialogueTrigger(x, y, e) end,
-    Sign = function(x, y, e) Sign(x, y, e) end
+    Sign = function(x, y, e) Sign(x, y, e) end,
+    Heart = function(x, y, e) Heart(x, y, e) end
 }
 
 ---@class GameScene

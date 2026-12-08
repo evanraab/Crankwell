@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 247,
+	"nextUid": 248,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -4150,6 +4150,41 @@
 					"tilesetUid": null
 				}
 			]
+		},
+		{
+			"identifier": "Heart",
+			"uid": 247,
+			"tags": ["Pickup"],
+			"exportToToc": false,
+			"allowOutOfBounds": false,
+			"doc": null,
+			"width": 20,
+			"height": 20,
+			"resizableX": false,
+			"resizableY": false,
+			"minWidth": null,
+			"maxWidth": null,
+			"minHeight": null,
+			"maxHeight": null,
+			"keepAspectRatio": false,
+			"tileOpacity": 1,
+			"fillOpacity": 1,
+			"lineOpacity": 1,
+			"hollow": false,
+			"color": "#3E8948",
+			"renderMode": "Rectangle",
+			"showName": true,
+			"tilesetId": null,
+			"tileRenderMode": "FitInside",
+			"tileRect": null,
+			"uiTileRect": null,
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0,
+			"pivotY": 0,
+			"fieldDefs": []
 		}
 	], "tilesets": [
 		{
@@ -5098,22 +5133,19 @@
 							"__worldY": 1080
 						},
 						{
-							"__identifier": "SlamSwitch",
-							"__grid": [13,10],
+							"__identifier": "Heart",
+							"__grid": [12,10],
 							"__pivot": [0,0],
-							"__tags": [],
+							"__tags": ["Pickup"],
 							"__tile": null,
-							"__smartColor": "#9A5852",
-							"iid": "65e400a0-e4f0-11f1-a54a-db74fe10eb85",
+							"__smartColor": "#3E8948",
+							"iid": "4b687d60-e4f0-11f1-a9f0-9d391e0c6b93",
 							"width": 20,
 							"height": 20,
-							"defUid": 230,
-							"px": [260,200],
-							"fieldInstances": [
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 231, "realEditorValues": [] },
-								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 232, "realEditorValues": [] }
-							],
-							"__worldX": 780,
+							"defUid": 247,
+							"px": [240,200],
+							"fieldInstances": [],
+							"__worldX": 760,
 							"__worldY": 1080
 						}
 					]

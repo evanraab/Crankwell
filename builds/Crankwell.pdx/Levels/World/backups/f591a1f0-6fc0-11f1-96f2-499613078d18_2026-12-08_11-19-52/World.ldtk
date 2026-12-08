@@ -1850,7 +1850,7 @@
 			"fillOpacity": 1,
 			"lineOpacity": 1,
 			"hollow": false,
-			"color": "#733E39",
+			"color": "#9A5852",
 			"renderMode": "Rectangle",
 			"showName": true,
 			"tilesetId": null,
@@ -5098,23 +5098,20 @@
 							"__worldY": 1080
 						},
 						{
-							"__identifier": "KeyDoor",
-							"__grid": [14,9],
+							"__identifier": "Spike",
+							"__grid": [6,10],
 							"__pivot": [0,0],
-							"__tags": [],
+							"__tags": ["Hazzard"],
 							"__tile": null,
-							"__smartColor": "#E4A672",
-							"iid": "bda27ce0-e4f0-11f1-8b93-7d0408e409a5",
+							"__smartColor": "#BE4A2F",
+							"iid": "24f1bee0-e4f0-11f1-baae-835eb9ab4608",
 							"width": 20,
-							"height": 40,
-							"defUid": 79,
-							"px": [280,180],
-							"fieldInstances": [
-								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 80, "realEditorValues": [] },
-								{ "__identifier": "Keys", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 81, "realEditorValues": [] }
-							],
-							"__worldX": 800,
-							"__worldY": 1060
+							"height": 20,
+							"defUid": 27,
+							"px": [120,200],
+							"fieldInstances": [],
+							"__worldX": 640,
+							"__worldY": 1080
 						}
 					]
 				},
@@ -10421,7 +10418,7 @@
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#733E39",
+							"__smartColor": "#9A5852",
 							"iid": "4f76fdd0-e4f0-11f1-a6b2-87e0472f0464",
 							"width": 20,
 							"height": 20,
@@ -11892,7 +11889,7 @@
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#733E39",
+							"__smartColor": "#9A5852",
 							"iid": "98639860-e4f0-11f1-96b2-49c317dfa50c",
 							"width": 20,
 							"height": 20,
