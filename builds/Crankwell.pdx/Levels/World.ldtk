@@ -2368,7 +2368,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": null,
+					"defaultOverride": { "id": "V_Float", "params": [9] },
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -2405,7 +2405,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": null,
+					"defaultOverride": { "id": "V_Float", "params": [0.14] },
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -5133,40 +5133,23 @@
 							"__worldY": 1080
 						},
 						{
-							"__identifier": "Heart",
-							"__grid": [12,10],
-							"__pivot": [0,0],
-							"__tags": ["Pickup"],
-							"__tile": null,
-							"__smartColor": "#3E8948",
-							"iid": "4b687d60-e4f0-11f1-a9f0-9d391e0c6b93",
-							"width": 20,
-							"height": 20,
-							"defUid": 247,
-							"px": [240,200],
-							"fieldInstances": [],
-							"__worldX": 760,
-							"__worldY": 1080
-						},
-						{
-							"__identifier": "PatrolEnemy",
-							"__grid": [16,10],
+							"__identifier": "FlyingEnemy",
+							"__grid": [16,9],
 							"__pivot": [0,0],
 							"__tags": ["Enemy"],
 							"__tile": null,
-							"__smartColor": "#FF0044",
-							"iid": "4ddfbef0-e4f0-11f1-a9f0-8f3821478cc5",
+							"__smartColor": "#BE4A2F",
+							"iid": "36a37640-e4f0-11f1-9dcc-e127fa72337e",
 							"width": 20,
 							"height": 20,
-							"defUid": 43,
-							"px": [320,200],
+							"defUid": 131,
+							"px": [320,180],
 							"fieldInstances": [
-								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 44, "realEditorValues": [] },
-								{ "__identifier": "maxDistance", "__type": "Float", "__value": 0, "__tile": null, "defUid": 73, "realEditorValues": [] },
-								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] }
+								{ "__identifier": "oscillationAmplitude", "__type": "Float", "__value": 9, "__tile": null, "defUid": 132, "realEditorValues": [] },
+								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.14, "__tile": null, "defUid": 133, "realEditorValues": [] }
 							],
 							"__worldX": 840,
-							"__worldY": 1080
+							"__worldY": 1060
 						}
 					]
 				},
@@ -9288,8 +9271,8 @@
 							"defUid": 131,
 							"px": [380,140],
 							"fieldInstances": [
-								{ "__identifier": "oscillationAmplitude", "__type": "Float", "__value": 20, "__tile": null, "defUid": 132, "realEditorValues": [{ "id": "V_Float", "params": [20] }] },
-								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.1, "__tile": null, "defUid": 133, "realEditorValues": [{ "id": "V_Float", "params": [0.1] }] }
+								{ "__identifier": "oscillationAmplitude", "__type": "Float", "__value": 9, "__tile": null, "defUid": 132, "realEditorValues": [] },
+								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.14, "__tile": null, "defUid": 133, "realEditorValues": [] }
 							],
 							"__worldX": 4160,
 							"__worldY": 1260

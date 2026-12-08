@@ -9,8 +9,8 @@ FlyingEnemy.FLYING_ENEMY_SHEET = "images/enemies/flyingEnemy/flying-enemy-table-
 
 FlyingEnemy.COLLIDE_RECT = { 6, 12, 20, 18 }
 
-FlyingEnemy.DEFAULT_AMPLITUDE = 20     -- pixels above/below the starting height
-FlyingEnemy.DEFAULT_FREQUENCY = 0.05   -- radians of oscillation advanced per frame
+FlyingEnemy.DEFAULT_AMPLITUDE = 9      -- pixels above/below the starting height (a short bob)
+FlyingEnemy.DEFAULT_FREQUENCY = 0.14   -- radians of oscillation advanced per frame (~1.5s per bob at 30fps)
 
 FlyingEnemy.DEFAULT_AGGRO_RANGE = 10    -- tiles; player inside this triggers the enemy
 
