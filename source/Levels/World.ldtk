@@ -5131,42 +5131,6 @@
 							],
 							"__worldX": 680,
 							"__worldY": 1080
-						},
-						{
-							"__identifier": "Heart",
-							"__grid": [12,10],
-							"__pivot": [0,0],
-							"__tags": ["Pickup"],
-							"__tile": null,
-							"__smartColor": "#3E8948",
-							"iid": "4b687d60-e4f0-11f1-a9f0-9d391e0c6b93",
-							"width": 20,
-							"height": 20,
-							"defUid": 247,
-							"px": [240,200],
-							"fieldInstances": [],
-							"__worldX": 760,
-							"__worldY": 1080
-						},
-						{
-							"__identifier": "PatrolEnemy",
-							"__grid": [16,10],
-							"__pivot": [0,0],
-							"__tags": ["Enemy"],
-							"__tile": null,
-							"__smartColor": "#FF0044",
-							"iid": "4ddfbef0-e4f0-11f1-a9f0-8f3821478cc5",
-							"width": 20,
-							"height": 20,
-							"defUid": 43,
-							"px": [320,200],
-							"fieldInstances": [
-								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 44, "realEditorValues": [] },
-								{ "__identifier": "maxDistance", "__type": "Float", "__value": 0, "__tile": null, "defUid": 73, "realEditorValues": [] },
-								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] }
-							],
-							"__worldX": 840,
-							"__worldY": 1080
 						}
 					]
 				},

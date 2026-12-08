@@ -19,6 +19,10 @@ Enemy.DEATH_FX = DeathParticles.ENEMY  -- particle style for the death burst; su
 -- scene can track the item with the enemy's level and remove it when the level unloads.
 Enemy.onItemDropped = nil
 
+-- Random drop table rolled on death (scripts/items/drops.lua). Subclasses turn it off with
+-- "none": setting nil would just fall back to this value.
+Enemy.DROP_TABLE = "common"
+
 
 function Enemy:init(x, y, entity, sheetPath)
     self:setZIndex(Z_INDEXES.Enemy)
@@ -222,25 +226,38 @@ function Enemy:damageEnemy()
     self:destroy()
 end
 
--- Optional LDtk field `dropKeyId` (Keys enum): the key this enemy leaves where it died.
--- The drop's state lives in entity.fields.drop, so an uncollected key is still there when
--- the level reloads, and a collected one isn't dropped again if the enemy is revived.
+-- Death drop, decided in this order:
+--   1. LDtk field `dropKeyId` (Keys enum): always drops that key. A collected key never drops again.
+--   2. Otherwise a roll on a random drop table (see scripts/items/drops.lua): the LDtk String
+--      field `dropTable` if set ("none" = no drop), else the class's DROP_TABLE.
+-- The drop's state lives in entity.fields.drop, so an uncollected item is still there when
+-- the level reloads.
 function Enemy:dropItem()
     local fields = self.entityFields
-    local keyId = fields.dropKeyId
-    if not keyId then return end
-    if fields.drop and fields.drop.pickedUp then return end
+    local record
 
-    local drop = { keyId = keyId, pickedUp = false }
-    fields.drop = drop
-    local item = Key(0, 0, { fields = drop })
+    if fields.dropKeyId then
+        local old = fields.drop
+        if old and old.pickedUp and (old.item or "Key") == "Key" then return end
+        record = Drops.newRecord("Key", { keyId = fields.dropKeyId })
+    else
+        local tableName = fields.dropTable or self.DROP_TABLE
+        if tableName == "none" then return end
+        local entry = Drops.roll(tableName)
+        if not entry then return end
+        record = Drops.newRecord(entry.item, entry.fields)
+    end
 
-    -- centred on the enemy's hitbox, bottom aligned with its feet
+    fields.drop = record
+    local item = Drops.spawn(record, 0, 0)
+
+    -- centred on the enemy's hitbox, bottom aligned with its feet. moveBy (not moveTo) keeps
+    -- any offset the item applied to itself in init, e.g. the heart's art padding.
     local rect = self:getCollideRect()
     local w, h = item:getSize()
-    drop.x = math.floor(self.x + rect.x + (rect.width - w) / 2)
-    drop.y = math.floor(self.y + rect.y + rect.height - h)
-    item:moveTo(drop.x, drop.y)
+    record.x = math.floor(self.x + rect.x + (rect.width - w) / 2)
+    record.y = math.floor(self.y + rect.y + rect.height - h)
+    item:moveBy(record.x, record.y)
 
     if Enemy.onItemDropped then
         Enemy.onItemDropped(self, item)

@@ -91,6 +91,7 @@ class('Boss').extends(Enemy)
 Boss.DEFAULT_SHEET = "images/bosses/test/mm_wheelie/big-helmet-table-64-64"
 Boss.UNPROTECTED_FRAMES = 90  -- ~3s of vulnerability after a slam
 Boss.DEATH_FX = DeathParticles.BOSS   -- bigger burst than a regular enemy
+Boss.DROP_TABLE = "none"              -- no random drops from bosses (nil would fall back to Enemy's)
 
 function Boss:init(x, y, entity, sheetPath)
     -- Enemy:init adds the sprite itself, so don't call :add() again

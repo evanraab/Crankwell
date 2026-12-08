@@ -424,7 +424,7 @@ function GameScene:spawnEntities(level_name, rect, enemies)
             if entity.fields.killed then
                 local drop = entity.fields.drop
                 if drop and not drop.pickedUp then
-                    Key(drop.x, drop.y, { fields = drop })
+                    Drops.spawn(drop, drop.x, drop.y)
                 end
             elseif entity.name == "PlayerStart" then
                 self.levelStarts[level_name] = { x = x, y = y }

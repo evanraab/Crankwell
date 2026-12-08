@@ -53,6 +53,7 @@ import "scripts/inventory/collectible"
 import "scripts/player/ability"
 import "scripts/inventory/key"
 import "scripts/items/heart" -- after collectible: it extends Collectible
+import "scripts/items/drops"
 import "scripts/ui/promptBubble" -- before chest and sign: they use its "A" bubble image
 import "scripts/chests/chest"
 import "scripts/signs/sign"
@@ -79,6 +80,7 @@ local gfx <const> = playdate.graphics
 local DEBUG = false
 
 playdate.clearConsole()
+math.randomseed(playdate.getSecondsSinceEpoch()) -- otherwise random drops repeat the same pattern every boot
 
 -- player animation stuff
 local idleFrames = {
