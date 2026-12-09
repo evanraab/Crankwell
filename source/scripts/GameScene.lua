@@ -89,6 +89,22 @@ local entitySpawners <const> = {
 ---@field init fun(self: GameScene)
 local GameScene = {}
 
+-- Simulator only: if a DebugStart entity is placed anywhere in World.ldtk, the game
+-- starts there instead of the normal spawn. Returns { level, x, y } in world space, or nil.
+-- Ignored on device so a forgotten marker can never change where a real build starts.
+local function findDebugStart()
+    if not playdate.isSimulator then return nil end
+    for _, level_name in ipairs(ldtk.get_level_names()) do
+        for _, entity in ipairs(ldtk.get_entities(level_name) or {}) do
+            if entity.name == "DebugStart" then
+                local rect = ldtk.get_rect(level_name)
+                return { level = level_name, x = rect.x + entity.position.x, y = rect.y + entity.position.y }
+            end
+        end
+    end
+    return nil
+end
+
 local NEIGHBOUR_DIRECTIONS <const> = { "north", "south", "east", "west" }
 
 -- Everything lives in world coordinates: a level's content is offset by its LDtk world rect.
@@ -107,6 +123,11 @@ function GameScene:init()
     Enemy.onItemDropped = function(enemy, item) self:trackDroppedItem(enemy, item) end
 
     self.spawnLevel = "Level_0"
+    local debugStart = findDebugStart()
+    if debugStart then
+        self.spawnLevel = debugStart.level
+        print("DebugStart: starting in " .. debugStart.level)
+    end
     gfx.setBackgroundColor(gfx.kColorBlack)
     gfx.clear()
     local spawnRect = ldtk.get_rect(self.spawnLevel)
@@ -117,7 +138,7 @@ function GameScene:init()
     -- Prefer the level's PlayerStart entity (populated by setActiveLevel above) so the
     -- initial spawn always lands on ground the level actually has, regardless of its
     -- tile grid size. Fall back to the old fixed offset for levels without one.
-    local start = self.levelStarts[self.spawnLevel]
+    local start = debugStart or self.levelStarts[self.spawnLevel]
     if start then
         self.spawnX = start.x
         self.spawnY = start.y

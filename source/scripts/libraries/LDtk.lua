@@ -366,6 +366,16 @@ function LDtk.get_rect( level_name )
 	return _level_rects[ level_name ]
 end
 
+-- return a list of every level name in the world
+-- always available, the levels don't need to be loaded
+function LDtk.get_level_names()
+	local names = {}
+	for level_name in pairs(_level_rects) do
+		table.insert(names, level_name)
+	end
+	return names
+end
+
 -- return custom data for the specified level
 -- @field_name is optional, if nil then it will return all the fields as a table
 function LDtk.get_custom_data( level_name, field_name )
