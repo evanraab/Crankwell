@@ -6109,8 +6109,8 @@
 			"identifier": "Level_4",
 			"iid": "8a2b9950-e4f0-11f1-af1f-c1b1b08efe1b",
 			"uid": 170,
-			"worldX": 7008,
-			"worldY": 768,
+			"worldX": 7480,
+			"worldY": -40,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -6277,8 +6277,8 @@
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 90, "realEditorValues": [] },
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
 							],
-							"__worldX": 7188,
-							"__worldY": 828
+							"__worldX": 7660,
+							"__worldY": 20
 						},
 						{
 							"__identifier": "Switch",
@@ -6296,8 +6296,8 @@
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 90, "realEditorValues": [] },
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
 							],
-							"__worldX": 7088,
-							"__worldY": 768
+							"__worldX": 7560,
+							"__worldY": -40
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -6315,8 +6315,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 7368,
-							"__worldY": 928
+							"__worldX": 7840,
+							"__worldY": 120
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -6334,8 +6334,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 7348,
-							"__worldY": 928
+							"__worldX": 7820,
+							"__worldY": 120
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -6353,8 +6353,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 7328,
-							"__worldY": 928
+							"__worldX": 7800,
+							"__worldY": 120
 						},
 						{
 							"__identifier": "Breakable",
@@ -6369,8 +6369,8 @@
 							"defUid": 72,
 							"px": [320,220],
 							"fieldInstances": [],
-							"__worldX": 7328,
-							"__worldY": 988
+							"__worldX": 7800,
+							"__worldY": 180
 						},
 						{
 							"__identifier": "Breakable",
@@ -6385,8 +6385,8 @@
 							"defUid": 72,
 							"px": [340,220],
 							"fieldInstances": [],
-							"__worldX": 7348,
-							"__worldY": 988
+							"__worldX": 7820,
+							"__worldY": 180
 						},
 						{
 							"__identifier": "Breakable",
@@ -6401,8 +6401,8 @@
 							"defUid": 72,
 							"px": [360,220],
 							"fieldInstances": [],
-							"__worldX": 7368,
-							"__worldY": 988
+							"__worldX": 7840,
+							"__worldY": 180
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -6417,8 +6417,8 @@
 							"defUid": 130,
 							"px": [20,100],
 							"fieldInstances": [],
-							"__worldX": 7028,
-							"__worldY": 868
+							"__worldX": 7500,
+							"__worldY": 60
 						}
 					]
 				},
@@ -6448,14 +6448,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f", "dir": "w" }, { "levelIid": "5af66030-e4f0-11f1-944c-07cb57405e91", "dir": "s" } ]
+			"__neighbours": [ { "levelIid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f", "dir": "w" }, { "levelIid": "5af66030-e4f0-11f1-944c-07cb57405e91", "dir": "s" }, { "levelIid": "c0f25b90-e4f0-11f1-944c-7fa89b1f589b", "dir": "se" } ]
 		},
 		{
 			"identifier": "Level_5",
 			"iid": "33d685e0-e4f0-11f1-944c-35d920b715fa",
 			"uid": 190,
-			"worldX": 6208,
-			"worldY": 768,
+			"worldX": 6680,
+			"worldY": -40,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -6581,8 +6581,8 @@
 							"defUid": 72,
 							"px": [320,180],
 							"fieldInstances": [],
-							"__worldX": 6528,
-							"__worldY": 948
+							"__worldX": 7000,
+							"__worldY": 140
 						},
 						{
 							"__identifier": "Breakable",
@@ -6597,8 +6597,8 @@
 							"defUid": 72,
 							"px": [340,180],
 							"fieldInstances": [],
-							"__worldX": 6548,
-							"__worldY": 948
+							"__worldX": 7020,
+							"__worldY": 140
 						},
 						{
 							"__identifier": "Breakable",
@@ -6613,8 +6613,8 @@
 							"defUid": 72,
 							"px": [360,180],
 							"fieldInstances": [],
-							"__worldX": 6568,
-							"__worldY": 948
+							"__worldX": 7040,
+							"__worldY": 140
 						},
 						{
 							"__identifier": "KeyDoor",
@@ -6632,8 +6632,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 80, "realEditorValues": [] },
 								{ "__identifier": "Keys", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 81, "realEditorValues": [] }
 							],
-							"__worldX": 6588,
-							"__worldY": 908
+							"__worldX": 7060,
+							"__worldY": 100
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -6648,8 +6648,8 @@
 							"defUid": 130,
 							"px": [20,200],
 							"fieldInstances": [],
-							"__worldX": 6228,
-							"__worldY": 968
+							"__worldX": 6700,
+							"__worldY": 160
 						}
 					]
 				},
@@ -6679,14 +6679,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "c71eba10-e4f0-11f1-944c-85f4bfff055c", "dir": "s" }, { "levelIid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f", "dir": "e" } ]
+			"__neighbours": [ { "levelIid": "c71eba10-e4f0-11f1-944c-85f4bfff055c", "dir": "s" }, { "levelIid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f", "dir": "e" }, { "levelIid": "5af66030-e4f0-11f1-944c-07cb57405e91", "dir": "se" } ]
 		},
 		{
 			"identifier": "Level_6",
 			"iid": "c71eba10-e4f0-11f1-944c-85f4bfff055c",
 			"uid": 191,
-			"worldX": 6208,
-			"worldY": 1008,
+			"worldX": 6680,
+			"worldY": 200,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -6837,8 +6837,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 6288,
-							"__worldY": 1008
+							"__worldX": 6760,
+							"__worldY": 200
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -6856,8 +6856,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 6308,
-							"__worldY": 1008
+							"__worldX": 6780,
+							"__worldY": 200
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -6875,8 +6875,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 6328,
-							"__worldY": 1008
+							"__worldX": 6800,
+							"__worldY": 200
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -6894,8 +6894,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 6348,
-							"__worldY": 1008
+							"__worldX": 6820,
+							"__worldY": 200
 						},
 						{
 							"__identifier": "Switch",
@@ -6913,8 +6913,8 @@
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 90, "realEditorValues": [] },
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
 							],
-							"__worldX": 6228,
-							"__worldY": 1208
+							"__worldX": 6700,
+							"__worldY": 400
 						},
 						{
 							"__identifier": "Key",
@@ -6932,8 +6932,8 @@
 								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 76, "realEditorValues": [] },
 								{ "__identifier": "pickedUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 77, "realEditorValues": [] }
 							],
-							"__worldX": 6328,
-							"__worldY": 1208
+							"__worldX": 6800,
+							"__worldY": 400
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -6951,8 +6951,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 6268,
-							"__worldY": 1008
+							"__worldX": 6740,
+							"__worldY": 200
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -6970,8 +6970,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 6248,
-							"__worldY": 1008
+							"__worldX": 6720,
+							"__worldY": 200
 						}
 					]
 				},
@@ -7001,14 +7001,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "33d685e0-e4f0-11f1-944c-35d920b715fa", "dir": "n" }, { "levelIid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f", "dir": "ne" } ]
+			"__neighbours": [ { "levelIid": "33d685e0-e4f0-11f1-944c-35d920b715fa", "dir": "n" }, { "levelIid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f", "dir": "ne" }, { "levelIid": "5af66030-e4f0-11f1-944c-07cb57405e91", "dir": "e" } ]
 		},
 		{
 			"identifier": "Level_7",
 			"iid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f",
 			"uid": 192,
-			"worldX": 6608,
-			"worldY": 768,
+			"worldX": 7080,
+			"worldY": -40,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -7175,8 +7175,8 @@
 							"defUid": 27,
 							"px": [280,220],
 							"fieldInstances": [],
-							"__worldX": 6888,
-							"__worldY": 988
+							"__worldX": 7360,
+							"__worldY": 180
 						},
 						{
 							"__identifier": "Spike",
@@ -7191,8 +7191,8 @@
 							"defUid": 27,
 							"px": [300,220],
 							"fieldInstances": [],
-							"__worldX": 6908,
-							"__worldY": 988
+							"__worldX": 7380,
+							"__worldY": 180
 						},
 						{
 							"__identifier": "Spike",
@@ -7207,8 +7207,8 @@
 							"defUid": 27,
 							"px": [320,220],
 							"fieldInstances": [],
-							"__worldX": 6928,
-							"__worldY": 988
+							"__worldX": 7400,
+							"__worldY": 180
 						},
 						{
 							"__identifier": "Spike",
@@ -7223,8 +7223,8 @@
 							"defUid": 27,
 							"px": [120,220],
 							"fieldInstances": [],
-							"__worldX": 6728,
-							"__worldY": 988
+							"__worldX": 7200,
+							"__worldY": 180
 						},
 						{
 							"__identifier": "Spike",
@@ -7239,8 +7239,8 @@
 							"defUid": 27,
 							"px": [140,220],
 							"fieldInstances": [],
-							"__worldX": 6748,
-							"__worldY": 988
+							"__worldX": 7220,
+							"__worldY": 180
 						},
 						{
 							"__identifier": "Spikeball",
@@ -7258,8 +7258,8 @@
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 29, "realEditorValues": [] },
 								{ "__identifier": "yVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 30, "realEditorValues": [] }
 							],
-							"__worldX": 6968,
-							"__worldY": 808
+							"__worldX": 7440,
+							"__worldY": 0
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -7274,8 +7274,8 @@
 							"defUid": 130,
 							"px": [40,160],
 							"fieldInstances": [],
-							"__worldX": 6648,
-							"__worldY": 928
+							"__worldX": 7120,
+							"__worldY": 120
 						}
 					]
 				},
@@ -7305,14 +7305,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "8a2b9950-e4f0-11f1-af1f-c1b1b08efe1b", "dir": "e" }, { "levelIid": "33d685e0-e4f0-11f1-944c-35d920b715fa", "dir": "w" }, { "levelIid": "c71eba10-e4f0-11f1-944c-85f4bfff055c", "dir": "sw" }, { "levelIid": "5af66030-e4f0-11f1-944c-07cb57405e91", "dir": "se" } ]
+			"__neighbours": [ { "levelIid": "8a2b9950-e4f0-11f1-af1f-c1b1b08efe1b", "dir": "e" }, { "levelIid": "33d685e0-e4f0-11f1-944c-35d920b715fa", "dir": "w" }, { "levelIid": "c71eba10-e4f0-11f1-944c-85f4bfff055c", "dir": "sw" }, { "levelIid": "5af66030-e4f0-11f1-944c-07cb57405e91", "dir": "s" } ]
 		},
 		{
 			"identifier": "Level_8",
 			"iid": "5af66030-e4f0-11f1-944c-07cb57405e91",
 			"uid": 193,
-			"worldX": 7008,
-			"worldY": 1008,
+			"worldX": 7080,
+			"worldY": 200,
 			"worldDepth": 0,
 			"pxWid": 800,
 			"pxHei": 240,
@@ -7491,8 +7491,8 @@
 							"defUid": 130,
 							"px": [340,200],
 							"fieldInstances": [],
-							"__worldX": 7348,
-							"__worldY": 1208
+							"__worldX": 7420,
+							"__worldY": 400
 						},
 						{
 							"__identifier": "Spikeball",
@@ -7510,8 +7510,8 @@
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 29, "realEditorValues": [] },
 								{ "__identifier": "yVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 30, "realEditorValues": [{ "id": "V_Float", "params": [1] }] }
 							],
-							"__worldX": 7408,
-							"__worldY": 1188
+							"__worldX": 7480,
+							"__worldY": 380
 						},
 						{
 							"__identifier": "ArmoredEnemy",
@@ -7534,8 +7534,8 @@
 								}] },
 								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 246, "realEditorValues": [] }
 							],
-							"__worldX": 7468,
-							"__worldY": 1148
+							"__worldX": 7540,
+							"__worldY": 340
 						},
 						{
 							"__identifier": "PatrolEnemy",
@@ -7557,8 +7557,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 7688,
-							"__worldY": 1088
+							"__worldX": 7760,
+							"__worldY": 280
 						}
 					]
 				},
@@ -7588,14 +7588,20 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "8a2b9950-e4f0-11f1-af1f-c1b1b08efe1b", "dir": "n" }, { "levelIid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f", "dir": "nw" }, { "levelIid": "c0f25b90-e4f0-11f1-944c-7fa89b1f589b", "dir": "e" } ]
+			"__neighbours": [
+				{ "levelIid": "8a2b9950-e4f0-11f1-af1f-c1b1b08efe1b", "dir": "n" },
+				{ "levelIid": "33d685e0-e4f0-11f1-944c-35d920b715fa", "dir": "nw" },
+				{ "levelIid": "c71eba10-e4f0-11f1-944c-85f4bfff055c", "dir": "w" },
+				{ "levelIid": "39a82e50-e4f0-11f1-944c-03cd20a80d0f", "dir": "n" },
+				{ "levelIid": "c0f25b90-e4f0-11f1-944c-7fa89b1f589b", "dir": "e" }
+			]
 		},
 		{
 			"identifier": "Level_9",
 			"iid": "c0f25b90-e4f0-11f1-944c-7fa89b1f589b",
 			"uid": 194,
-			"worldX": 7808,
-			"worldY": 1008,
+			"worldX": 7880,
+			"worldY": 200,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -7772,8 +7778,8 @@
 								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 108, "realEditorValues": [] },
 								{ "__identifier": "dropKeyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 246, "realEditorValues": [] }
 							],
-							"__worldX": 8088,
-							"__worldY": 1208
+							"__worldX": 8160,
+							"__worldY": 400
 						}
 					]
 				},
@@ -7803,14 +7809,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "5af66030-e4f0-11f1-944c-07cb57405e91", "dir": "w" }, { "levelIid": "530168f0-e4f0-11f1-944c-6d3548164e0d", "dir": "e" } ]
+			"__neighbours": [ { "levelIid": "8a2b9950-e4f0-11f1-af1f-c1b1b08efe1b", "dir": "nw" }, { "levelIid": "5af66030-e4f0-11f1-944c-07cb57405e91", "dir": "w" }, { "levelIid": "530168f0-e4f0-11f1-944c-6d3548164e0d", "dir": "e" } ]
 		},
 		{
 			"identifier": "Level_10",
 			"iid": "530168f0-e4f0-11f1-944c-6d3548164e0d",
 			"uid": 195,
-			"worldX": 8208,
-			"worldY": 1008,
+			"worldX": 8280,
+			"worldY": 200,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -7973,8 +7979,8 @@
 							"defUid": 72,
 							"px": [160,220],
 							"fieldInstances": [],
-							"__worldX": 8368,
-							"__worldY": 1228
+							"__worldX": 8440,
+							"__worldY": 420
 						},
 						{
 							"__identifier": "Breakable",
@@ -7989,8 +7995,8 @@
 							"defUid": 72,
 							"px": [180,220],
 							"fieldInstances": [],
-							"__worldX": 8388,
-							"__worldY": 1228
+							"__worldX": 8460,
+							"__worldY": 420
 						},
 						{
 							"__identifier": "Breakable",
@@ -8005,8 +8011,8 @@
 							"defUid": 72,
 							"px": [200,220],
 							"fieldInstances": [],
-							"__worldX": 8408,
-							"__worldY": 1228
+							"__worldX": 8480,
+							"__worldY": 420
 						},
 						{
 							"__identifier": "Breakable",
@@ -8021,8 +8027,8 @@
 							"defUid": 72,
 							"px": [220,220],
 							"fieldInstances": [],
-							"__worldX": 8428,
-							"__worldY": 1228
+							"__worldX": 8500,
+							"__worldY": 420
 						}
 					]
 				},
