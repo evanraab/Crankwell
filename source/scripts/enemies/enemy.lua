@@ -49,7 +49,7 @@ function Enemy:init(x, y, entity, sheetPath)
     self.entityFields = fields
     self.jumpProtected = false; -- check this true if this enemy can only be hurt by slam
 
-    self.xVelocity = fields.xVelocity or 1
+    self.xVelocity = fields.xVelocity or 1.5
     self.yVelocity = fields.yVelocity or 0
     self.affectedByGravity = self.yVelocity == 0
     self.fallSpeed = 0
