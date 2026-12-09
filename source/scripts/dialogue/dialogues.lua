@@ -24,4 +24,11 @@ Dialogues = {
     flutterHint_2 = {
         "Tip: you don't need to crank that hard either"
     },
+
+    -- the character who pops out of the first boss (scripts/npcs/npc.lua, NpcTypes.hubGuide)
+    hubGuideIntro = {
+        "Phew! Thanks for getting me out of there!",
+        "That big helmet swallowed me whole. I thought I'd be stuck in there forever.",
+        "I owe you one. Come find me if you need a hand!",
+    },
 }

@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 257,
+	"nextUid": 258,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2226,6 +2226,43 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"defaultOverride": { "id": "V_Int", "params": [15] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "defeatEvent",
+					"doc": "Event id (scripts/events/eventScripts.lua) to run when this boss is beaten",
+					"__type": "String",
+					"uid": 257,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "NameAndValue",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -5661,7 +5698,8 @@
 							"px": [320,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
+								{ "__identifier": "defeatEvent", "__type": "String", "__value": "firstBossDefeated", "__tile": null, "defUid": 257, "realEditorValues": [{ "id": "V_String", "params": ["firstBossDefeated"] }] }
 							],
 							"__worldX": 6100,
 							"__worldY": 1680
@@ -5680,6 +5718,22 @@
 							"px": [360,120],
 							"fieldInstances": [],
 							"__worldX": 6140,
+							"__worldY": 1620
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [1,6],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "19ea5010-e4f0-11f1-942c-595470f63a57",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [20,120],
+							"fieldInstances": [],
+							"__worldX": 5800,
 							"__worldY": 1620
 						}
 					]
@@ -5873,7 +5927,8 @@
 							"px": [180,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
+								{ "__identifier": "defeatEvent", "__type": "String", "__value": null, "__tile": null, "defUid": 257, "realEditorValues": [] }
 							],
 							"__worldX": 8000,
 							"__worldY": 1820
@@ -6089,7 +6144,8 @@
 							"px": [180,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
+								{ "__identifier": "defeatEvent", "__type": "String", "__value": null, "__tile": null, "defUid": 257, "realEditorValues": [] }
 							],
 							"__worldX": 8480,
 							"__worldY": 1800

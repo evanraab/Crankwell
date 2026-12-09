@@ -78,6 +78,23 @@ function DyingState:update(boss)
     end
 end
 
+-- An event (scripts/events/eventScripts.lua) is driving the defeated boss: it just
+-- animates, can't touch anything and waits for the event to move or remove it
+local ScriptedState = {}
+
+function ScriptedState:enter(boss)
+    boss.xVelocity = 0
+    boss.yVelocity = 0
+    boss.canHurtPlayer = false
+    boss:setCollisionsEnabled(false)
+    boss:setVisible(true)
+    boss:setImageDrawMode(playdate.graphics.kDrawModeCopy)
+end
+
+function ScriptedState:update(boss)
+    boss:updateAnimation()
+end
+
 --------------------------------------------------------------------------------
 -- Boss
 --------------------------------------------------------------------------------
@@ -110,12 +127,17 @@ function Boss:init(x, y, entity, sheetPath)
 
     self.health = BossHealth(fields.hitPoints or HIT_POINTS, RECOVER_FRAMES)
     self.health.onDamaged = function() self.fsm:change("recover") end
-    self.health.onDeath = function() self.fsm:change("dying") end
+    self.health.onDeath = function() self:onDefeated() end
+
+    -- LDtk String field: id of an event (scripts/events/eventScripts.lua) to run when this
+    -- boss is beaten. The event takes over the boss instead of the normal death flash.
+    self.defeatEvent = fields.defeatEvent
 
     self.fsm = StateMachine(self)
     self.fsm:add("patrol", PatrolState)
     self.fsm:add("recover", RecoverState)
     self.fsm:add("dying", DyingState)
+    self.fsm:add("scripted", ScriptedState)
     self.fsm:change("patrol")
 end
 
@@ -126,6 +148,14 @@ function Boss:update()
     self.fsm:update()
     if self.chargeCooldown and self.chargeCooldown > 0 then
         self.chargeCooldown -= 1
+    end
+end
+
+function Boss:onDefeated()
+    if self.defeatEvent and Events.trigger(self.defeatEvent, { boss = self }) then
+        self.fsm:change("scripted")
+    else
+        self.fsm:change("dying")
     end
 end
 

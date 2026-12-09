@@ -121,6 +121,7 @@ function GameScene:init()
 
     Checkpoint.onActivated = function(cp) self:setCheckpoint(cp) end
     Enemy.onItemDropped = function(enemy, item) self:trackDroppedItem(enemy, item) end
+    Events.init(self)
 
     self.spawnLevel = "Level_0"
     local debugStart = findDebugStart()
@@ -210,6 +211,7 @@ function GameScene:loadLevel(level_name)
     self:addTileLayers(level_name, rect.x, rect.y)
     Slopes.addLevel(level_name)
     self:spawnEntities(level_name, rect, false)   -- non-enemies
+    Events.spawnNpcsForLevel(level_name)          -- characters left here by events
 
     local sprites = {}
     local isRunning = self.runningLevels[level_name]

@@ -69,6 +69,9 @@ import "scripts/checkPoints/checkPoint"
 import "scripts/dialogue/dialogues"
 import "scripts/dialogue/dialogueBox"
 import "scripts/dialogue/dialogueTrigger"
+import "scripts/events/events"
+import "scripts/events/eventScripts"
+import "scripts/npcs/npc" -- after promptBubble: uses its "A" bubble image
 import "scripts/ui/mapScreen"
 import "scripts/ui/healthHud"
 
@@ -139,12 +142,12 @@ function playdate.update()
       return
    end
 
-   -- B opens the map, which also pauses the game until B closes it
+   -- B opens the map, which also pauses the game until B closes it (not during an event)
    if MapScreen.isOpen() then
       MapScreen.update()
       MapScreen.draw()
       return
-   elseif playdate.buttonJustPressed(playdate.kButtonB) then
+   elseif playdate.buttonJustPressed(playdate.kButtonB) and not Events.isRunning() then
       MapScreen.open(GameScene) -- not updated this frame, so the same B press can't close it
       MapScreen.draw()
       return
@@ -155,6 +158,7 @@ function playdate.update()
    GameScene.camera:update()
    gfx.sprite.update()
    GameScene:update()
+   Events.update() -- runs the current scripted event, if any, one frame
 
    playdate.timer.updateTimers()
 

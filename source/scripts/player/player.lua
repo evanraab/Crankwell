@@ -130,6 +130,9 @@ function Player:init(x, y, gameManager)
     self.health = PlayerHealth()
     self.hitStunTimer = 0
 
+    -- cutscenes (scripts/events/events.lua) take control away with lockControls()
+    self.controlsLocked = false
+
     -- doors
     self.inDoor = false
     self.doorCooldown = 0   -- frames until the player can use a door again
@@ -199,6 +202,11 @@ function Player:update()
     local prevVy = self.yVelocity
 
     self:updateAnimation()
+
+    if self.controlsLocked then
+        self:updateLocked(wasGrounded, prevVy)
+        return
+    end
 
     if self.hitStunTimer > 0 then
         self:updateHitStun()
@@ -340,7 +348,7 @@ end
 -- the knockback pushes away from it. Ignored while invulnerable; the last heart kills.
 -- Returns true if the hit landed.
 function Player:takeDamage(amount, source)
-    if self.dead or self.inDoor or not self.health:damage(amount or 1) then
+    if self.dead or self.inDoor or self.controlsLocked or not self.health:damage(amount or 1) then
         return false
     end
     if self.health:isDead() then
@@ -456,6 +464,38 @@ function Player:beginDoorEntry()
     self.xVelocity = 0
     self.yVelocity = 0
     self:changeToIdleState()
+end
+
+-- Cutscenes: input is ignored and the player can't be hurt, but they still slow to a stop,
+-- fall and land, so locking mid-jump doesn't leave them hanging in the air.
+function Player:lockControls()
+    self.controlsLocked = true
+    self.jumpBufferTimer = 0
+    self.slam.slamPhase = nil
+    self.slam.powered = false
+    self.flutter:cancelFlutterAndGlide()
+    self:setRotation(0)
+end
+
+function Player:unlockControls()
+    self.controlsLocked = false
+end
+
+function Player:updateLocked(wasGrounded, prevVy)
+    self:applyDrag(0.4)
+    self:applyGravity()
+    self:handlePlayerFall()
+    self.collision:moveAndCollide()
+    self:onLanding(wasGrounded, prevVy)
+
+    local state = self.currentState
+    if self.grounded then
+        if state ~= "idle" and state ~= "land" then
+            if wasGrounded then self:changeToIdleState() else self:changeToLandState() end
+        end
+    elseif state ~= "fall" and self.yVelocity >= 0 then
+        self:changeToFallState()
+    end
 end
 
 function Player:endDoorEntry()
