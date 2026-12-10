@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 257,
+	"nextUid": 260,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2226,6 +2226,43 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"defaultOverride": { "id": "V_Int", "params": [15] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "defeatEvent",
+					"doc": "Event id (scripts/events/eventScripts.lua) to run when this boss is beaten",
+					"__type": "String",
+					"uid": 257,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "NameAndValue",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -5166,22 +5203,6 @@
 							],
 							"__worldX": 680,
 							"__worldY": 1080
-						},
-						{
-							"__identifier": "DebugStart",
-							"__grid": [53,7],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "4203e2c0-e4f0-11f1-942c-05881ee6818c",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [1060,140],
-							"fieldInstances": [],
-							"__worldX": 1580,
-							"__worldY": 1020
 						}
 					]
 				},
@@ -5677,7 +5698,11 @@
 							"px": [320,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 1, "__tile": null, "defUid": 203, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "defeatEvent", "__type": "String", "__value": "firstBossDefeated", "__tile": null, "defUid": 257, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["firstBossDefeated"]
+								}] }
 							],
 							"__worldX": 6100,
 							"__worldY": 1680
@@ -5696,6 +5721,22 @@
 							"px": [360,120],
 							"fieldInstances": [],
 							"__worldX": 6140,
+							"__worldY": 1620
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [1,6],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "19ea5010-e4f0-11f1-942c-595470f63a57",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [20,120],
+							"fieldInstances": [],
+							"__worldX": 5800,
 							"__worldY": 1620
 						}
 					]
@@ -5726,14 +5767,20 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "nw" }, { "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "n" }, { "levelIid": "fe6fb180-e4f0-11f1-925e-c38c26b4bfbe", "dir": "e" }, { "levelIid": "00bbeb70-e4f0-11f1-925e-69ea5b75a242", "dir": "w" } ]
+			"__neighbours": [
+				{ "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "nw" },
+				{ "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "n" },
+				{ "levelIid": "fe6fb180-e4f0-11f1-925e-c38c26b4bfbe", "dir": "e" },
+				{ "levelIid": "00bbeb70-e4f0-11f1-925e-69ea5b75a242", "dir": "w" },
+				{ "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "s" }
+			]
 		},
 		{
 			"identifier": "Level_2",
 			"iid": "9e57fee0-e4f0-11f1-bb75-638b7fda7ce9",
 			"uid": 207,
-			"worldX": 7820,
-			"worldY": 1640,
+			"worldX": 5260,
+			"worldY": -1580,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -5889,10 +5936,11 @@
 							"px": [180,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
+								{ "__identifier": "defeatEvent", "__type": "String", "__value": null, "__tile": null, "defUid": 257, "realEditorValues": [] }
 							],
-							"__worldX": 8000,
-							"__worldY": 1820
+							"__worldX": 5440,
+							"__worldY": -1400
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -5907,8 +5955,8 @@
 							"defUid": 130,
 							"px": [380,60],
 							"fieldInstances": [],
-							"__worldX": 8200,
-							"__worldY": 1700
+							"__worldX": 5640,
+							"__worldY": -1520
 						}
 					]
 				},
@@ -5938,14 +5986,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": []
+			"__neighbours": [{ "levelIid": "f914c160-e4f0-11f1-91b7-db45f46829ed", "dir": "e" }]
 		},
 		{
 			"identifier": "Level_3",
 			"iid": "f914c160-e4f0-11f1-91b7-db45f46829ed",
 			"uid": 208,
-			"worldX": 8300,
-			"worldY": 1620,
+			"worldX": 5660,
+			"worldY": -1580,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -6105,10 +6153,11 @@
 							"px": [180,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] }
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
+								{ "__identifier": "defeatEvent", "__type": "String", "__value": null, "__tile": null, "defUid": 257, "realEditorValues": [] }
 							],
-							"__worldX": 8480,
-							"__worldY": 1800
+							"__worldX": 5840,
+							"__worldY": -1400
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -6123,8 +6172,8 @@
 							"defUid": 130,
 							"px": [380,40],
 							"fieldInstances": [],
-							"__worldX": 8680,
-							"__worldY": 1660
+							"__worldX": 6040,
+							"__worldY": -1540
 						}
 					]
 				},
@@ -6154,7 +6203,7 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": []
+			"__neighbours": [ { "levelIid": "9e57fee0-e4f0-11f1-bb75-638b7fda7ce9", "dir": "w" }, { "levelIid": "5ffdad20-e4f0-11f1-8fa3-27372cc29172", "dir": "e" } ]
 		},
 		{
 			"identifier": "Level_4",
@@ -8115,8 +8164,8 @@
 			"identifier": "Level_11",
 			"iid": "c17a3a10-e4f0-11f1-8174-155805852c91",
 			"uid": 201,
-			"worldX": 5840,
-			"worldY": 2600,
+			"worldX": 6460,
+			"worldY": -1580,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -8250,8 +8299,8 @@
 							"defUid": 130,
 							"px": [20,160],
 							"fieldInstances": [],
-							"__worldX": 5860,
-							"__worldY": 2760
+							"__worldX": 6480,
+							"__worldY": -1420
 						},
 						{
 							"__identifier": "BouncePlatform",
@@ -8269,8 +8318,8 @@
 								{ "__identifier": "bounceVelocity", "__type": "Float", "__value": 8, "__tile": null, "defUid": 187, "realEditorValues": [{ "id": "V_Float", "params": [8] }] },
 								{ "__identifier": "respawnTime", "__type": "Int", "__value": 40, "__tile": null, "defUid": 188, "realEditorValues": [{ "id": "V_Int", "params": [40] }] }
 							],
-							"__worldX": 5920,
-							"__worldY": 2740
+							"__worldX": 6540,
+							"__worldY": -1440
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8285,8 +8334,8 @@
 							"defUid": 169,
 							"px": [40,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 5880,
-							"__worldY": 2820
+							"__worldX": 6500,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8301,8 +8350,8 @@
 							"defUid": 169,
 							"px": [60,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 5900,
-							"__worldY": 2820
+							"__worldX": 6520,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8317,8 +8366,8 @@
 							"defUid": 169,
 							"px": [80,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 5920,
-							"__worldY": 2820
+							"__worldX": 6540,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8333,8 +8382,8 @@
 							"defUid": 169,
 							"px": [100,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 5940,
-							"__worldY": 2820
+							"__worldX": 6560,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8349,8 +8398,8 @@
 							"defUid": 169,
 							"px": [120,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 5960,
-							"__worldY": 2820
+							"__worldX": 6580,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8365,8 +8414,8 @@
 							"defUid": 169,
 							"px": [140,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 5980,
-							"__worldY": 2820
+							"__worldX": 6600,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8381,8 +8430,8 @@
 							"defUid": 169,
 							"px": [160,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6000,
-							"__worldY": 2820
+							"__worldX": 6620,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8397,8 +8446,8 @@
 							"defUid": 169,
 							"px": [180,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6020,
-							"__worldY": 2820
+							"__worldX": 6640,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8413,8 +8462,8 @@
 							"defUid": 169,
 							"px": [200,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6040,
-							"__worldY": 2820
+							"__worldX": 6660,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8429,8 +8478,8 @@
 							"defUid": 169,
 							"px": [220,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6060,
-							"__worldY": 2820
+							"__worldX": 6680,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8445,8 +8494,8 @@
 							"defUid": 169,
 							"px": [240,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6080,
-							"__worldY": 2820
+							"__worldX": 6700,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8461,8 +8510,8 @@
 							"defUid": 169,
 							"px": [260,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6100,
-							"__worldY": 2820
+							"__worldX": 6720,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8477,8 +8526,8 @@
 							"defUid": 169,
 							"px": [280,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6120,
-							"__worldY": 2820
+							"__worldX": 6740,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8493,8 +8542,8 @@
 							"defUid": 169,
 							"px": [300,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6140,
-							"__worldY": 2820
+							"__worldX": 6760,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8509,8 +8558,8 @@
 							"defUid": 169,
 							"px": [320,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6160,
-							"__worldY": 2820
+							"__worldX": 6780,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8525,8 +8574,8 @@
 							"defUid": 169,
 							"px": [340,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6180,
-							"__worldY": 2820
+							"__worldX": 6800,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8541,8 +8590,8 @@
 							"defUid": 169,
 							"px": [360,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6200,
-							"__worldY": 2820
+							"__worldX": 6820,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "FireTrap",
@@ -8557,8 +8606,8 @@
 							"defUid": 169,
 							"px": [380,220],
 							"fieldInstances": [{ "__identifier": "switchId", "__type": "Array<LocalEnum.Switches>", "__value": [], "__tile": null, "defUid": 200, "realEditorValues": [] }],
-							"__worldX": 6220,
-							"__worldY": 2820
+							"__worldX": 6840,
+							"__worldY": -1360
 						},
 						{
 							"__identifier": "BouncePlatform",
@@ -8576,8 +8625,8 @@
 								{ "__identifier": "bounceVelocity", "__type": "Float", "__value": 8, "__tile": null, "defUid": 187, "realEditorValues": [] },
 								{ "__identifier": "respawnTime", "__type": "Int", "__value": 40, "__tile": null, "defUid": 188, "realEditorValues": [] }
 							],
-							"__worldX": 6000,
-							"__worldY": 2700
+							"__worldX": 6620,
+							"__worldY": -1480
 						},
 						{
 							"__identifier": "BouncePlatform",
@@ -8595,8 +8644,8 @@
 								{ "__identifier": "bounceVelocity", "__type": "Float", "__value": 8, "__tile": null, "defUid": 187, "realEditorValues": [] },
 								{ "__identifier": "respawnTime", "__type": "Int", "__value": 40, "__tile": null, "defUid": 188, "realEditorValues": [] }
 							],
-							"__worldX": 6140,
-							"__worldY": 2720
+							"__worldX": 6760,
+							"__worldY": -1460
 						}
 					]
 				},
@@ -8626,14 +8675,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": []
+			"__neighbours": [{ "levelIid": "5ffdad20-e4f0-11f1-8fa3-27372cc29172", "dir": "w" }]
 		},
 		{
 			"identifier": "Level_12",
 			"iid": "5ffdad20-e4f0-11f1-8fa3-27372cc29172",
 			"uid": 215,
-			"worldX": 6720,
-			"worldY": 2600,
+			"worldX": 6060,
+			"worldY": -1580,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -8769,8 +8818,8 @@
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 29, "realEditorValues": [] },
 								{ "__identifier": "yVelocity", "__type": "Float", "__value": 1, "__tile": null, "defUid": 30, "realEditorValues": [{ "id": "V_Float", "params": [1] }] }
 							],
-							"__worldX": 6920,
-							"__worldY": 2740
+							"__worldX": 6260,
+							"__worldY": -1440
 						},
 						{
 							"__identifier": "Spike",
@@ -8785,8 +8834,8 @@
 							"defUid": 27,
 							"px": [280,200],
 							"fieldInstances": [],
-							"__worldX": 7000,
-							"__worldY": 2800
+							"__worldX": 6340,
+							"__worldY": -1380
 						},
 						{
 							"__identifier": "ProjectileShooter",
@@ -8805,8 +8854,8 @@
 								{ "__identifier": "fireInterval", "__type": "Int", "__value": 5, "__tile": null, "defUid": 167, "realEditorValues": [] },
 								{ "__identifier": "bulletSpeed", "__type": "Float", "__value": 3, "__tile": null, "defUid": 168, "realEditorValues": [] }
 							],
-							"__worldX": 7080,
-							"__worldY": 2720
+							"__worldX": 6420,
+							"__worldY": -1460
 						},
 						{
 							"__identifier": "Spike",
@@ -8821,8 +8870,8 @@
 							"defUid": 27,
 							"px": [260,200],
 							"fieldInstances": [],
-							"__worldX": 6980,
-							"__worldY": 2800
+							"__worldX": 6320,
+							"__worldY": -1380
 						},
 						{
 							"__identifier": "Spike",
@@ -8837,8 +8886,8 @@
 							"defUid": 27,
 							"px": [240,200],
 							"fieldInstances": [],
-							"__worldX": 6960,
-							"__worldY": 2800
+							"__worldX": 6300,
+							"__worldY": -1380
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -8853,8 +8902,8 @@
 							"defUid": 130,
 							"px": [20,200],
 							"fieldInstances": [],
-							"__worldX": 6740,
-							"__worldY": 2800
+							"__worldX": 6080,
+							"__worldY": -1380
 						}
 					]
 				},
@@ -8884,7 +8933,7 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": []
+			"__neighbours": [ { "levelIid": "f914c160-e4f0-11f1-91b7-db45f46829ed", "dir": "w" }, { "levelIid": "c17a3a10-e4f0-11f1-8174-155805852c91", "dir": "e" } ]
 		},
 		{
 			"identifier": "Level_13",
@@ -14003,7 +14052,7 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "w" }, { "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "nw" } ]
+			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "w" }, { "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "nw" }, { "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "sw" } ]
 		},
 		{
 			"identifier": "Level_31",
@@ -14351,7 +14400,392 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "e" }, { "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "n" }, { "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "ne" } ]
+			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "e" }, { "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "n" }, { "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "ne" }, { "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "se" } ]
+		},
+		{
+			"identifier": "Level_32",
+			"iid": "d7c33490-e4f0-11f1-aca1-3d216493726e",
+			"uid": 258,
+			"worldX": 5780,
+			"worldY": 1740,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 480,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 24,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "d7c35ba0-e4f0-11f1-aca1-9fc05fdca241",
+					"levelId": 258,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [0,460], "src": [40,40], "f": 0, "t": 14, "d": [153,460], "a": 1 },
+						{ "px": [380,460], "src": [40,40], "f": 0, "t": 14, "d": [153,479], "a": 1 },
+						{ "px": [380,0], "src": [0,40], "f": 0, "t": 12, "d": [152,19], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [380,160], "src": [0,40], "f": 0, "t": 12, "d": [152,179], "a": 1 },
+						{ "px": [380,180], "src": [0,40], "f": 0, "t": 12, "d": [152,199], "a": 1 },
+						{ "px": [380,200], "src": [0,40], "f": 0, "t": 12, "d": [152,219], "a": 1 },
+						{ "px": [380,220], "src": [0,40], "f": 0, "t": 12, "d": [152,239], "a": 1 },
+						{ "px": [380,240], "src": [0,40], "f": 0, "t": 12, "d": [152,259], "a": 1 },
+						{ "px": [380,260], "src": [0,40], "f": 0, "t": 12, "d": [152,279], "a": 1 },
+						{ "px": [380,280], "src": [0,40], "f": 0, "t": 12, "d": [152,299], "a": 1 },
+						{ "px": [380,300], "src": [0,40], "f": 0, "t": 12, "d": [152,319], "a": 1 },
+						{ "px": [380,320], "src": [0,40], "f": 0, "t": 12, "d": [152,339], "a": 1 },
+						{ "px": [380,340], "src": [0,40], "f": 0, "t": 12, "d": [152,359], "a": 1 },
+						{ "px": [380,360], "src": [0,40], "f": 0, "t": 12, "d": [152,379], "a": 1 },
+						{ "px": [380,380], "src": [0,40], "f": 0, "t": 12, "d": [152,399], "a": 1 },
+						{ "px": [380,400], "src": [0,40], "f": 0, "t": 12, "d": [152,419], "a": 1 },
+						{ "px": [380,420], "src": [0,40], "f": 0, "t": 12, "d": [152,439], "a": 1 },
+						{ "px": [380,440], "src": [0,40], "f": 0, "t": 12, "d": [152,459], "a": 1 },
+						{ "px": [0,0], "src": [80,40], "f": 0, "t": 16, "d": [150,0], "a": 1 },
+						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
+						{ "px": [0,140], "src": [80,40], "f": 0, "t": 16, "d": [150,140], "a": 1 },
+						{ "px": [0,160], "src": [80,40], "f": 0, "t": 16, "d": [150,160], "a": 1 },
+						{ "px": [0,180], "src": [80,40], "f": 0, "t": 16, "d": [150,180], "a": 1 },
+						{ "px": [0,200], "src": [80,40], "f": 0, "t": 16, "d": [150,200], "a": 1 },
+						{ "px": [0,220], "src": [80,40], "f": 0, "t": 16, "d": [150,220], "a": 1 },
+						{ "px": [0,240], "src": [80,40], "f": 0, "t": 16, "d": [150,240], "a": 1 },
+						{ "px": [0,260], "src": [80,40], "f": 0, "t": 16, "d": [150,260], "a": 1 },
+						{ "px": [0,280], "src": [80,40], "f": 0, "t": 16, "d": [150,280], "a": 1 },
+						{ "px": [0,300], "src": [80,40], "f": 0, "t": 16, "d": [150,300], "a": 1 },
+						{ "px": [0,320], "src": [80,40], "f": 0, "t": 16, "d": [150,320], "a": 1 },
+						{ "px": [0,340], "src": [80,40], "f": 0, "t": 16, "d": [150,340], "a": 1 },
+						{ "px": [0,360], "src": [80,40], "f": 0, "t": 16, "d": [150,360], "a": 1 },
+						{ "px": [0,380], "src": [80,40], "f": 0, "t": 16, "d": [150,380], "a": 1 },
+						{ "px": [0,400], "src": [80,40], "f": 0, "t": 16, "d": [150,400], "a": 1 },
+						{ "px": [0,420], "src": [80,40], "f": 0, "t": 16, "d": [150,420], "a": 1 },
+						{ "px": [0,440], "src": [80,40], "f": 0, "t": 16, "d": [150,440], "a": 1 },
+						{ "px": [20,460], "src": [20,0], "f": 0, "t": 1, "d": [149,461], "a": 1 },
+						{ "px": [40,460], "src": [20,0], "f": 0, "t": 1, "d": [149,462], "a": 1 },
+						{ "px": [60,460], "src": [20,0], "f": 0, "t": 1, "d": [149,463], "a": 1 },
+						{ "px": [80,460], "src": [20,0], "f": 0, "t": 1, "d": [149,464], "a": 1 },
+						{ "px": [100,460], "src": [20,0], "f": 0, "t": 1, "d": [149,465], "a": 1 },
+						{ "px": [120,460], "src": [20,0], "f": 0, "t": 1, "d": [149,466], "a": 1 },
+						{ "px": [140,460], "src": [20,0], "f": 0, "t": 1, "d": [149,467], "a": 1 },
+						{ "px": [160,460], "src": [20,0], "f": 0, "t": 1, "d": [149,468], "a": 1 },
+						{ "px": [180,460], "src": [20,0], "f": 0, "t": 1, "d": [149,469], "a": 1 },
+						{ "px": [200,460], "src": [20,0], "f": 0, "t": 1, "d": [149,470], "a": 1 },
+						{ "px": [220,460], "src": [20,0], "f": 0, "t": 1, "d": [149,471], "a": 1 },
+						{ "px": [240,460], "src": [20,0], "f": 0, "t": 1, "d": [149,472], "a": 1 },
+						{ "px": [260,460], "src": [20,0], "f": 0, "t": 1, "d": [149,473], "a": 1 },
+						{ "px": [280,460], "src": [20,0], "f": 0, "t": 1, "d": [149,474], "a": 1 },
+						{ "px": [300,460], "src": [20,0], "f": 0, "t": 1, "d": [149,475], "a": 1 },
+						{ "px": [320,460], "src": [20,0], "f": 0, "t": 1, "d": [149,476], "a": 1 },
+						{ "px": [340,460], "src": [20,0], "f": 0, "t": 1, "d": [149,477], "a": 1 },
+						{ "px": [360,460], "src": [20,0], "f": 0, "t": 1, "d": [149,478], "a": 1 },
+						{ "px": [200,320], "src": [20,100], "f": 0, "t": 31, "d": [141,330], "a": 1 },
+						{ "px": [220,320], "src": [80,100], "f": 0, "t": 34, "d": [140,331], "a": 1 },
+						{ "px": [180,320], "src": [0,100], "f": 0, "t": 30, "d": [139,329], "a": 1 }
+					],
+					"seed": 5796080,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 24,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "d7c35ba1-e4f0-11f1-aca1-4b389305aae6",
+					"levelId": 258,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 2094547,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "WarpDoor",
+							"__grid": [10,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#2CE8F5",
+							"iid": "883d1f70-e4f0-11f1-aca1-b19face16bf5",
+							"width": 20,
+							"height": 20,
+							"defUid": 204,
+							"px": [200,300],
+							"fieldInstances": [
+								{ "__identifier": "target", "__type": "EntityRef", "__value": {
+									"entityIid": "952ac110-e4f0-11f1-aca1-395a089672cd",
+									"layerIid": "4abc5762-e4f0-11f1-aca1-bdc03047e5fb",
+									"levelIid": "4abc5760-e4f0-11f1-aca1-05dfd544e2f5",
+									"worldIid": "f591a1f1-6fc0-11f1-96f2-7fd0865dc523"
+								}, "__tile": null, "defUid": 205, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["952ac110-e4f0-11f1-aca1-395a089672cd"]
+								}] },
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 206, "realEditorValues": [] }
+							],
+							"__worldX": 5980,
+							"__worldY": 2040
+						}
+					]
+				},
+				{
+					"__identifier": "Background",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 24,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 239,
+					"__tilesetRelPath": "bg-texture-1-table-20-20.png",
+					"iid": "d7c35ba2-e4f0-11f1-aca1-9fa1c3d4dacc",
+					"levelId": 258,
+					"layerDefUid": 240,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 511168,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "n" }, { "levelIid": "fe6fb180-e4f0-11f1-925e-c38c26b4bfbe", "dir": "ne" }, { "levelIid": "00bbeb70-e4f0-11f1-925e-69ea5b75a242", "dir": "nw" } ]
+		},
+		{
+			"identifier": "Level_33",
+			"iid": "4abc5760-e4f0-11f1-aca1-05dfd544e2f5",
+			"uid": 259,
+			"worldX": 7880,
+			"worldY": 3220,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "4abc5761-e4f0-11f1-aca1-7981676511ad",
+					"levelId": 259,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [0,220], "src": [40,40], "f": 0, "t": 14, "d": [153,220], "a": 1 },
+						{ "px": [380,220], "src": [40,40], "f": 0, "t": 14, "d": [153,239], "a": 1 },
+						{ "px": [380,0], "src": [0,40], "f": 0, "t": 12, "d": [152,19], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [380,160], "src": [0,40], "f": 0, "t": 12, "d": [152,179], "a": 1 },
+						{ "px": [380,180], "src": [0,40], "f": 0, "t": 12, "d": [152,199], "a": 1 },
+						{ "px": [380,200], "src": [0,40], "f": 0, "t": 12, "d": [152,219], "a": 1 },
+						{ "px": [0,0], "src": [80,40], "f": 0, "t": 16, "d": [150,0], "a": 1 },
+						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
+						{ "px": [0,140], "src": [80,40], "f": 0, "t": 16, "d": [150,140], "a": 1 },
+						{ "px": [0,160], "src": [80,40], "f": 0, "t": 16, "d": [150,160], "a": 1 },
+						{ "px": [0,180], "src": [80,40], "f": 0, "t": 16, "d": [150,180], "a": 1 },
+						{ "px": [0,200], "src": [80,40], "f": 0, "t": 16, "d": [150,200], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
+						{ "px": [140,220], "src": [20,0], "f": 0, "t": 1, "d": [149,227], "a": 1 },
+						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [149,228], "a": 1 },
+						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,229], "a": 1 },
+						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [149,230], "a": 1 },
+						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [149,231], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
+						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
+						{ "px": [180,140], "src": [20,100], "f": 0, "t": 31, "d": [141,149], "a": 1 },
+						{ "px": [200,140], "src": [80,100], "f": 0, "t": 34, "d": [140,150], "a": 1 },
+						{ "px": [160,140], "src": [0,100], "f": 0, "t": 30, "d": [139,148], "a": 1 }
+					],
+					"seed": 8375748,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "4abc5762-e4f0-11f1-aca1-bdc03047e5fb",
+					"levelId": 259,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 1798772,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "WarpDoor",
+							"__grid": [9,6],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#2CE8F5",
+							"iid": "952ac110-e4f0-11f1-aca1-395a089672cd",
+							"width": 20,
+							"height": 20,
+							"defUid": 204,
+							"px": [180,120],
+							"fieldInstances": [
+								{ "__identifier": "target", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 205, "realEditorValues": [] },
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 206, "realEditorValues": [] }
+							],
+							"__worldX": 8060,
+							"__worldY": 3340
+						}
+					]
+				},
+				{
+					"__identifier": "Background",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 239,
+					"__tilesetRelPath": "bg-texture-1-table-20-20.png",
+					"iid": "4abc5763-e4f0-11f1-aca1-edc5310e3f2e",
+					"levelId": 259,
+					"layerDefUid": 240,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 9211130,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": []
 		}
 	],
 	"worlds": [],

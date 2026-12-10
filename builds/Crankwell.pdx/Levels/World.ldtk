@@ -5698,7 +5698,7 @@
 							"px": [320,180],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 2, "__tile": null, "defUid": 126, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
-								{ "__identifier": "hitPoints", "__type": "Int", "__value": 15, "__tile": null, "defUid": 203, "realEditorValues": [] },
+								{ "__identifier": "hitPoints", "__type": "Int", "__value": 1, "__tile": null, "defUid": 203, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
 								{ "__identifier": "defeatEvent", "__type": "String", "__value": "firstBossDefeated", "__tile": null, "defUid": 257, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["firstBossDefeated"]
