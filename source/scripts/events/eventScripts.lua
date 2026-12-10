@@ -31,3 +31,40 @@ EventScripts.firstBossDefeated = function(ev, context)
     ev:wait(40)
     ev:unlockPlayer()
 end
+
+-- After the first talk with the hub guide: the ground shakes and gives way under both of
+-- them and they drop into the room below, the camera following the fall without a room
+-- transition. The player can't move until they land. The guide has new lines after.
+EventScripts.hubGuideFloorCollapse = function(ev, context)
+    local npc = context.npc
+    local player = ev:player()
+    ev:lockPlayer()
+    ev:wait(15)
+
+    -- rumble with dust kicking up
+    ev:shake(2, 45)
+    for i = 1, 45 do
+        if i % 6 == 0 then ev:dustUnder({ player, npc }) end
+        ev:yield()
+    end
+
+    -- the NPC now lives in the room below (so it keeps updating when the room switches)
+    local below = ev:levelBelow(npc.x)
+    if below then Events.moveNpcToLevel(npc, below) end
+
+    ev.scene.camera:startFallFollow()
+    ev:crumbleFloorUnder({ player, npc })
+    npc:startFalling()
+    npc:setDialogue("hubGuideAfterFall")
+
+    -- wait for the drop and the landing (with a safety timeout so control always comes back)
+    local frames = 0
+    ev:waitUntil(function() frames += 1; return not player.grounded or frames > 30 end)
+    frames = 0
+    ev:waitUntil(function() frames += 1; return (player.grounded and npc.grounded) or frames > 300 end)
+
+    ev:waitUntil(function() frames += 1; return ev.scene.camera:isSettled() or frames > 360 end)
+    ev.scene.camera:stopFallFollow()
+    ev:wait(10)
+    ev:unlockPlayer()
+end

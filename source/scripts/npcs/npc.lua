@@ -6,13 +6,17 @@ local gfx <const> = pd.graphics
 -- them so they come back whenever their level reloads.
 --
 -- Add a new character to NpcTypes:
---   image      path of a still PNG (no extension)
---   dialogueId key into Dialogues (scripts/dialogue/dialogues.lua)
+--   image          path of a still PNG (no extension)
+--   dialogueId     key into Dialogues (scripts/dialogue/dialogues.lua): what they say at first.
+--                  Events can change it later with npc:setDialogue(id).
+--   afterTalkEvent optional event id (scripts/events/eventScripts.lua) started when a
+--                  conversation with them closes. Events only fire once, so later talks don't.
 
 NpcTypes = {
     hubGuide = {
         image = "images/characters/hubGuide/hub-guide",
         dialogueId = "hubGuideIntro",
+        afterTalkEvent = "hubGuideFloorCollapse",
     },
 }
 
@@ -33,6 +37,19 @@ local function loadImage(path)
     return imageCache[path] or nil
 end
 
+-- Stand-in when an NPC's image can't be found: a white box with an X, so it can't
+-- disappear against the black background
+local function missingImage()
+    local image = gfx.image.new(16, 16, gfx.kColorWhite)
+    gfx.pushContext(image)
+    gfx.setColor(gfx.kColorBlack)
+    gfx.drawRect(0, 0, 16, 16)
+    gfx.drawLine(0, 0, 15, 15)
+    gfx.drawLine(15, 0, 0, 15)
+    gfx.popContext()
+    return image
+end
+
 --- @class Npc : playdate.graphics.sprite
 --- @overload fun(...): Npc
 Npc = {}
@@ -48,10 +65,12 @@ function Npc:init(kind, x, y, opts, record)
     local def = NpcTypes[kind]
     assert(def, "unknown NPC kind '" .. tostring(kind) .. "'")
     self.kind = kind
-    self.dialogueId = def.dialogueId
+    self.def = def
     self.record = record
+    -- an event may have changed what they say; that is kept in the record
+    self.dialogueId = (record and record.dialogueId) or def.dialogueId
 
-    local image = loadImage(def.image) or gfx.image.new(16, 16, gfx.kColorBlack)
+    local image = loadImage(def.image) or missingImage()
     local w, h = image:getSize()
     self:setImage(image)
     self:setCenter(0.5, 1) -- position = feet, so it stands on whatever y it is given
@@ -93,9 +112,30 @@ function Npc:update()
         self.prompt:moveTo(x, y - self.height - PROMPT_GAP)
         -- the game pauses while dialogue is open, so this only runs when the box is closed
         if self.dialogueId and pd.buttonJustPressed(pd.kButtonA) then
-            DialogueBox.show(self.dialogueId)
+            self:talk()
         end
     end
+end
+
+function Npc:talk()
+    local event = self.def.afterTalkEvent
+    DialogueBox.show(self.dialogueId, function()
+        if event then Events.trigger(event, { npc = self }) end
+    end)
+end
+
+-- Changes what they say from now on (remembered across level reloads)
+function Npc:setDialogue(dialogueId)
+    self.dialogueId = dialogueId
+    if self.record then self.record.dialogueId = dialogueId end
+end
+
+-- Lets go of the ground they're standing on, e.g. when the floor under them crumbles
+function Npc:startFalling()
+    self.grounded = false
+    self.yVelocity = 0
+    self.xVelocity = 0
+    self:setPromptVisible(false)
 end
 
 function Npc:fall()

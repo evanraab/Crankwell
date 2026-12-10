@@ -144,6 +144,7 @@ function Player:init(x, y, gameManager)
     self.doubleJumpAbility = false
     self.slamAbility = DEBUG_START_WITH_SLAM == false
     self:addSlamDebugMenuItem()
+    self:addNoDamageDebugMenuItem()
 
     -- Double Jump
     self.doubleJumpAvailable = true
@@ -157,6 +158,18 @@ function Player:addSlamDebugMenuItem()
     end
     self.slamMenuItem = menu:addCheckmarkMenuItem("slam", self.slamAbility, function(value)
         self.slamAbility = value
+    end)
+end
+
+-- Pause-menu checkmark for testing: while on, hits from enemies and hazards cost no hearts
+-- (no knockback either). Instant kills (spikes, fire, getting crushed) still kill.
+function Player:addNoDamageDebugMenuItem()
+    local menu = pd.getSystemMenu()
+    if self.noDamageMenuItem then
+        menu:removeMenuItem(self.noDamageMenuItem)
+    end
+    self.noDamageMenuItem = menu:addCheckmarkMenuItem("no damage", DEBUG_NO_DAMAGE == true, function(value)
+        DEBUG_NO_DAMAGE = value
     end)
 end
 
@@ -348,7 +361,8 @@ end
 -- the knockback pushes away from it. Ignored while invulnerable; the last heart kills.
 -- Returns true if the hit landed.
 function Player:takeDamage(amount, source)
-    if self.dead or self.inDoor or self.controlsLocked or not self.health:damage(amount or 1) then
+    if self.dead or self.inDoor or self.controlsLocked or DEBUG_NO_DAMAGE
+        or not self.health:damage(amount or 1) then
         return false
     end
     if self.health:isDead() then

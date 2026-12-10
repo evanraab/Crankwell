@@ -17,6 +17,8 @@ local SOFT_ZONE <const> = 24        -- px the player can walk either side of the
 local SNAP_DISTANCE <const> = 100   -- a jump bigger than this in one frame (respawn/teleport) re-centres instantly
 
 
+local FALL_FOLLOW_EASE <const> = 0.25   -- fraction of the gap closed per frame in fall-follow
+
 local FADE_FRAMES <const> = 8   -- frames to fade out (and again to fade in)
 local FADE_HOLD <const> = 3     -- frames held fully black
 
@@ -136,6 +138,8 @@ function Camera:update()
         if t.frame >= t.frames then
             self:finishTransition()
         end
+    elseif self.fallFollow then
+        self:updateFallFollow()
     else
         local px = scene.player.x
         local fx = self.focusX
@@ -159,6 +163,43 @@ function Camera:update()
     end
 
     gfx.setDrawOffset(-self.x + shakeX, -self.y + shakeY)
+end
+
+-- Fall-follow: for scripted drops into the room below. Instead of the usual slide transition,
+-- the camera eases after the player as they fall and the room switch happens instantly when
+-- they cross into it, so the fall reads as one continuous shot. Turn it off once landed.
+function Camera:startFallFollow()
+    self.fallFollow = true
+    self.focusX = self.scene.player.x
+end
+
+function Camera:stopFallFollow()
+    self.fallFollow = false
+end
+
+-- Normal (room-clamped) camera position for the player right now
+function Camera:normalTarget()
+    local scene = self.scene
+    return followTarget(scene.level_name, scene.levelRect, self.focusX or scene.player.x, scene.player.y)
+end
+
+function Camera:updateFallFollow()
+    local scene = self.scene
+    local player = scene.player
+    local rect = scene.levelRect
+    local tx, ty = self:normalTarget()
+    -- falling out of the bottom of the room: follow the player instead of staying clamped
+    if player.y > rect.y + rect.height - SCREEN_HEIGHT / 2 then
+        ty = math.max(ty, player.y - SCREEN_HEIGHT / 2)
+    end
+    self.x = tx
+    self.y += (ty - self.y) * FALL_FOLLOW_EASE
+end
+
+-- True once fall-follow has caught up with where the normal camera wants to be
+function Camera:isSettled()
+    local _, ty = self:normalTarget()
+    return math.abs(self.y - ty) < 1
 end
 
 function Camera:checkLevelExit(p)
@@ -200,7 +241,13 @@ function Camera:checkLevelExit(p)
             inside = p.y >= nr.y and p.y < nr.y + nr.height
         end
         if inside then
-            self:startTransition(name, nr, vertical and "slide" or "fade")
+            if self.fallFollow and dir == "south" then
+                -- seamless: switch rooms without freezing anything
+                scene:setActiveLevel(name)
+                scene:ensureEnemies(name)
+            else
+                self:startTransition(name, nr, vertical and "slide" or "fade")
+            end
             return
         end
     end

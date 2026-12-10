@@ -31,4 +31,10 @@ Dialogues = {
         "That big helmet swallowed me whole. I thought I'd be stuck in there forever.",
         "I owe you one. Come find me if you need a hand!",
     },
+
+    -- what the hub guide says after the floor gives way under the two of you
+    hubGuideAfterFall = {
+        "Ow... well, that's one way down.",
+        "Don't worry, I've got a feeling this is where we needed to be anyway.",
+    },
 }

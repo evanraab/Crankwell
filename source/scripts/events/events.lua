@@ -153,6 +153,79 @@ function Cutscene:spawnNpc(kind, x, y, opts)
     return Events.spawnNpc(kind, self.scene.level_name, x, y, opts)
 end
 
+-- A broken-off tile that tumbles away and disappears
+local DEBRIS_GRAVITY <const> = 0.5
+local DEBRIS_LIFE <const> = 45
+
+--- @class FallingDebris : playdate.graphics.sprite
+FallingDebris = {}
+class("FallingDebris").extends(gfx.sprite)
+
+function FallingDebris:init(image, x, y)
+    FallingDebris.super.init(self, image)
+    self:setCenter(0, 0)
+    self:moveTo(x, y)
+    self:setZIndex(Z_INDEXES.Player + 1)
+    self.vx = (math.random() - 0.5) * 2
+    self.vy = -math.random() * 2
+    self.life = DEBRIS_LIFE
+    self:add()
+end
+
+function FallingDebris:update()
+    self.life -= 1
+    if self.life <= 0 then
+        self:remove()
+        return
+    end
+    self.vy += DEBRIS_GRAVITY
+    self:moveBy(self.vx, self.vy)
+end
+
+-- Crumbles the solid ground under the given sprites (plus `margin` px either side of them)
+-- in the active level: shakes, then the tiles break into falling debris and stop being
+-- solid. The hole stays open for good.
+function Cutscene:crumbleFloorUnder(sprites, margin)
+    margin = margin or 20
+    local scene = self.scene
+    local level = scene.level_name
+    local minX, maxX, feetY = math.huge, -math.huge, -math.huge
+    for _, s in ipairs(sprites) do
+        local x, y, w, h = s:getCollideBounds()
+        local sx, sy = s:getBounds()
+        minX = math.min(minX, sx + x)
+        maxX = math.max(maxX, sx + x + w)
+        feetY = math.max(feetY, sy + y + h)
+    end
+
+    local cells = scene:solidCellsBelow(level, minX - margin, maxX + margin, feetY + 2)
+    if #cells == 0 then return end
+
+    for _, piece in ipairs(scene:removeTiles(level, cells)) do
+        FallingDebris(piece.image, piece.x, piece.y)
+        DustParticles.puff(piece.x + 10, piece.y, DustParticles.LAND)
+    end
+    self:shake(6, 20)
+end
+
+-- Puffs of dust along the ground under the given sprites, as a warning before a collapse
+function Cutscene:dustUnder(sprites)
+    for _, s in ipairs(sprites) do
+        local sx, sy = s:getBounds()
+        local x, y, w, h = s:getCollideBounds()
+        DustParticles.puff(sx + x + math.random(0, w), sy + y + h, DustParticles.LAND)
+    end
+end
+
+-- The level directly below the active one at world x, or nil
+function Cutscene:levelBelow(x)
+    for _, name in ipairs(LDtk.get_neighbours(self.scene.level_name, "south") or {}) do
+        local r = LDtk.get_rect(name)
+        if x >= r.x and x < r.x + r.width then return name end
+    end
+    return nil
+end
+
 --------------------------------------------------------------------------------
 -- Events API
 --------------------------------------------------------------------------------
@@ -224,6 +297,23 @@ function Events.spawnNpc(kind, level, x, y, opts)
     local sprites = scene and scene.loadedLevels[level]
     if sprites then sprites[#sprites + 1] = npc end
     return npc
+end
+
+-- Makes an event NPC belong to another level from now on (e.g. it fell into the room below):
+-- it unloads and respawns with that level instead
+function Events.moveNpcToLevel(npc, level)
+    local record = npc.record
+    if not record or record.level == level then return end
+    local scene = Events.scene
+    local old = scene and scene.loadedLevels[record.level]
+    if old then
+        for i, s in ipairs(old) do
+            if s == npc then table.remove(old, i) break end
+        end
+    end
+    local new = scene and scene.loadedLevels[level]
+    if new then new[#new + 1] = npc end
+    record.level = level
 end
 
 -- Called by GameScene while loading a level: brings back NPCs events left there

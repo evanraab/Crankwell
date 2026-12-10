@@ -113,6 +113,9 @@ function GameScene:init()
     -- in init, next to loadedLevels:
     self.enemySprites = {}   -- level name -> enemy sprites only
 
+    self.tileLayers = {}     -- level name -> { tilemap, sprite, walls, ... } per tile layer
+    self.removedTiles = {}   -- level name -> set of "col,row" tiles knocked out by events
+
     self.wantedLevels = {}   -- active level + its neighbours
     self.visitedLevels = {}  -- level name -> true once the player has been in it (map screen)
     self.pendingLoads = {}
@@ -158,11 +161,38 @@ function GameScene:update()
     end
 end
 
+-- Clears every cell in `cells` ("col,row" keys, 0-based) to an empty tile
+local function clearTiles(tilemap, cells)
+    local data, width = tilemap:getTiles()
+    for key in pairs(cells) do
+        local col, row = string.match(key, "^(%d+),(%d+)$")
+        data[tonumber(row) * width + tonumber(col) + 1] = 0
+    end
+    tilemap:setTiles(data, width)
+end
+
+-- Builds the collision for one tile layer (see addTileLayers). Returns the wall sprites.
+local function addLayerWalls(entry)
+    if not entry.emptyTiles then return {} end
+    local walls = gfx.sprite.addWallSprites(entry.tilemap, entry.emptyTiles, entry.x, entry.y) or {}
+    -- marked so slope code can tell level walls from other solid sprites
+    for _, wall in ipairs(walls) do
+        wall.isWall = true
+    end
+    return walls
+end
+
 function GameScene:addTileLayers(level_name, offsetX, offsetY)
+    local layers = {}
+    self.tileLayers[level_name] = layers
+    local removed = self.removedTiles[level_name]
+
     for layer_name, layer in pairs(ldtk.get_layers(level_name) or {}) do
         if layer.tiles then
             local tilemap = ldtk.create_tilemap(level_name, layer_name)
             if tilemap then
+                if removed then clearTiles(tilemap, removed) end -- holes made by events stay open
+
                 local layerSprite = gfx.sprite.new()
                 layerSprite:setTilemap(tilemap)
                 layerSprite:setCenter(0, 0)
@@ -170,17 +200,90 @@ function GameScene:addTileLayers(level_name, offsetX, offsetY)
                 layerSprite:setZIndex(layer_name == BACKGROUND_LAYER and BACKGROUND_Z or layer.zIndex)
                 layerSprite:add()
 
-                local emptyTiles = ldtk.get_empty_tileIDs(level_name, "Solid", layer_name)
-                if emptyTiles then
-                    local walls = gfx.sprite.addWallSprites(tilemap, emptyTiles, offsetX, offsetY)
-                    -- marked so slope code can tell level walls from other solid sprites
-                    for _, wall in ipairs(walls or {}) do
-                        wall.isWall = true
-                    end
+                local entry = {
+                    tilemap = tilemap, sprite = layerSprite, x = offsetX, y = offsetY,
+                    emptyTiles = ldtk.get_empty_tileIDs(level_name, "Solid", layer_name),
+                }
+                entry.walls = addLayerWalls(entry)
+                layers[#layers + 1] = entry
+            end
+        end
+    end
+end
+
+-- The solid ground under world-space span x1..x2: starting at the row containing y, each
+-- column's run of solid tiles going down. Returns a list of { col, row } (0-based).
+function GameScene:solidCellsBelow(level_name, x1, x2, y)
+    local rect = ldtk.get_rect(level_name)
+    local cells = {}
+    for _, entry in ipairs(self.tileLayers[level_name] or {}) do
+        if entry.emptyTiles then
+            local empty = {}
+            for _, id in ipairs(entry.emptyTiles) do empty[id] = true end
+            local _, rows = entry.tilemap:getSize()
+            local firstCol = math.floor((x1 - rect.x) / TILE_SIZE)
+            local lastCol = math.floor((x2 - rect.x) / TILE_SIZE)
+            local startRow = math.floor((y - rect.y) / TILE_SIZE)
+            for col = firstCol, lastCol do
+                local row = startRow
+                while row < rows do
+                    local index = entry.tilemap:getTileAtPosition(col + 1, row + 1)
+                    if not index or index == 0 or empty[index] then break end
+                    cells[#cells + 1] = { col = col, row = row }
+                    row += 1
                 end
             end
         end
     end
+    return cells
+end
+
+-- Knocks the given cells out of a level: their tiles vanish and stop being solid. The hole is
+-- remembered, so it is still there when the level reloads. Returns a picture of each removed
+-- tile with its world position { image, x, y }, for debris effects.
+function GameScene:removeTiles(level_name, cells)
+    local rect = ldtk.get_rect(level_name)
+    local removed = self.removedTiles[level_name] or {}
+    self.removedTiles[level_name] = removed
+
+    local newCells = {}
+    for _, c in ipairs(cells) do
+        local key = c.col .. "," .. c.row
+        if not removed[key] then newCells[key] = c end
+        removed[key] = true
+    end
+
+    local pieces = {}
+    local sprites = self.loadedLevels[level_name]
+    for _, entry in ipairs(self.tileLayers[level_name] or {}) do
+        -- snapshot each tile before it's cleared
+        for _, c in pairs(newCells) do
+            local index = entry.tilemap:getTileAtPosition(c.col + 1, c.row + 1)
+            if index and index > 0 then
+                local image = gfx.image.new(TILE_SIZE, TILE_SIZE)
+                gfx.pushContext(image)
+                entry.tilemap:draw(-c.col * TILE_SIZE, -c.row * TILE_SIZE)
+                gfx.popContext()
+                pieces[#pieces + 1] = {
+                    image = image,
+                    x = rect.x + c.col * TILE_SIZE,
+                    y = rect.y + c.row * TILE_SIZE,
+                }
+            end
+        end
+
+        clearTiles(entry.tilemap, newCells)
+        entry.sprite:setTilemap(entry.tilemap)
+        entry.sprite:markDirty()
+
+        -- rebuild this layer's collision without the removed tiles
+        for _, wall in ipairs(entry.walls) do wall:remove() end
+        entry.walls = addLayerWalls(entry)
+        if sprites then
+            for _, wall in ipairs(entry.walls) do sprites[#sprites + 1] = wall end
+        end
+    end
+    return pieces
 end
 
 local function snapshotSprites()
@@ -244,6 +347,7 @@ function GameScene:unloadLevel(level_name)
         s:remove()
     end
     self.loadedLevels[level_name] = nil
+    self.tileLayers[level_name] = nil
     Slopes.removeLevel(level_name)
     self:removeEnemies(level_name)
 end

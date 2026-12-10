@@ -1,7 +1,7 @@
 import "scripts/boss/bossHealth"
 import "scripts/stateMachine/stateMachine"
 
-local HIT_POINTS <const> = 15        -- default; override with an LDtk "hitPoints" field
+local HIT_POINTS <const> = 1        -- set back to 15 when not playtesting
 local RECOVER_FRAMES <const> = 45    -- blink time after each hit
 local DEATH_FRAMES <const> = 40     -- time spent flashing before removal
 local SPEED_PER_HIT <const> = 0.75  -- boss walks faster after each hit

@@ -1,6 +1,8 @@
 -- Testing toggles. Flip to false to play the real progression where the ability
 -- must be picked up first. Slam can also be toggled live from the system menu.
 DEBUG_START_WITH_SLAM = true
+-- Hits don't cost hearts. Also a checkmark in the system menu ("no damage") to flip it live.
+DEBUG_NO_DAMAGE = false
 
 import "CoreLibs/graphics"
 import "CoreLibs/object"
