@@ -20,9 +20,9 @@ NpcTypes = {
     },
 }
 
-local GRAVITY <const> = 0.4
-local MAX_FALL_SPEED <const> = 6
-local POP_OUT_VELOCITY <const> = -6   -- upward hop when popping out of something
+local GRAVITY <const> = 0.6
+local MAX_FALL_SPEED <const> = 11 -- close to the player's, so they land together
+local POP_OUT_VELOCITY <const> = -7   -- upward hop when popping out of something
 local POP_OUT_X_VELOCITY <const> = -1 -- drifts toward the middle of the room as it hops
 local TALK_RANGE_X <const> = 22       -- how close the player has to be (centre to centre)
 local TALK_RANGE_Y <const> = 24
@@ -79,6 +79,7 @@ function Npc:init(kind, x, y, opts, record)
     self:setZIndex(Z_INDEXES.Pickup) -- behind the player
     self:setTag(TAGS.Interactable)    -- the player walks through it
     self:add()
+    self:nudgeOutOfSolids()
 
     self.yVelocity = 0
     self.xVelocity = 0
@@ -92,12 +93,52 @@ function Npc:init(kind, x, y, opts, record)
     self.prompt:setZIndex(Z_INDEXES.Player + 1)
 end
 
--- Stands on level walls and platforms, passes through everything else
+-- True for sprites a walking character should treat as solid: level walls, platforms,
+-- blocks. Same idea as the player's collision (anything not known to be pass-through).
+-- Checking `other.isWall` doesn't work: wall sprites don't carry that field into
+-- collision callbacks, so the NPC used to fall through floors.
+local passThroughTags = nil -- built on first use: TAGS is defined after this file loads
+function IsSolidSprite(other)
+    if not passThroughTags then
+        passThroughTags = {
+            [TAGS.Player] = true, [TAGS.Enemy] = true, [TAGS.Pickup] = true,
+            [TAGS.Hazzard] = true, [TAGS.Checkpoint] = true, [TAGS.Interactable] = true,
+        }
+    end
+    return other:collisionsEnabled() and not passThroughTags[other:getTag()]
+end
+
+-- True if the world rect overlaps anything solid (ignoring `self`)
+function IsRectBlocked(x, y, w, h, self)
+    for _, s in ipairs(gfx.sprite.querySpritesInRect(x, y, w, h)) do
+        if s ~= self and IsSolidSprite(s) then return true end
+    end
+    return false
+end
+
 function Npc:collisionResponse(other)
-    if other.isWall or other:getTag() == TAGS.Platform then
+    if IsSolidSprite(other) then
         return gfx.sprite.kCollisionTypeSlide
     end
     return gfx.sprite.kCollisionTypeOverlap
+end
+
+-- Spawned overlapping a wall (e.g. popping out of something pressed against one): step
+-- sideways until clear. Otherwise the collision system shoves it out the short way, which
+-- can be straight down through the floor.
+function Npc:nudgeOutOfSolids()
+    local bx, by, bw, bh = self:getCollideBounds()
+    local sx, sy = self:getBounds()
+    local x, y = sx + bx, sy + by
+    if not IsRectBlocked(x, y, bw, bh, self) then return end
+    for offset = 2, 80, 2 do
+        for _, dir in ipairs({ -1, 1 }) do
+            if not IsRectBlocked(x + dir * offset, y, bw, bh, self) then
+                self:moveBy(dir * offset, 0)
+                return
+            end
+        end
+    end
 end
 
 function Npc:update()

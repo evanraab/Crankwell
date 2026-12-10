@@ -90,20 +90,22 @@ end
 
 -- Walks an enemy horizontally to sprite x `targetX` (top-left, world space) at `speed`
 -- px/frame, playing its walk animation. Collisions should be off (the scripted state does
--- that), so nothing blocks it or gets hurt by it.
+-- that), so it can't hurt anyone; it still stops early if its hitbox would go into a wall.
 function Cutscene:walkEnemyTo(enemy, targetX, speed, animation)
     speed = speed or 2
     if animation then enemy:changeState(animation) end
+    local cx, cy, cw, ch = enemy:getCollideBounds()
     while true do
         local x, y = enemy:getPosition()
         local dx = targetX - x
-        if math.abs(dx) <= speed then
-            enemy:moveTo(targetX, y)
+        local step = math.abs(dx) <= speed and dx or (dx > 0 and speed or -speed)
+        -- 2px off the bottom so the floor it stands on doesn't count as a wall
+        if step == 0 or IsRectBlocked(x + step + cx, y + cy, cw, ch - 2, enemy) then
             break
         end
-        enemy.xVelocity = dx > 0 and speed or -speed
+        enemy.xVelocity = step
         enemy:updateFacing()
-        enemy:moveTo(x + enemy.xVelocity, y)
+        enemy:moveTo(x + step, y)
         enemy.x = x + enemy.xVelocity
         coroutine.yield()
     end

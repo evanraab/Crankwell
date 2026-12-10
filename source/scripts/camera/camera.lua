@@ -188,8 +188,9 @@ function Camera:updateFallFollow()
     local player = scene.player
     local rect = scene.levelRect
     local tx, ty = self:normalTarget()
-    -- falling out of the bottom of the room: follow the player instead of staying clamped
-    if player.y > rect.y + rect.height - SCREEN_HEIGHT / 2 then
+    -- falling out of the bottom of the room: follow the player instead of staying clamped.
+    -- Inside the room the normal limits apply, so the camera ends where normal follow wants it.
+    if player.y > rect.y + rect.height then
         ty = math.max(ty, player.y - SCREEN_HEIGHT / 2)
     end
     self.x = tx
