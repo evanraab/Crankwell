@@ -1,7 +1,7 @@
 local pd <const> = playdate
 local gfx <const> = pd.graphics
 
-local CHEST_WIDTH <const> = 20
+local CHEST_WIDTH <const> = 32
 local CHEST_HEIGHT <const> = 20 -- matches the LDtk entity and chest_closed.png
 local REWARD_SHOW_MS <const> = 1000 -- how long the ability icon floats above an opened chest
 
