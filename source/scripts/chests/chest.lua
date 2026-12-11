@@ -14,7 +14,6 @@ class("Chest").extends(gfx.sprite)
 local closedImage <const> = gfx.image.new("images/chests/chest_closed")
 local openImage <const> = gfx.image.new("images/chests/chest_opened") -- taller: the lid sticks up
 assert(closedImage and openImage, "missing images/chests/chest_closed.png or chest_opened.png")
-
 function Chest:init(x, y, entity)
     Chest.super.init(self)
 
@@ -84,26 +83,49 @@ function Chest:open(player)
     end
 end
 
--- Gives the player whatever the LDtk entity's fields say the chest holds.
+-- Gives the player whatever the LDtk entity's fields say the chest holds:
+--   ability (String) power-up name, icon from images/PowerUps/<name>
+--   item    (String) a pickup name from Drops.ITEMS (e.g. "Heart", or "Key" with a keyId field).
+--                    It's collected straight away, exactly as if the player had touched it.
 function Chest:onOpened(player)
-    local ability = self.fields.ability
+    local fields = self.fields
+    local ability = fields.ability
     if ability then
         player:grantAbility(ability)
         self:showReward(gfx.image.new("images/PowerUps/" .. ability))
     end
+
+    if fields.item then
+        local record = Drops.newRecord(fields.item, { keyId = fields.keyId })
+        local pickup = Drops.spawn(record, 0, 0)
+        self:showReward(pickup:getImage(), player) -- items float over the player's head
+        pickup:pickUp(player) -- runs its onPickUp, then removes the sprite
+    end
 end
 
 -- Shows the reward image floating above the open chest, then clears it.
-function Chest:showReward(image)
+-- Pass `follow` (a sprite) to show it above that sprite's hitbox instead, tracking it as it moves.
+function Chest:showReward(image, follow)
     if not image then return end
     self:hideReward()
 
-    local x, y = self:getPosition() -- bottom-left of the chest
-    local _, h = openImage:getSize()
     self.reward = gfx.sprite.new(image)
     self.reward:setZIndex(Z_INDEXES.Player + 1)
     self.reward:setCenter(0.5, 1)
-    self.reward:moveTo(x + CHEST_WIDTH / 2, y - h - 2)
+
+    if follow then
+        local function stayAbove(reward)
+            local x, y = follow:getBounds() -- top-left, whatever the sprite's center
+            local rect = follow:getCollideRect()
+            reward:moveTo(x + rect.x + rect.width / 2, y + rect.y - 2)
+        end
+        stayAbove(self.reward)
+        self.reward.update = stayAbove
+    else
+        local x, y = self:getPosition() -- bottom-left of the chest
+        local _, h = openImage:getSize()
+        self.reward:moveTo(x + CHEST_WIDTH / 2, y - h - 2)
+    end
     self.reward:add()
 
     self.rewardTimer = pd.timer.performAfterDelay(REWARD_SHOW_MS, function()
