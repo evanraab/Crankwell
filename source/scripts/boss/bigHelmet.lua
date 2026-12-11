@@ -28,6 +28,11 @@ local HIT_FLASH_INTERVAL <const> = 2
 local PHASE_SPEED <const> = { 1, 1.35, 1.7 }
 local GUARD_FRAMES <const> = 60        -- can't be slammed into hurt right after returning to patrol
 local GUARD_BLINK_INTERVAL <const> = 4
+local COLLIDE_X <const> = 8
+local COLLIDE_Y <const> = 16
+local COLLIDE_W <const> = 48
+local COLLIDE_H <const> = 48
+local HURT_COLLIDE_H <const> = 24      -- squashed hit box while hurt (bottom stays on the floor)
 local ChargeState = {}
 local CrashState = {}
 local HurtState = {}
@@ -38,7 +43,7 @@ function BigHelmet:init(x, y, entity)
     -- so the boss spawns standing on the floor instead of sunk into it
     y = y + (entity.size and entity.size.height or SIZE) - SIZE
     BigHelmet.super.init(self, x, y, entity, SHEET)
-    self:setCollideRect(8, 16, 48, 48) -- offset the hit box for player to hit more easily
+    self:setCollideRect(COLLIDE_X, COLLIDE_Y, COLLIDE_W, COLLIDE_H) -- offset the hit box for player to hit more easily
     self.fsm:add("charge", ChargeState) -- attack states that only this boss has
     self.fsm:add("crash", CrashState)
     self.fsm:add("hurt", HurtState)
@@ -211,6 +216,8 @@ function HurtState:enter(boss)
     boss.hurtTimer = HURT_FRAMES
     boss.canHurtPlayer = false
     boss:changeState("hurt") -- animation state
+    -- shrink the hit box to half height, keeping its bottom edge in place
+    boss:setCollideRect(COLLIDE_X, COLLIDE_Y + COLLIDE_H - HURT_COLLIDE_H, COLLIDE_W, HURT_COLLIDE_H)
 end
 
 function HurtState:update(boss)
@@ -229,6 +236,7 @@ function HurtState:update(boss)
 end
 
 function HurtState:exit(boss)
+    boss:setCollideRect(COLLIDE_X, COLLIDE_Y, COLLIDE_W, COLLIDE_H)
     boss:setVisible(true)
     boss.canHurtPlayer = true
     boss:changeState("patrol")
