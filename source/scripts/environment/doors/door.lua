@@ -10,7 +10,7 @@ class('Door').extends(gfx.sprite)
 function Door:init(x, y, entity, image)
     Door.super.init(self)
     self.fields = entity.fields
-    if self.fields.unlocked then
+    if self.fields.unlocked and not self.keepWhenUnlocked then
         return
     end
 

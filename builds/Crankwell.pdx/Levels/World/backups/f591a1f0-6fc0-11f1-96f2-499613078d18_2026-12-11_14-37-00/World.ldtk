@@ -3568,7 +3568,7 @@
 					"uid": 222,
 					"type": "F_Enum(36)",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "Hidden",
@@ -5276,22 +5276,6 @@
 								}] }
 							],
 							"__worldX": 680,
-							"__worldY": 1080
-						},
-						{
-							"__identifier": "DebugStart",
-							"__grid": [5,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "bb716210-e4f0-11f1-89e6-f7aef6c9ba47",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [100,200],
-							"fieldInstances": [],
-							"__worldX": 620,
 							"__worldY": 1080
 						}
 					]
@@ -14643,25 +14627,41 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#2CE8F5",
-							"iid": "883d1f70-e4f0-11f1-aca1-b19face16bf5",
+							"iid": "37b00540-e4f0-11f1-ab0d-dd0a03a3a272",
 							"width": 20,
 							"height": 20,
 							"defUid": 204,
 							"px": [200,360],
 							"fieldInstances": [
 								{ "__identifier": "target", "__type": "EntityRef", "__value": {
-									"entityIid": "952ac110-e4f0-11f1-aca1-395a089672cd",
+									"entityIid": "3e059270-e4f0-11f1-ab0d-5f22ddcd1d46",
 									"layerIid": "4abc5762-e4f0-11f1-aca1-bdc03047e5fb",
 									"levelIid": "4abc5760-e4f0-11f1-aca1-05dfd544e2f5",
 									"worldIid": "f591a1f1-6fc0-11f1-96f2-7fd0865dc523"
 								}, "__tile": null, "defUid": 205, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["952ac110-e4f0-11f1-aca1-395a089672cd"]
+									"params": ["3e059270-e4f0-11f1-ab0d-5f22ddcd1d46"]
 								}] },
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 206, "realEditorValues": [] }
 							],
 							"__worldX": 5980,
 							"__worldY": 2100
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [15,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "37cd5bd0-e4f0-11f1-96df-e90179d16835",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [300,440],
+							"fieldInstances": [],
+							"__worldX": 6080,
+							"__worldY": 2180
 						}
 					]
 				},
@@ -14702,14 +14702,14 @@
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
-			"__bgColor": "#696A79",
-			"bgColor": null,
+			"__bgColor": "#69796B",
+			"bgColor": "#69796B",
 			"useAutoIdentifier": true,
 			"bgRelPath": null,
 			"bgPos": null,
 			"bgPivotX": 0.5,
 			"bgPivotY": 0.5,
-			"__smartColor": "#ADADB5",
+			"__smartColor": "#ADB5AE",
 			"__bgPos": null,
 			"externalRelPath": null,
 			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
@@ -14824,7 +14824,7 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#2CE8F5",
-							"iid": "952ac110-e4f0-11f1-aca1-395a089672cd",
+							"iid": "3e059270-e4f0-11f1-ab0d-5f22ddcd1d46",
 							"width": 20,
 							"height": 20,
 							"defUid": 204,

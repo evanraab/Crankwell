@@ -501,11 +501,13 @@ function GameScene:travelThroughDoor(fromDoor, target)
         local x, y = self:getDoorArrivalPoint(level_name, target.entityIid)
         self.doorArrival = { level = level_name, x = x, y = y }
 
-        -- both doors are shown closed when the screen fades back in
+        -- both doors are shown closed when the screen fades back in.
+        -- Coming out of a locked door unlocks it, so it works from this side too.
         fromDoor:close()
         for _, s in ipairs(self.loadedLevels[level_name] or {}) do
-            if s.iid == target.entityIid and s.close then
-                s:close()
+            if s.iid == target.entityIid then
+                if s.unlock then s:unlock() end
+                if s.close then s:close() end
             end
         end
 
