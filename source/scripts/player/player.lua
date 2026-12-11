@@ -24,6 +24,7 @@ local COYOTE_FRAMES = 6
 -- jump properties
 local SLAM_SHAKE_MAGNITUDE = 4 -- pixels
 local SLAM_SHAKE_FRAMES = 8
+local SLAM_RECOVERY_FRAMES = 10 -- frames after a slam lands where input is ignored
 
 -- death properties
 local DEATH_RESPAWN_DELAY = 700 -- ms; long enough for the death particles to play out
@@ -129,6 +130,7 @@ function Player:init(x, y, gameManager)
     -- health
     self.health = PlayerHealth()
     self.hitStunTimer = 0
+    self.slamRecoveryTimer = 0
 
     -- cutscenes (scripts/events/events.lua) take control away with lockControls()
     self.controlsLocked = false
@@ -223,6 +225,11 @@ function Player:update()
 
     if self.hitStunTimer > 0 then
         self:updateHitStun()
+        return
+    end
+
+    if self.slamRecoveryTimer > 0 then
+        self:updateSlamRecovery(wasGrounded, prevVy)
         return
     end
 
@@ -389,6 +396,7 @@ function Player:takeDamage(amount, source)
     self.coyoteTimer = 0
     self.jumpBufferTimer = 0
     self.hitStunTimer = HIT_STUN_FRAMES
+    self.slamRecoveryTimer = 0
     self:changeState("fall")
 
     HitStop.start(HIT_STOP_FRAMES)
@@ -447,6 +455,7 @@ function Player:die()
     end
     self.health:empty() -- instant deaths (crushing) skip the hearts
     self.hitStunTimer = 0
+    self.slamRecoveryTimer = 0
     self.slam.slamPhase = nil
     self.xVelocity = 0
     self.yVelocity = 0
@@ -485,6 +494,7 @@ end
 function Player:lockControls()
     self.controlsLocked = true
     self.jumpBufferTimer = 0
+    self.slamRecoveryTimer = 0
     self.slam.slamPhase = nil
     self.slam.powered = false
     self.flutter:cancelFlutterAndGlide()
@@ -512,6 +522,28 @@ function Player:updateLocked(wasGrounded, prevVy)
     end
 end
 
+-- After a slam lands: no input, and the sprite holds the frame it landed on until the lock
+-- ends. Physics still runs so a moving or vanishing floor doesn't leave the player floating.
+function Player:updateSlamRecovery(wasGrounded, prevVy)
+    self.slamRecoveryTimer -= 1
+    self:pauseAnimation()
+    self:applyDrag(0.4)
+    self:applyGravity()
+    self:handlePlayerFall()
+    self.collision:moveAndCollide()
+    if self.dead then return end
+    self:onLanding(wasGrounded, prevVy)
+
+    if self.slamRecoveryTimer <= 0 then
+        -- changeState() restarts the animation
+        if self.grounded then
+            self:changeToLandState()
+        else
+            self:changeToFallState()
+        end
+    end
+end
+
 function Player:endDoorEntry()
     self.inDoor = false
     self.doorCooldown = DOOR_COOLDOWN_FRAMES
@@ -521,6 +553,7 @@ end
 function Player:revive()
     self.health:refill()
     self.hitStunTimer = 0
+    self.slamRecoveryTimer = 0
     self:setVisible(true)
     self:setCollisionsEnabled(true)
     self.dead = false
@@ -588,9 +621,12 @@ function Player:onLanding(wasGrounded, prevVy)
         if self.slam:isPowerSlamming() and self.gameManager then
             self.gameManager.camera:shake(SLAM_SHAKE_MAGNITUDE, SLAM_SHAKE_FRAMES)
         end
+        if self.slam.slamPhase then
+            self.slamRecoveryTimer = SLAM_RECOVERY_FRAMES
+            self.jumpBufferTimer = 0 -- a jump pressed mid-slam shouldn't fire when the lock ends
+        end
         self.slam.slamPhase = nil
         self.slam.powered = false
-        self.slam.slamPhase = nil
         self.flutter:handleLanding(wasGrounded)
         self.apexGliding = false
         self.apexGliderTimer = 0
