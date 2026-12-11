@@ -5309,7 +5309,10 @@
 							"fieldInstances": [
 								{ "__identifier": "ability", "__type": "LocalEnum.Abilities", "__value": null, "__tile": null, "defUid": 222, "realEditorValues": [] },
 								{ "__identifier": "dialogueId", "__type": "String", "__value": null, "__tile": null, "defUid": 237, "realEditorValues": [] },
-								{ "__identifier": "item", "__type": "String", "__value": null, "__tile": null, "defUid": 260, "realEditorValues": [] },
+								{ "__identifier": "item", "__type": "String", "__value": "heart", "__tile": null, "defUid": 260, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["heart"]
+								}] },
 								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 261, "realEditorValues": [] }
 							],
 							"__worldX": 820,
