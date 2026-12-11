@@ -5293,30 +5293,6 @@
 							"fieldInstances": [],
 							"__worldX": 620,
 							"__worldY": 1080
-						},
-						{
-							"__identifier": "Chest",
-							"__grid": [15,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#0099DB",
-							"iid": "5bdef440-e4f0-11f1-b0cc-99ac83d39e36",
-							"width": 20,
-							"height": 20,
-							"defUid": 197,
-							"px": [300,200],
-							"fieldInstances": [
-								{ "__identifier": "ability", "__type": "LocalEnum.Abilities", "__value": null, "__tile": null, "defUid": 222, "realEditorValues": [] },
-								{ "__identifier": "dialogueId", "__type": "String", "__value": null, "__tile": null, "defUid": 237, "realEditorValues": [] },
-								{ "__identifier": "item", "__type": "String", "__value": "heart", "__tile": null, "defUid": 260, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["heart"]
-								}] },
-								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 261, "realEditorValues": [] }
-							],
-							"__worldX": 820,
-							"__worldY": 1080
 						}
 					]
 				},
