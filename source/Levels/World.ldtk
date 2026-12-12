@@ -3679,7 +3679,7 @@
 					"uid": 261,
 					"type": "F_Enum(75)",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "Hidden",
