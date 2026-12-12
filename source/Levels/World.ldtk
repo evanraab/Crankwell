@@ -5206,8 +5206,8 @@
 			"customData": [],
 			"savedSelections": [],
 			"cachedPixelData": {
-				"opaqueTiles": "011100111111111111111111011100011100001111",
-				"averageColors": "ebbbfaaafaaafaaafbbbebbbf999f000f000f000f999fcccf999f000f000f000f999fcccf999f000f000f000f999fbbbebbbfaaafaaafaaaebbbebbbfcccfdddfcccfdddfdddeddd8bbb8cccf666f999f666f888"
+				"opaqueTiles": "011000111111111111111111001100001000001111",
+				"averageColors": "ebbbfaaafaaafaaafbbbebbbf999f000f000f000f999fcccf999f000f000f000f999fcccf999f000f000f000f999fbbbebbbfaaafaaafaaaebbbebbbfcccfdddfcccfcccfdddeddd8bbb8cccf777f666f777f666"
 			}
 		}
 	], "enums": [
