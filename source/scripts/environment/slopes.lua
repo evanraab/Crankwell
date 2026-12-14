@@ -1,12 +1,15 @@
--- 45° slopes painted in LDtk's Walls_2 IntGrid layer as SlopeUR (rises to the right)
--- and SlopeUL (rises to the left). Slope tiles aren't tagged Solid, so they get no wall
--- sprite: Playdate collision only does boxes. Instead, movers ask this module where the
--- ground is and snap their feet onto the diagonal (see PlayerCollision:snapToSlopes).
+-- 45° slopes painted in LDtk's wall IntGrid layers (Walls_2, or Snow in snow levels) as
+-- SlopeUR (rises to the right) and SlopeUL (rises to the left). Slope tiles aren't tagged
+-- Solid, so they get no wall sprite: Playdate collision only does boxes. Instead, movers
+-- ask this module where the ground is and snap their feet onto the diagonal (see
+-- PlayerCollision:snapToSlopes).
 --
 -- Only levels that contain at least one slope are stored, so levels without slopes
 -- behave exactly as before.
 
-local WALL_LAYER <const> = "Walls_2"
+-- Every IntGrid layer that holds walls and slopes. They must share one grid (same size
+-- and position): their cells are merged into a single map per level.
+local WALL_LAYERS <const> = { "Walls_2", "Snow" }
 local SLOPE_KINDS <const> = { SlopeUR = true, SlopeUL = true }
 
 Slopes = {}
@@ -15,32 +18,37 @@ Slopes = {}
 local levels = {}
 
 function Slopes.addLevel(level_name)
-    local layer = LDtk.get_intgrid_layer(level_name, WALL_LAYER)
-    if not layer then return end
-
-    local names = layer.intgrid_names or {}
+    local base
     local cells = {}
     local hasSlope = false
-    for i, value in ipairs(layer.intgrid) do
-        if value ~= 0 then
-            local name = names[value]
-            if SLOPE_KINDS[name] then
-                cells[i - 1] = name
-                hasSlope = true
-            else
-                cells[i - 1] = "Solid"
+
+    for _, layer_name in ipairs(WALL_LAYERS) do
+        local layer = LDtk.get_intgrid_layer(level_name, layer_name)
+        if layer then
+            base = base or layer
+            local names = layer.intgrid_names or {}
+            for i, value in ipairs(layer.intgrid) do
+                if value ~= 0 then
+                    local name = names[value]
+                    if SLOPE_KINDS[name] then
+                        cells[i - 1] = name
+                        hasSlope = true
+                    elseif not cells[i - 1] then -- a slope from another layer wins
+                        cells[i - 1] = "Solid"
+                    end
+                end
             end
         end
     end
     if not hasSlope then return end
 
     levels[level_name] = {
-        x = layer.rect.x,
-        y = layer.rect.y,
-        width = layer.rect.width,
-        height = layer.rect.height,
-        size = layer.grid_size,
-        cols = layer.intgrid_width,
+        x = base.rect.x,
+        y = base.rect.y,
+        width = base.rect.width,
+        height = base.rect.height,
+        size = base.grid_size,
+        cols = base.intgrid_width,
         cells = cells,
     }
 end
