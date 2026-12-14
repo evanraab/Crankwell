@@ -14,6 +14,7 @@ import "scripts/libraries/LDtk"
 import "scripts/libraries/AnimatedSprite"
 import "scripts/effects/deathParticles" -- before enemies: they reference its styles at load time
 import "scripts/effects/dustParticles"
+import "scripts/effects/snow"
 import "scripts/environment/slopes"
 import "scripts/player/playerCollision"
 import "scripts/player/playerHealth"
@@ -172,9 +173,12 @@ function playdate.update()
       PatrolEnemy.drawDebug()
    end
 
+   Snow.update(Snow.isSnowy(GameScene.level_name)) -- reads the camera's draw offset for parallax
+
    gfx.pushContext()
    gfx.setDrawOffset(0, 0)
 
+   Snow.draw() -- under the HUD
    HealthHud.draw(player.health)
 
    --[[

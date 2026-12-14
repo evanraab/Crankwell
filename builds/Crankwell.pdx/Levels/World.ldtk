@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 294,
+	"nextUid": 296,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -5277,6 +5277,43 @@
 			"allowedRefsEntityUid": null,
 			"allowedRefTags": [],
 			"tilesetUid": null
+		},
+		{
+			"identifier": "Snow",
+			"doc": null,
+			"__type": "Bool",
+			"uid": 295,
+			"type": "F_Bool",
+			"isArray": false,
+			"canBeNull": false,
+			"arrayMinLength": null,
+			"arrayMaxLength": null,
+			"editorDisplayMode": "Hidden",
+			"editorDisplayScale": 1,
+			"editorDisplayPos": "Above",
+			"editorLinkStyle": "StraightArrow",
+			"editorDisplayColor": null,
+			"editorAlwaysShow": false,
+			"editorShowInWorld": true,
+			"editorCutLongValues": true,
+			"editorTextSuffix": null,
+			"editorTextPrefix": null,
+			"useForSmartColor": false,
+			"exportToToc": false,
+			"searchable": false,
+			"min": null,
+			"max": null,
+			"regex": null,
+			"acceptFileTypes": null,
+			"defaultOverride": null,
+			"textLanguageMode": null,
+			"symmetricalRef": false,
+			"autoChainRef": true,
+			"allowOutOfLevelRef": true,
+			"allowedRefs": "OnlySame",
+			"allowedRefsEntityUid": null,
+			"allowedRefTags": [],
+			"tilesetUid": null
 		}
 	] },
 	"levels": [
@@ -5299,7 +5336,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -6453,7 +6493,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -6692,7 +6735,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -6938,7 +6984,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -7188,7 +7237,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -7566,10 +7618,13 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "Down", "__tile": null, "defUid": 123, "realEditorValues": [{
-				"id": "V_String",
-				"params": ["Down"]
-			}] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "Down", "__tile": null, "defUid": 123, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Down"]
+				}] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -7830,10 +7885,13 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "Up", "__tile": null, "defUid": 123, "realEditorValues": [{
-				"id": "V_String",
-				"params": ["Up"]
-			}] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "Up", "__tile": null, "defUid": 123, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Up"]
+				}] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -8185,7 +8243,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -8522,7 +8583,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -8851,7 +8915,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -9099,7 +9166,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -9381,7 +9451,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -9931,7 +10004,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -10222,7 +10298,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -10880,7 +10959,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -11196,7 +11278,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -11449,7 +11534,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -11809,10 +11897,13 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "Up", "__tile": null, "defUid": 123, "realEditorValues": [{
-				"id": "V_String",
-				"params": ["Up"]
-			}] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "Up", "__tile": null, "defUid": 123, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Up"]
+				}] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -12136,7 +12227,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -12352,7 +12446,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -12652,7 +12749,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -12833,7 +12933,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -13171,7 +13274,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -13503,7 +13609,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -13744,7 +13853,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -14081,7 +14193,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -14407,7 +14522,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [null] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [null] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -14674,7 +14792,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -15181,10 +15302,13 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "Down", "__tile": null, "defUid": 123, "realEditorValues": [{
-				"id": "V_String",
-				"params": ["Down"]
-			}] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "Down", "__tile": null, "defUid": 123, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Down"]
+				}] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -15374,7 +15498,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -15575,7 +15702,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -15956,7 +16086,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -16337,7 +16470,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -16613,7 +16749,10 @@
 			"__smartColor": "#ADB5AE",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -16819,7 +16958,10 @@
 			"__smartColor": "#ADB5AE",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -16959,7 +17101,10 @@
 			"__smartColor": "#EBF073",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -17099,7 +17244,13 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
+				}] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -17249,7 +17400,24 @@
 					"seed": 5599064,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "DebugStart",
+							"__grid": [10,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "4c7aa090-e4f0-11f1-bdb5-ab49f98eff37",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [200,200],
+							"fieldInstances": [],
+							"__worldX": 1160,
+							"__worldY": 2060
+						}
+					]
 				},
 				{
 					"__identifier": "Background",
@@ -17277,7 +17445,7 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "6456ee40-e4f0-11f1-bdb5-112bc654a779", "dir": "e" }, { "levelIid": "d339c580-e4f0-11f1-bdb5-218eeb8e1efc", "dir": "s" } ]
+			"__neighbours": [ { "levelIid": "6456ee40-e4f0-11f1-bdb5-112bc654a779", "dir": "e" }, { "levelIid": "d339c580-e4f0-11f1-bdb5-218eeb8e1efc", "dir": "s" }, { "levelIid": "5bc90e30-e4f0-11f1-bdb5-8fc34c47fb61", "dir": "sw" } ]
 		},
 		{
 			"identifier": "Level_37",
@@ -17298,7 +17466,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -18052,22 +18223,6 @@
 							],
 							"__worldX": 1700,
 							"__worldY": 2300
-						},
-						{
-							"__identifier": "DebugStart",
-							"__grid": [2,14],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "5fa55040-e4f0-11f1-bdb5-1ffd9af8e030",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [40,280],
-							"fieldInstances": [],
-							"__worldX": 1400,
-							"__worldY": 2140
 						}
 					]
 				},
@@ -18118,7 +18273,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] }],
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
 			"layerInstances": [
 				{
 					"__identifier": "Walls_2",
@@ -18333,7 +18491,192 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "befc3b00-e4f0-11f1-88d1-411ee9de9c5c", "dir": "n" }, { "levelIid": "6456ee40-e4f0-11f1-bdb5-112bc654a779", "dir": "e" } ]
+			"__neighbours": [ { "levelIid": "befc3b00-e4f0-11f1-88d1-411ee9de9c5c", "dir": "n" }, { "levelIid": "6456ee40-e4f0-11f1-bdb5-112bc654a779", "dir": "e" }, { "levelIid": "5bc90e30-e4f0-11f1-bdb5-8fc34c47fb61", "dir": "w" } ]
+		},
+		{
+			"identifier": "Level_39",
+			"iid": "5bc90e30-e4f0-11f1-bdb5-8fc34c47fb61",
+			"uid": 294,
+			"worldX": 560,
+			"worldY": 2100,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+			],
+			"layerInstances": [
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "5bc90e31-e4f0-11f1-bdb5-4b4d147d2330",
+					"levelId": 294,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+					],
+					"autoLayerTiles": [],
+					"seed": 7998676,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Snow",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 264,
+					"__tilesetRelPath": "snow/snow-table-20-20.png",
+					"iid": "5bc90e32-e4f0-11f1-bdb5-3d743a5a8049",
+					"levelId": 294,
+					"layerDefUid": 266,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [360,100], "src": [40,40], "f": 0, "t": 14, "d": [286,118], "a": 1 },
+						{ "px": [380,100], "src": [40,40], "f": 0, "t": 14, "d": [286,119], "a": 1 },
+						{ "px": [360,120], "src": [40,40], "f": 0, "t": 14, "d": [286,138], "a": 1 },
+						{ "px": [380,120], "src": [40,40], "f": 0, "t": 14, "d": [286,139], "a": 1 },
+						{ "px": [360,140], "src": [40,40], "f": 0, "t": 14, "d": [286,158], "a": 1 },
+						{ "px": [380,140], "src": [40,40], "f": 0, "t": 14, "d": [286,159], "a": 1 },
+						{ "px": [360,160], "src": [40,40], "f": 0, "t": 14, "d": [286,178], "a": 1 },
+						{ "px": [380,160], "src": [40,40], "f": 0, "t": 14, "d": [286,179], "a": 1 },
+						{ "px": [360,180], "src": [40,40], "f": 0, "t": 14, "d": [286,198], "a": 1 },
+						{ "px": [380,180], "src": [40,40], "f": 0, "t": 14, "d": [286,199], "a": 1 },
+						{ "px": [360,200], "src": [40,40], "f": 0, "t": 14, "d": [286,218], "a": 1 },
+						{ "px": [380,200], "src": [40,40], "f": 0, "t": 14, "d": [286,219], "a": 1 },
+						{ "px": [360,220], "src": [40,40], "f": 0, "t": 14, "d": [286,238], "a": 1 },
+						{ "px": [380,220], "src": [40,40], "f": 0, "t": 14, "d": [286,239], "a": 1 },
+						{ "px": [340,220], "src": [60,120], "f": 0, "t": 39, "d": [287,237], "a": 1 },
+						{ "px": [340,100], "src": [0,40], "f": 0, "t": 12, "d": [285,117], "a": 1 },
+						{ "px": [340,120], "src": [0,40], "f": 0, "t": 12, "d": [285,137], "a": 1 },
+						{ "px": [340,140], "src": [0,40], "f": 0, "t": 12, "d": [285,157], "a": 1 },
+						{ "px": [340,160], "src": [0,40], "f": 0, "t": 12, "d": [285,177], "a": 1 },
+						{ "px": [340,180], "src": [0,40], "f": 0, "t": 12, "d": [285,197], "a": 1 },
+						{ "px": [340,200], "src": [0,40], "f": 0, "t": 12, "d": [285,217], "a": 1 },
+						{ "px": [360,80], "src": [20,0], "f": 0, "t": 1, "d": [282,98], "a": 1 },
+						{ "px": [380,80], "src": [20,0], "f": 0, "t": 1, "d": [282,99], "a": 1 },
+						{ "px": [0,220], "src": [20,0], "f": 0, "t": 1, "d": [282,220], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [282,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [282,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [282,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [282,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [282,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [282,226], "a": 1 },
+						{ "px": [140,220], "src": [20,0], "f": 0, "t": 1, "d": [282,227], "a": 1 },
+						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [282,228], "a": 1 },
+						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [282,229], "a": 1 },
+						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [282,230], "a": 1 },
+						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [282,231], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [282,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [282,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [282,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [282,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [282,236], "a": 1 },
+						{ "px": [340,80], "src": [0,0], "f": 0, "t": 0, "d": [278,97], "a": 1 }
+					],
+					"seed": 4415261,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "5bc90e33-e4f0-11f1-bdb5-d30bab036ef4",
+					"levelId": 294,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 5959672,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Background",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 239,
+					"__tilesetRelPath": "bg-texture-1-table-20-20.png",
+					"iid": "5bc90e34-e4f0-11f1-bdb5-238e365687c8",
+					"levelId": 294,
+					"layerDefUid": 240,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 6251700,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": [ { "levelIid": "befc3b00-e4f0-11f1-88d1-411ee9de9c5c", "dir": "ne" }, { "levelIid": "d339c580-e4f0-11f1-bdb5-218eeb8e1efc", "dir": "e" } ]
 		}
 	],
 	"worlds": [],
