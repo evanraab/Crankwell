@@ -18,6 +18,10 @@ NpcTypes = {
         dialogueId = "hubGuideIntro",
         afterTalkEvent = "hubGuideFloorCollapse",
     },
+    badBunny = {
+        image = "images/characters/badBunny/bad-bunny",
+        dialogueId = "badBunnyIntro",
+    },
 }
 
 local GRAVITY <const> = 0.6
