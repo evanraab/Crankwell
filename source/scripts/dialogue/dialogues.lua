@@ -6,7 +6,7 @@
 -- on the trigger/sign/chest overrides it.
 Dialogues = {
     flutterHint = {
-        "Turn the crank to get a jump boost.",
+        "Turn the crank while jumping for a little boost.",
         helperImage = "crank",
     },
 
@@ -22,7 +22,7 @@ Dialogues = {
     },
 
     flutterHint_2 = {
-        "Tip: you don't need to crank that hard either"
+        "Tip: you don't even need to crank that hard, be gentle on your crank!",
     },
 
     -- the character who pops out of the first boss (scripts/npcs/npc.lua, NpcTypes.hubGuide)
@@ -37,4 +37,7 @@ Dialogues = {
         "Ow... well, that's one way down.",
         "Don't worry, I've got a feeling this is where we needed to be anyway.",
     },
+    jumpHint = {
+        "Press UP on the Dpad to JUMP",
+    }
 }
