@@ -81,6 +81,12 @@ local entitySpawners <const> = {
     SlamSwitch = function(x, y, e) SlamSwitch(x, y, e) end,
     DialogueTrigger = function(x, y, e) DialogueTrigger(x, y, e) end,
     Sign = function(x, y, e) Sign(x, y, e) end,
+    -- `kind` field picks the NpcTypes entry; optional `dialogueId` field overrides what they
+    -- say. Npc positions by its feet, so convert from the box's top-left (pivot 0,0).
+    -- e.fields doubles as the NPC's record, so npc:setDialogue() sticks across reloads.
+    Npc = function(x, y, e)
+        Npc(e.fields.kind, x + e.size.width / 2, y + e.size.height, nil, e.fields)
+    end,
     Heart = function(x, y, e) Heart(x, y, e) end
 }
 
