@@ -19038,7 +19038,10 @@
 							"defUid": 241,
 							"px": [360,200],
 							"fieldInstances": [
-								{ "__identifier": "dialogueId", "__type": "String", "__value": null, "__tile": null, "defUid": 242, "realEditorValues": [] },
+								{ "__identifier": "dialogueId", "__type": "String", "__value": "flutterHint_2", "__tile": null, "defUid": 242, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["flutterHint_2"]
+								}] },
 								{ "__identifier": "helperImage", "__type": "String", "__value": null, "__tile": null, "defUid": 243, "realEditorValues": [] }
 							],
 							"__worldX": 1720,
