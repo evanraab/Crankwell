@@ -17595,24 +17595,7 @@
 					"seed": 5599064,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugStart",
-							"__grid": [4,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "de9be6b0-e4f0-11f1-bbce-b7987f71a016",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [80,200],
-							"fieldInstances": [],
-							"__worldX": 1040,
-							"__worldY": 2060
-						}
-					]
+					"entityInstances": []
 				},
 				{
 					"__identifier": "Background",
@@ -18477,8 +18460,14 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
+				}] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Light", "__tile": null, "defUid": 300, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Light"]
+				}] }
 			],
 			"layerInstances": [
 				{
@@ -18717,8 +18706,14 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
+				}] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Light", "__tile": null, "defUid": 300, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Light"]
+				}] }
 			],
 			"layerInstances": [
 				{
