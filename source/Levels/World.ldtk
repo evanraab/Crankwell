@@ -19741,6 +19741,38 @@
 							"fieldInstances": [],
 							"__worldX": 1860,
 							"__worldY": 700
+						},
+						{
+							"__identifier": "Heart",
+							"__grid": [18,39],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": null,
+							"__smartColor": "#3E8948",
+							"iid": "90e3e1c0-e4f0-11f1-aa48-03b346693f32",
+							"width": 20,
+							"height": 20,
+							"defUid": 247,
+							"px": [360,780],
+							"fieldInstances": [],
+							"__worldX": 1900,
+							"__worldY": 700
+						},
+						{
+							"__identifier": "Heart",
+							"__grid": [17,39],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": null,
+							"__smartColor": "#3E8948",
+							"iid": "918f8b10-e4f0-11f1-aa48-2facfca3ea1b",
+							"width": 20,
+							"height": 20,
+							"defUid": 247,
+							"px": [340,780],
+							"fieldInstances": [],
+							"__worldX": 1880,
+							"__worldY": 700
 						}
 					]
 				},
