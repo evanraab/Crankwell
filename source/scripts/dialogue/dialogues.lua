@@ -39,5 +39,8 @@ Dialogues = {
     },
     jumpHint = {
         "Press UP on the Dpad to JUMP",
-    }
+    },
+    attackHint = {
+        "Jump on an enemy to squash them",
+    },
 }
