@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 297,
+	"nextUid": 301,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -5103,7 +5103,7 @@
 			"fieldDefs": []
 		},
 		{
-			"identifier": "NPC",
+			"identifier": "Npc",
 			"uid": 296,
 			"tags": [],
 			"exportToToc": false,
@@ -5135,7 +5135,82 @@
 			"limitBehavior": "MoveLastOne",
 			"pivotX": 0,
 			"pivotY": 0,
-			"fieldDefs": []
+			"fieldDefs": [
+				{
+					"identifier": "kind",
+					"doc": null,
+					"__type": "String",
+					"uid": 297,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "dialogueId",
+					"doc": null,
+					"__type": "String",
+					"uid": 298,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				}
+			]
 		}
 	], "tilesets": [
 		{
@@ -5271,6 +5346,11 @@
 			{ "id": "Down", "tileRect": null, "color": 15389866 },
 			{ "id": "Left", "tileRect": null, "color": 14984818 },
 			{ "id": "Right", "tileRect": null, "color": 7552569 }
+		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
+		{ "identifier": "SnowAmount", "uid": 299, "values": [
+			{ "id": "None", "tileRect": null, "color": 12470831 },
+			{ "id": "Light", "tileRect": null, "color": 14120515 },
+			{ "id": "Medium", "tileRect": null, "color": 15389866 }
 		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] }
 	], "externalEnums": [], "levelFields": [
 		{
@@ -5349,6 +5429,46 @@
 			"allowedRefsEntityUid": null,
 			"allowedRefTags": [],
 			"tilesetUid": null
+		},
+		{
+			"identifier": "SnowAmount",
+			"doc": null,
+			"__type": "LocalEnum.SnowAmount",
+			"uid": 300,
+			"type": "F_Enum(299)",
+			"isArray": false,
+			"canBeNull": false,
+			"arrayMinLength": null,
+			"arrayMaxLength": null,
+			"editorDisplayMode": "Hidden",
+			"editorDisplayScale": 1,
+			"editorDisplayPos": "Above",
+			"editorLinkStyle": "StraightArrow",
+			"editorDisplayColor": null,
+			"editorAlwaysShow": false,
+			"editorShowInWorld": true,
+			"editorCutLongValues": true,
+			"editorTextSuffix": null,
+			"editorTextPrefix": null,
+			"useForSmartColor": false,
+			"exportToToc": false,
+			"searchable": false,
+			"min": null,
+			"max": null,
+			"regex": null,
+			"acceptFileTypes": null,
+			"defaultOverride": {
+				"id": "V_String",
+				"params": ["None"]
+			},
+			"textLanguageMode": null,
+			"symmetricalRef": false,
+			"autoChainRef": true,
+			"allowOutOfLevelRef": true,
+			"allowedRefs": "OnlySame",
+			"allowedRefsEntityUid": null,
+			"allowedRefTags": [],
+			"tilesetUid": null
 		}
 	] },
 	"levels": [
@@ -5373,7 +5493,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -6530,7 +6651,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -6772,7 +6894,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -7021,7 +7144,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -7274,7 +7398,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -7658,7 +7783,8 @@
 					"id": "V_String",
 					"params": ["Down"]
 				}] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -7925,7 +8051,8 @@
 					"id": "V_String",
 					"params": ["Up"]
 				}] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -8280,7 +8407,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -8620,7 +8748,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -8952,7 +9081,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -9203,7 +9333,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -9488,7 +9619,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -10041,7 +10173,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -10335,7 +10468,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -10996,7 +11130,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -11315,7 +11450,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -11571,7 +11707,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -11937,7 +12074,8 @@
 					"id": "V_String",
 					"params": ["Up"]
 				}] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -12264,7 +12402,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -12483,7 +12622,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -12786,7 +12926,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -12970,7 +13111,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -13311,7 +13453,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -13646,7 +13789,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -13890,7 +14034,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -14230,7 +14375,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -14559,7 +14705,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [null] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -14829,7 +14976,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -15342,7 +15490,8 @@
 					"id": "V_String",
 					"params": ["Down"]
 				}] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -15535,7 +15684,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -15739,7 +15889,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -16123,7 +16274,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -16507,7 +16659,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -16786,7 +16939,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -16995,7 +17149,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -17138,7 +17293,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -17284,6 +17440,10 @@
 				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
 					"id": "V_Bool",
 					"params": [ true ]
+				}] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Medium", "__tile": null, "defUid": 300, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Medium"]
 				}] }
 			],
 			"layerInstances": [
@@ -17435,24 +17595,7 @@
 					"seed": 5599064,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugStart",
-							"__grid": [10,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "4c7aa090-e4f0-11f1-bdb5-ab49f98eff37",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [200,200],
-							"fieldInstances": [],
-							"__worldX": 1160,
-							"__worldY": 2060
-						}
-					]
+					"entityInstances": []
 				},
 				{
 					"__identifier": "Background",
@@ -17503,7 +17646,14 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
+				}] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Light", "__tile": null, "defUid": 300, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Light"]
+				}] }
 			],
 			"layerInstances": [
 				{
@@ -18310,7 +18460,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -18549,7 +18700,8 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
 			],
 			"layerInstances": [
 				{
@@ -18683,7 +18835,30 @@
 					"seed": 5959672,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "Npc",
+							"__grid": [8,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5A6988",
+							"iid": "17999110-e4f0-11f1-a556-2532bf4fe768",
+							"width": 20,
+							"height": 20,
+							"defUid": 296,
+							"px": [160,200],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "badBunny", "__tile": null, "defUid": 297, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["badBunny"]
+								}] },
+								{ "__identifier": "dialogueId", "__type": "String", "__value": null, "__tile": null, "defUid": 298, "realEditorValues": [] }
+							],
+							"__worldX": 720,
+							"__worldY": 2300
+						}
+					]
 				},
 				{
 					"__identifier": "Background",
