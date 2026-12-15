@@ -90,7 +90,8 @@ function Player:init(x, y, gameManager)
     self:addState("jump", 5, 6, {tickStep = 4})
     self:addState("fall", 6, 6)
     self:addState("land", 7, 8, {tickStep = 2, nextAnimation = "idle"}) -- plays once, then hands off to idle
-    self:addState("flutter", 9, 12, {tickStep = 4})
+    self:addState("flutter", 10, 13, {tickStep = 4})
+    self:addState("climb", 14, 17, {tickStep = 4})
     self:playAnimation()
 
     -- sprite stuff
