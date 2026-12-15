@@ -9,6 +9,8 @@ local TILE_SIZE = 20
 -- sprite, including ones left at the default z of 0
 local BACKGROUND_LAYER <const> = "Background"
 local BACKGROUND_Z <const> = -1000
+-- Tiles painted on the LDtk "Ladders" tile layer are climbable, never solid
+local LADDER_LAYER <const> = "Ladders"
 -- player.y to the bottom of its collide rect (32x32 sprite, centred, rect 6,8,19,23), plus 1px clearance
 local PLAYER_FEET_OFFSET <const> = 16
 
@@ -206,12 +208,35 @@ function GameScene:addTileLayers(level_name, offsetX, offsetY)
                 layerSprite:setZIndex(layer_name == BACKGROUND_LAYER and BACKGROUND_Z or layer.zIndex)
                 layerSprite:add()
 
+                local isLadders = layer_name == LADDER_LAYER
                 local entry = {
                     tilemap = tilemap, sprite = layerSprite, x = offsetX, y = offsetY,
-                    emptyTiles = ldtk.get_empty_tileIDs(level_name, "Solid", layer_name),
+                    emptyTiles = (not isLadders) and ldtk.get_empty_tileIDs(level_name, "Solid", layer_name) or nil,
                 }
                 entry.walls = addLayerWalls(entry)
                 layers[#layers + 1] = entry
+                if isLadders then
+                    self:addLadders(tilemap, offsetX, offsetY)
+                end
+            end
+        end
+    end
+end
+
+-- One Ladder per vertical run of ladder tiles, so a tall ladder is a single climbable column
+function GameScene:addLadders(tilemap, offsetX, offsetY)
+    local cols, rows = tilemap:getSize()
+    for col = 0, cols - 1 do
+        local runStart = nil
+        for row = 0, rows do -- one past the last row closes a run that reaches the bottom
+            local index = row < rows and tilemap:getTileAtPosition(col + 1, row + 1) or 0
+            local filled = index ~= nil and index > 0
+            if filled and not runStart then
+                runStart = row
+            elseif not filled and runStart then
+                Ladder(offsetX + col * TILE_SIZE, offsetY + runStart * TILE_SIZE,
+                    TILE_SIZE, (row - runStart) * TILE_SIZE)
+                runStart = nil
             end
         end
     end

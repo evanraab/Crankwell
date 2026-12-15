@@ -46,6 +46,14 @@ local HIT_SHAKE_FRAMES = 6
 local LAND_DUST_MIN_FALL_SPEED = 2 -- px/frame; tiny drops (step-downs) don't kick up dust
 local FEET_OFFSET_Y = 15 -- sprite centre to the bottom of the 32px frame
 
+-- ladders
+local CLIMB_SPEED = 1.5           -- px/frame up or down
+local CLIMB_CENTER_SPEED = 2      -- px/frame max while sliding onto the ladder's centre
+local LADDER_GRAB_MARGIN = 4      -- px either side of a ladder column that still grabs it
+local LADDER_LET_GO_PUSH = 1.5    -- sideways speed when stepping off a ladder mid-climb
+local LADDER_REGRAB_FRAMES = 12   -- after letting go, held Up can't grab straight back on
+local BODY_TOP_OFFSET = 8         -- sprite centre to the top of the collide rect
+
 local DEBUG = false
 
 -- cranking logic
@@ -92,6 +100,7 @@ function Player:init(x, y, gameManager)
     self:addState("land", 7, 8, {tickStep = 2, nextAnimation = "idle"}) -- plays once, then hands off to idle
     self:addState("flutter", 10, 13, {tickStep = 4})
     self:addState("climb", 14, 17, {tickStep = 4})
+    self:addState("climbIdle", 14, 14) -- on a ladder but not moving: hold climb's first frame
     self:playAnimation()
 
     -- sprite stuff
@@ -142,6 +151,10 @@ function Player:init(x, y, gameManager)
 
     -- coyote time
     self.coyoteTimer = 0
+
+    -- ladders
+    self.climbing = false
+    self.ladderRegrabTimer = 0
 
     -- Abilities
     self.doubleJumpAbility = false
@@ -234,7 +247,16 @@ function Player:update()
         return
     end
 
+    if self.ladderRegrabTimer > 0 then
+        self.ladderRegrabTimer -= 1
+    end
+    if self.climbing then
+        self:updateClimb()
+        return
+    end
+
     self:handleState()
+    if self.climbing then return end -- grabbed a ladder this frame; climbing starts next frame
     self.slam:updateSlam(self, self.flutter)
 
     local p = self.slam:getSpinProgress()
@@ -311,8 +333,155 @@ function Player:handleState()
             self:changeToLandState()
         end
         self.movement:handleAirInput(self)
+        if self:tryGrabLadderInAir() then return end
         self:handleAirJumpInput()
     end
+
+    if state == "jump" then
+        self:tryGrabLadderInAir()
+    end
+end
+
+-- LADDERS
+-- Up on a ladder grabs it (on the ground, instead of jumping). While climbing, Up/Down move
+-- along it and Left/Right step off. Reaching the top stops the player with their feet level
+-- with the ladder's top, so they can walk off onto the ledge beside it.
+
+function Player:feetY()
+    return self.y + FEET_OFFSET_Y
+end
+
+-- The ladder the player is in front of, if any
+function Player:findLadder(margin)
+    return Ladder.findAt(self.x, self.y - BODY_TOP_OFFSET, self:feetY(), margin or 0)
+end
+
+-- A ladder with some of it still above the player's feet (so there's somewhere to climb)
+function Player:findLadderToClimbUp()
+    local ladder = self:findLadder(LADDER_GRAB_MARGIN)
+    if ladder and self:feetY() > ladder.top + 1 then
+        return ladder
+    end
+    return nil
+end
+
+-- Down while standing at the top of a ladder (feet level with its top) climbs down it
+function Player:findLadderToClimbDown()
+    local feet = self:feetY()
+    local ladder = Ladder.findAt(self.x, feet, feet + 2, LADDER_GRAB_MARGIN)
+    if ladder and math.abs(feet - ladder.top) <= 2 then
+        return ladder
+    end
+    return nil
+end
+
+-- Called by PlayerMovement on the ground. Returns true if the player grabbed a ladder.
+function Player:tryGrabLadderOnGround()
+    if pd.buttonJustPressed(pd.kButtonUp) and self:findLadderToClimbUp() then
+        self:startClimbing()
+        return true
+    end
+    if pd.buttonJustPressed(pd.kButtonDown) and self:findLadderToClimbDown() then
+        self:startClimbing()
+        return true
+    end
+    return false
+end
+
+-- In the air, holding Up over a ladder grabs it (unless the player just stepped off one)
+function Player:tryGrabLadderInAir()
+    if self.climbing or self.ladderRegrabTimer > 0 or self.slam.slamPhase then return false end
+    if pd.buttonIsPressed(pd.kButtonUp) and self:findLadderToClimbUp() then
+        self:startClimbing()
+        return true
+    end
+    return false
+end
+
+function Player:startClimbing()
+    self.climbing = true
+    self.xVelocity = 0
+    self.yVelocity = 0
+    self.jumpBufferTimer = 0
+    self.coyoteTimer = 0
+    self.doubleJumpAvailable = true
+    self.flutter:cancelFlutterAndGlide()
+    self.flutter:refillFlutterFuel()
+    self.apexGlide:resetApexGlide()
+    self:setRotation(0)
+    self:changeState("climbIdle")
+end
+
+-- Ends the climb without picking a new state: callers set the state they want
+function Player:stopClimbing()
+    self.climbing = false
+end
+
+function Player:updateClimb()
+    local ladder = self:findLadder(LADDER_GRAB_MARGIN)
+    if not ladder then
+        -- climbed off the bottom of a ladder that ends in mid-air
+        self:stopClimbing()
+        self:changeToFallState()
+        return
+    end
+
+    -- Left/Right steps off the ladder
+    local dir = 0
+    if pd.buttonIsPressed(pd.kButtonLeft) then dir = -1
+    elseif pd.buttonIsPressed(pd.kButtonRight) then dir = 1 end
+    if dir ~= 0 then
+        self.globalFlip = (dir < 0) and 1 or 0
+        self:stopClimbing()
+        self.yVelocity = 0
+        if self.grounded or math.abs(self:feetY() - ladder.top) <= 1 then
+            -- standing at the bottom, or at the top: walk straight off. At the top, counting
+            -- as grounded lets the collision treat the ledge's edge as floor, not a wall.
+            self.grounded = true
+            self.touchingGround = true
+            self.coyoteTimer = COYOTE_FRAMES
+            self:changeToIdleState()
+        else
+            self.xVelocity = dir * LADDER_LET_GO_PUSH
+            self.ladderRegrabTimer = LADDER_REGRAB_FRAMES
+            self:changeToFallState()
+        end
+        return
+    end
+
+    local dy = 0
+    if pd.buttonIsPressed(pd.kButtonUp) then
+        dy = -CLIMB_SPEED
+    elseif pd.buttonIsPressed(pd.kButtonDown) then
+        dy = CLIMB_SPEED
+    end
+    -- don't climb past the top: stop with the feet level with it
+    local feet = self:feetY()
+    if feet + dy < ladder.top then
+        dy = math.min(0, ladder.top - feet)
+    end
+
+    -- slide onto the ladder's centre
+    local dx = ladder.centerX - self.x
+    self.xVelocity = math.max(-CLIMB_CENTER_SPEED, math.min(CLIMB_CENTER_SPEED, dx))
+    self.yVelocity = dy
+
+    local yBefore = self.y
+    self.collision:moveAndCollide()
+    if self.dead or not self.climbing then return end -- hazards can kill or knock off
+    self.xVelocity = 0
+
+    -- climbed down onto the floor. Only once centred: starting down from the top, the
+    -- player can still be touching the ledge's edge while sliding onto the ladder.
+    if dy > 0 and self.grounded and self.y == yBefore and math.abs(dx) < 1 then
+        self:stopClimbing()
+        self.yVelocity = 0
+        self:changeToIdleState()
+        return
+    end
+
+    local moving = self.y ~= yBefore
+    self:changeState(moving and "climb" or "climbIdle")
 end
 
 function Player:handleAirJumpInput()
@@ -379,6 +548,7 @@ function Player:takeDamage(amount, source)
     end
 
     -- cancel anything that drives velocity on its own, so the knockback isn't overwritten
+    self:stopClimbing()
     self.slam.slamPhase = nil
     self.slam.powered = false
     self.flutter:cancelFlutterAndGlide()
@@ -455,6 +625,7 @@ function Player:die()
         return
     end
     self.health:empty() -- instant deaths (crushing) skip the hearts
+    self:stopClimbing()
     self.hitStunTimer = 0
     self.slamRecoveryTimer = 0
     self.slam.slamPhase = nil
@@ -485,6 +656,7 @@ end
 -- Freezes the player while a door opens and the screen fades
 function Player:beginDoorEntry()
     self.inDoor = true
+    self:stopClimbing()
     self.xVelocity = 0
     self.yVelocity = 0
     self:changeToIdleState()
@@ -494,6 +666,7 @@ end
 -- fall and land, so locking mid-jump doesn't leave them hanging in the air.
 function Player:lockControls()
     self.controlsLocked = true
+    self:stopClimbing()
     self.jumpBufferTimer = 0
     self.slamRecoveryTimer = 0
     self.slam.slamPhase = nil

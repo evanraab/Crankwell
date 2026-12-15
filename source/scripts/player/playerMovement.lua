@@ -103,6 +103,9 @@ function PlayerMovement:handleGroundInput(player)
 
     self:applyHorizontal(player, dir, 1)
 
+    -- Up in front of a ladder (or Down at the top of one) climbs instead of jumping
+    if player:tryGrabLadderOnGround() then return end
+
     if pd.buttonJustPressed(pd.kButtonUp) then
         -- Up in front of a door goes through it instead of jumping
         if player:tryEnterDoor() then return end
