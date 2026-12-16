@@ -5,6 +5,7 @@
 -- Once wound up it launches and keeps speeding up for as long as the crank keeps turning.
 -- Reversing the crank brakes, then rolls the other way. Let go and it coasts to a stop.
 -- Left/Right turn the player around, Up jumps out of the ball keeping the speed.
+-- Down brakes hard and uncurls; the crank has to stop before it can start another roll.
 -- On slopes the ball speeds up downhill and slows down uphill, and with nothing cranking
 -- it rolls back down. Leaving the top of a slope fast (into the air or over a peak)
 -- launches it up and off, like a ramp.
@@ -39,6 +40,8 @@ local ROLL_DUST_INTERVAL <const> = 6
 local WALL_BONK_SPEED <const> = 4        -- hitting a wall faster than this shakes the camera
 local WALL_BONK_SHAKE <const> = 2
 local WALL_BONK_SHAKE_FRAMES <const> = 5
+local DOWN_BRAKE_KEEP <const> = 0.3      -- share of the roll speed kept when Down uncurls it
+                                         -- (normal ground deceleration stops the rest)
 
 -- slopes (45 degrees, see scripts/environment/slopes.lua)
 local SLOPE_GRAVITY <const> = 0.18       -- px/frame per frame pulling the ball downhill
@@ -109,6 +112,7 @@ function PlayerRoll:init(player)
     self.idleFrames = 0     -- frames in a row without cranking
     self.crankDir = 0       -- 1 clockwise, -1 counter-clockwise, 0 not cranking
     self.crankGrace = 0
+    self.restartBlocked = false -- after a Down brake, until the crank stops turning
     self.spinAngle = 0      -- visual rotation, degrees
     self.dustTimer = 0
     if not rollImages then
@@ -196,6 +200,11 @@ end
 -- Runs in place of the normal state handling. Returns true if it handled this frame.
 function PlayerRoll:update(player, wasGrounded, prevVy)
     if not self.phase then
+        -- braking out with Down while still cranking shouldn't curl straight back up
+        if self.restartBlocked then
+            if math.abs(CrankChangeThisFrame()) > CRANK_SPEED_THRESHOLD then return false end
+            self.restartBlocked = false
+        end
         if not self:canStart(player) then return false end
         self.phase = "windup"
         self.windupAngle = 0
@@ -204,6 +213,19 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         self.crankDir = 0
         self.crankGrace = 0
         self:enterBallSprite(player)
+    end
+
+    -- Down brakes hard and uncurls. The ground handling runs this frame too, so Down at
+    -- the top of a ladder still climbs down it.
+    if pd.buttonJustPressed(pd.kButtonDown) then
+        self:cancel()
+        self.restartBlocked = true
+        player.xVelocity *= DOWN_BRAKE_KEEP
+        if math.abs(player.xVelocity) >= 1 then
+            player:kickUpDust(DustParticles.LAND)
+        end
+        player:changeStateToRun()
+        return false
     end
 
     -- Up jumps straight out of the ball, keeping its speed: uncurl into "run" and let the
