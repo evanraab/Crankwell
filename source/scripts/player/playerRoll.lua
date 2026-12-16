@@ -5,6 +5,9 @@
 -- Once wound up it launches and keeps speeding up for as long as the crank keeps turning.
 -- Reversing the crank brakes, then rolls the other way. Let go and it coasts to a stop.
 -- Left/Right turn the player around, Up jumps out of the ball keeping the speed.
+-- On slopes the ball speeds up downhill and slows down uphill, and with nothing cranking
+-- it rolls back down. Leaving the top of a slope fast (into the air or over a peak)
+-- launches it up and off, like a ramp.
 
 local pd <const> = playdate
 local gfx <const> = playdate.graphics
@@ -36,6 +39,12 @@ local ROLL_DUST_INTERVAL <const> = 6
 local WALL_BONK_SPEED <const> = 4        -- hitting a wall faster than this shakes the camera
 local WALL_BONK_SHAKE <const> = 2
 local WALL_BONK_SHAKE_FRAMES <const> = 5
+
+-- slopes (45 degrees, see scripts/environment/slopes.lua)
+local SLOPE_GRAVITY <const> = 0.18       -- px/frame per frame pulling the ball downhill
+local ROLL_MAX_SLOPE_SPEED <const> = 8   -- downhill can push past ROLL_MAX_SPEED up to this
+local RAMP_LAUNCH_MIN_SPEED <const> = 3  -- slower than this off a slope top just drops off
+local RAMP_LAUNCH_RATIO <const> = 0.8    -- upward speed on launch, as a share of the roll speed
 
 local MAX_FALL_SPEED <const> = 12
 
@@ -175,6 +184,15 @@ function PlayerRoll:finish(player)
     end
 end
 
+-- Which way the slope under the player rises: 1 right, -1 left, 0 flat (or in the air)
+function PlayerRoll:slopeRiseDir(player)
+    if not player.collision.onSlope then return 0 end
+    local _, kind = Slopes.surfaceBelow(player.x, player:feetY())
+    if kind == "SlopeUR" then return 1 end
+    if kind == "SlopeUL" then return -1 end
+    return 0
+end
+
 -- Runs in place of the normal state handling. Returns true if it handled this frame.
 function PlayerRoll:update(player, wasGrounded, prevVy)
     if not self.phase then
@@ -228,8 +246,13 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
             player:kickUpDust(DustParticles.JUMP)
         end
     else
-        self:updateRollingSpeed(player, crank, crankDir * facing)
+        self:updateRollingSpeed(player, crank, crankDir * facing, self:slopeRiseDir(player))
     end
+
+    -- rolling up a slope fast enough to launch off its top (checked after the move)
+    local climbing = self.phase == "rolling" and self:slopeRiseDir(player) == sign(player.xVelocity)
+        and math.abs(player.xVelocity) >= RAMP_LAUNCH_MIN_SPEED
+    local launchVy = climbing and -math.abs(player.xVelocity) * RAMP_LAUNCH_RATIO or nil
 
     -- physics
     player:applyGravity()
@@ -248,16 +271,29 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         player.xVelocity = 0
     end
 
+    -- went over a peak: the slope now falls away the way the ball was climbing
+    if launchVy and player.grounded and self:slopeRiseDir(player) == -sign(player.xVelocity) then
+        player.grounded = false
+        player.touchingGround = false
+    end
+
     if player.grounded then
         if player.yVelocity > 0 then player.yVelocity = 0 end
     else
-        -- rolled off a ledge: uncurl and fall, carrying the speed
+        -- rolled off a ledge: uncurl and fall, carrying the speed. Off the top of a slope,
+        -- keep climbing too (a "fall" state, so releasing Up can't cut the launch short)
+        if launchVy then
+            player.yVelocity = launchVy
+            player.coyoteTimer = 0
+            player:kickUpDust(DustParticles.JUMP)
+        end
         self:finish(player)
         return true
     end
 
-    -- stopped and not cranking: uncurl
-    if self.phase == "rolling" and not cranking and player.xVelocity == 0 then
+    -- stopped and not cranking on flat ground: uncurl (on a slope it rolls back down)
+    if self.phase == "rolling" and not cranking and player.xVelocity == 0
+        and self:slopeRiseDir(player) == 0 then
         self:finish(player)
         return true
     end
@@ -272,8 +308,9 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     return true
 end
 
--- `target` is the direction the crank is pushing the ball: 1 right, -1 left, 0 none
-function PlayerRoll:updateRollingSpeed(player, crank, target)
+-- `target` is the direction the crank is pushing the ball: 1 right, -1 left, 0 none.
+-- `rise` is the way the slope underneath rises (0 on flat ground).
+function PlayerRoll:updateRollingSpeed(player, crank, target, rise)
     local vx = player.xVelocity
     local movingDir = sign(vx)
 
@@ -286,10 +323,20 @@ function PlayerRoll:updateRollingSpeed(player, crank, target)
     else
         local accel = math.min(ROLL_MAX_ACCEL, math.abs(crank) * ROLL_ACCEL_PER_DEGREE)
         local speed = math.max(math.abs(vx), ROLL_START_SPEED * 0.5)
-        vx = target * math.min(ROLL_MAX_SPEED, speed + accel)
+        if speed < ROLL_MAX_SPEED then
+            speed = math.min(ROLL_MAX_SPEED, speed + accel)
+        else
+            -- faster than cranking can go (from a downhill): ease back, don't snap to the cap
+            speed = math.max(ROLL_MAX_SPEED, speed - ROLL_COAST_FRICTION)
+        end
+        vx = target * speed
     end
 
-    if math.abs(vx) < ROLL_STOP_SPEED and target == 0 then
+    if rise ~= 0 then
+        -- gravity pulls the ball down the slope, crank or no crank
+        vx -= rise * SLOPE_GRAVITY
+        vx = math.max(-ROLL_MAX_SLOPE_SPEED, math.min(ROLL_MAX_SLOPE_SPEED, vx))
+    elseif math.abs(vx) < ROLL_STOP_SPEED and target == 0 then
         vx = 0
     end
     player.xVelocity = vx
