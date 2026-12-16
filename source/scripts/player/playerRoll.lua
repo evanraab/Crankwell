@@ -1,0 +1,285 @@
+-- ROLL BALL (upgrade "RollBall")
+-- On the ground, cranking forward curls the player into a ball (frame 4 of the sheet).
+-- The first half-turn or so is a wind-up: the ball spins in place, driven by the crank.
+-- Once wound up it launches in the facing direction and keeps speeding up for as long as
+-- the crank keeps turning. Let go and it coasts to a stop; crank backwards to brake.
+-- Left/Right turn the ball around (it brakes first), Up jumps out of it keeping the speed.
+
+local pd <const> = playdate
+local gfx <const> = playdate.graphics
+
+local ROLL_FRAME <const> = 4             -- sprite sheet frame used for the ball
+local ROLL_ANGLE_STEPS <const> = 16      -- pre-rotated images (22.5 degrees apart)
+
+-- wind-up
+local WINDUP_ANGLE <const> = 200         -- degrees of forward crank before the ball takes off
+local WINDUP_CANCEL_FRAMES <const> = 10  -- frames without cranking that cancel a wind-up
+local WINDUP_SPIN_RATIO <const> = 1.0    -- visual spin per degree of crank while winding up
+local WINDUP_DRAG <const> = 0.4          -- skid to a stop while winding up
+
+-- rolling
+local ROLL_START_SPEED <const> = 1.5     -- px/frame on launch
+local ROLL_ACCEL_PER_DEGREE <const> = 0.005 -- speed gained per degree of crank per frame
+local ROLL_MAX_ACCEL <const> = 0.15      -- cap on the above, so flailing the crank isn't instant
+local ROLL_MAX_SPEED <const> = 6         -- px/frame (run is 3)
+local ROLL_COAST_FRICTION <const> = 0.05 -- slowdown per frame while the crank is still
+local ROLL_BRAKE <const> = 0.3           -- slowdown per frame cranking backwards or turning
+local ROLL_STOP_SPEED <const> = 0.3      -- below this, with no cranking, the roll ends
+local ROLL_RADIUS <const> = 10           -- px; sets how fast the ball spins for its speed
+local ROLL_DUST_SPEED <const> = 4        -- kicks up dust every few frames above this speed
+local ROLL_DUST_INTERVAL <const> = 6
+local WALL_BONK_SPEED <const> = 4        -- hitting a wall faster than this shakes the camera
+local WALL_BONK_SHAKE <const> = 2
+local WALL_BONK_SHAKE_FRAMES <const> = 5
+
+local MAX_FALL_SPEED <const> = 12
+
+-- The ball image is drawn rotated around the body's middle (not the ears), so it rolls
+-- instead of wobbling. Point (16, 23) of the 32x32 frame goes to the middle of a 36x36
+-- canvas, big enough that the ears never clip. The sprite's collide rect is the normal
+-- one (6, 8, 19, 20 in the 32x32 frame), moved so it stays in the same world spot.
+local CANVAS <const> = 36
+local PIVOT_X <const>, PIVOT_Y <const> = 16, 23
+local ROLL_CENTER_Y <const> = PIVOT_Y - 16 -- pivot is this far below player.y
+local NORMAL_COLLIDE <const> = { 6, 8, 19, 20 }
+local ROLL_COLLIDE <const> = {
+    NORMAL_COLLIDE[1] + (CANVAS / 2 - PIVOT_X),
+    NORMAL_COLLIDE[2] + (CANVAS / 2 - PIVOT_Y),
+    NORMAL_COLLIDE[3],
+    NORMAL_COLLIDE[4],
+}
+-- sprite centre (normalised) that keeps player.x/y where they are for a 32x32 frame
+local ROLL_ANCHOR_X <const> = 0.5
+local ROLL_ANCHOR_Y <const> = (CANVAS / 2 - ROLL_CENTER_Y) / CANVAS
+
+-- rollImages[flip][step], built once on first use
+local rollImages = nil
+
+local function buildRollImages(imagetable)
+    rollImages = {}
+    local frame = imagetable:getImage(ROLL_FRAME)
+    for _, flip in ipairs({ gfx.kImageUnflipped, gfx.kImageFlippedX }) do
+        -- flip first, then rotate, so a left-facing ball still spins the way it rolls
+        local base = gfx.image.new(CANVAS, CANVAS)
+        gfx.pushContext(base)
+        local px = (flip == gfx.kImageFlippedX) and (32 - PIVOT_X) or PIVOT_X
+        frame:draw(CANVAS / 2 - px, CANVAS / 2 - PIVOT_Y, flip)
+        gfx.popContext()
+
+        local set = {}
+        for step = 0, ROLL_ANGLE_STEPS - 1 do
+            local img = gfx.image.new(CANVAS, CANVAS)
+            gfx.pushContext(img)
+            base:drawRotated(CANVAS / 2, CANVAS / 2, step * 360 / ROLL_ANGLE_STEPS)
+            gfx.popContext()
+            set[step] = img
+        end
+        rollImages[flip] = set
+    end
+end
+
+local function sign(v)
+    if v > 0 then return 1 elseif v < 0 then return -1 end
+    return 0
+end
+
+--- @class PlayerRoll
+--- @overload fun(...): PlayerRoll
+PlayerRoll = {}
+class('PlayerRoll').extends()
+
+function PlayerRoll:init(player)
+    self.player = player
+    self.phase = nil        -- nil, "windup" or "rolling"
+    self.windupAngle = 0
+    self.idleFrames = 0     -- frames in a row without forward cranking
+    self.spinAngle = 0      -- visual rotation, degrees
+    self.dustTimer = 0
+    if not rollImages then
+        buildRollImages(player.imagetable)
+    end
+end
+
+function PlayerRoll:isRolling()
+    return self.phase ~= nil
+end
+
+function PlayerRoll:canStart(player)
+    if not player.rollAbility or not player.grounded then return false end
+    local state = player.currentState
+    if state ~= "idle" and state ~= "run" and state ~= "land" then return false end
+    return IsCrankingFast()
+end
+
+-- Swap to the ball sprite: bigger rotated canvas, collide rect moved to stay put
+function PlayerRoll:enterBallSprite(player)
+    player:changeState("roll")
+    player:pauseAnimation() -- the ball image is set by hand every frame
+    player:setCenter(ROLL_ANCHOR_X, ROLL_ANCHOR_Y)
+    player:setCollideRect(table.unpack(ROLL_COLLIDE))
+    self:drawBall(player)
+end
+
+function PlayerRoll:exitBallSprite(player)
+    player:setCenter(0.5, 0.5)
+    player:setCollideRect(table.unpack(NORMAL_COLLIDE))
+end
+
+function PlayerRoll:drawBall(player)
+    local step = math.floor(self.spinAngle / (360 / ROLL_ANGLE_STEPS) + 0.5) % ROLL_ANGLE_STEPS
+    local flip = (player.globalFlip == 1) and gfx.kImageFlippedX or gfx.kImageUnflipped
+    player:setImage(rollImages[flip][step])
+end
+
+-- Ends the roll without picking a new state: callers set the state they want.
+-- Safe to call when not rolling.
+function PlayerRoll:cancel()
+    if not self.phase then return end
+    self.phase = nil
+    self:exitBallSprite(self.player)
+end
+
+-- Ends the roll and hands back to the normal states
+function PlayerRoll:finish(player)
+    self:cancel()
+    if player.grounded then
+        if player.xVelocity ~= 0 then
+            player:changeStateToRun()
+        else
+            player:changeToIdleState()
+        end
+    else
+        player:changeToFallState()
+    end
+end
+
+-- Runs in place of the normal state handling. Returns true if it handled this frame.
+function PlayerRoll:update(player, wasGrounded, prevVy)
+    if not self.phase then
+        if not self:canStart(player) then return false end
+        self.phase = "windup"
+        self.windupAngle = 0
+        self.idleFrames = 0
+        self.spinAngle = 0
+        self:enterBallSprite(player)
+    end
+
+    -- Up jumps straight out of the ball, keeping its speed: uncurl into "run" and let the
+    -- normal ground handling see the press this frame (so doors and ladders work too)
+    if pd.buttonJustPressed(pd.kButtonUp) then
+        self:cancel()
+        player:changeStateToRun()
+        return false
+    end
+
+    local crank = CrankChangeThisFrame()
+    local forward = IsCrankingFast() and crank > 0
+    if forward then
+        self.idleFrames = 0
+    else
+        self.idleFrames += 1
+    end
+
+    -- Left/Right picks the direction the ball wants to go
+    if pd.buttonIsPressed(pd.kButtonLeft) then
+        player.globalFlip = 1
+    elseif pd.buttonIsPressed(pd.kButtonRight) then
+        player.globalFlip = 0
+    end
+    local facing = (player.globalFlip == 1) and -1 or 1
+
+    if self.phase == "windup" then
+        player:applyDrag(WINDUP_DRAG)
+        if crank > 0 then
+            self.windupAngle += crank
+            self.spinAngle += crank * WINDUP_SPIN_RATIO * facing
+        end
+        if self.idleFrames > WINDUP_CANCEL_FRAMES then
+            self:finish(player)
+            return true
+        end
+        if self.windupAngle >= WINDUP_ANGLE then
+            self.phase = "rolling"
+            player.xVelocity = facing * math.max(ROLL_START_SPEED, math.abs(player.xVelocity))
+            player:kickUpDust(DustParticles.JUMP)
+        end
+    else
+        self:updateRollingSpeed(player, crank, forward, facing)
+    end
+
+    -- physics
+    player:applyGravity()
+    if player.yVelocity > MAX_FALL_SPEED then
+        player.yVelocity = MAX_FALL_SPEED
+    end
+    local speedBefore = math.abs(player.xVelocity)
+    player.collision:moveAndCollide()
+    if player.dead or not self.phase then return true end -- hit a hazard
+    player:onLanding(wasGrounded, prevVy)
+
+    if player.touchingWall and self.phase == "rolling" then
+        if speedBefore >= WALL_BONK_SPEED and player.gameManager then
+            player.gameManager.camera:shake(WALL_BONK_SHAKE, WALL_BONK_SHAKE_FRAMES)
+        end
+        player.xVelocity = 0
+    end
+
+    if player.grounded then
+        if player.yVelocity > 0 then player.yVelocity = 0 end
+    else
+        -- rolled off a ledge: uncurl and fall, carrying the speed
+        self:finish(player)
+        return true
+    end
+
+    -- stopped and not cranking: uncurl
+    if self.phase == "rolling" and not forward and player.xVelocity == 0 then
+        self:finish(player)
+        return true
+    end
+
+    -- spin with the distance actually travelled
+    if self.phase == "rolling" then
+        self.spinAngle += math.deg(player.xVelocity / ROLL_RADIUS)
+        self:kickUpRollDust(player)
+    end
+    self.spinAngle %= 360
+    self:drawBall(player)
+    return true
+end
+
+function PlayerRoll:updateRollingSpeed(player, crank, forward, facing)
+    local vx = player.xVelocity
+    local movingDir = sign(vx)
+
+    if movingDir ~= 0 and movingDir ~= facing then
+        -- turned around: brake before rolling the other way
+        vx = movingDir * math.max(0, math.abs(vx) - ROLL_BRAKE)
+    elseif forward then
+        local accel = math.min(ROLL_MAX_ACCEL, crank * ROLL_ACCEL_PER_DEGREE)
+        local speed = math.max(math.abs(vx), ROLL_START_SPEED * 0.5)
+        vx = facing * math.min(ROLL_MAX_SPEED, speed + accel)
+    elseif crank < 0 then
+        -- cranking backwards brakes
+        vx = movingDir * math.max(0, math.abs(vx) - ROLL_BRAKE)
+    else
+        vx = movingDir * math.max(0, math.abs(vx) - ROLL_COAST_FRICTION)
+    end
+
+    if math.abs(vx) < ROLL_STOP_SPEED and not forward then
+        vx = 0
+    end
+    player.xVelocity = vx
+end
+
+function PlayerRoll:kickUpRollDust(player)
+    if math.abs(player.xVelocity) < ROLL_DUST_SPEED then
+        self.dustTimer = 0
+        return
+    end
+    self.dustTimer -= 1
+    if self.dustTimer <= 0 then
+        self.dustTimer = ROLL_DUST_INTERVAL
+        player:kickUpDust(DustParticles.LAND)
+    end
+end

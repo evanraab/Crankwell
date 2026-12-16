@@ -3,6 +3,8 @@
 DEBUG_START_WITH_SLAM = true
 -- Hits don't cost hearts. Also a checkmark in the system menu ("no damage") to flip it live.
 DEBUG_NO_DAMAGE = false
+-- Start with the roll ball upgrade (crank on the ground to roll). Also a system-menu checkmark.
+DEBUG_START_WITH_ROLL = true
 
 import "CoreLibs/graphics"
 import "CoreLibs/object"
@@ -21,6 +23,7 @@ import "scripts/player/playerHealth"
 import "scripts/player/player"
 import "scripts/player/playerFlutter"
 import "scripts/player/playerSlam"
+import "scripts/player/playerRoll"
 import "scripts/player/playerMovement"
 import "scripts/player/playerApexGlide"
 

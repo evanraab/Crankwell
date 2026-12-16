@@ -101,6 +101,7 @@ function Player:init(x, y, gameManager)
     self:addState("flutter", 10, 13, {tickStep = 4})
     self:addState("climb", 14, 17, {tickStep = 4})
     self:addState("climbIdle", 14, 14) -- on a ladder but not moving: hold climb's first frame
+    self:addState("roll", 4, 4) -- roll ball; PlayerRoll draws this frame rotated
     self:playAnimation()
 
     -- sprite stuff
@@ -117,6 +118,7 @@ function Player:init(x, y, gameManager)
     self.slam = PlayerSlam(self, self.flutter)
     self.movement = PlayerMovement(self)
     self.apexGlide = PlayerApexGlide()
+    self.roll = PlayerRoll(self)
    
     -- physics propderties
     self.x = x
@@ -160,7 +162,9 @@ function Player:init(x, y, gameManager)
     -- Abilities
     self.doubleJumpAbility = false
     self.slamAbility = DEBUG_START_WITH_SLAM == false
+    self.rollAbility = DEBUG_START_WITH_ROLL == true
     self:addSlamDebugMenuItem()
+    self:addRollDebugMenuItem()
     self:addNoDamageDebugMenuItem()
 
     -- Double Jump
@@ -175,6 +179,20 @@ function Player:addSlamDebugMenuItem()
     end
     self.slamMenuItem = menu:addCheckmarkMenuItem("slam", self.slamAbility, function(value)
         self.slamAbility = value
+    end)
+end
+
+-- Pause-menu checkmark to unlock/lock the roll ball while testing. Stays in sync with pickups.
+function Player:addRollDebugMenuItem()
+    local menu = pd.getSystemMenu()
+    if self.rollMenuItem then
+        menu:removeMenuItem(self.rollMenuItem)
+    end
+    self.rollMenuItem = menu:addCheckmarkMenuItem("roll ball", self.rollAbility, function(value)
+        self.rollAbility = value
+        if not value and self.roll:isRolling() then
+            self.roll:finish(self)
+        end
     end)
 end
 
@@ -196,6 +214,11 @@ function Player:grantAbility(name)
         self.doubleJumpAbility = true
     elseif name == "Slam" then
         self:unlockSlam()
+    elseif name == "RollBall" then
+        self.rollAbility = true
+        if self.rollMenuItem then
+            self.rollMenuItem:setValue(true)
+        end
     end
 end
 
@@ -253,6 +276,11 @@ function Player:update()
     end
     if self.climbing then
         self:updateClimb()
+        return
+    end
+
+    -- roll ball: cranking on the ground curls up and rolls (scripts/player/playerRoll.lua)
+    if self.roll:update(self, wasGrounded, prevVy) then
         return
     end
 
@@ -400,6 +428,7 @@ function Player:tryGrabLadderInAir()
 end
 
 function Player:startClimbing()
+    self.roll:cancel()
     self.climbing = true
     self.xVelocity = 0
     self.yVelocity = 0
@@ -550,6 +579,7 @@ function Player:takeDamage(amount, source)
 
     -- cancel anything that drives velocity on its own, so the knockback isn't overwritten
     self:stopClimbing()
+    self.roll:cancel()
     self.slam.slamPhase = nil
     self.slam.powered = false
     self.flutter:cancelFlutterAndGlide()
@@ -627,6 +657,7 @@ function Player:die()
     end
     self.health:empty() -- instant deaths (crushing) skip the hearts
     self:stopClimbing()
+    self.roll:cancel()
     self.hitStunTimer = 0
     self.slamRecoveryTimer = 0
     self.slam.slamPhase = nil
@@ -658,6 +689,7 @@ end
 function Player:beginDoorEntry()
     self.inDoor = true
     self:stopClimbing()
+    self.roll:cancel()
     self.xVelocity = 0
     self.yVelocity = 0
     self:changeToIdleState()
@@ -668,6 +700,7 @@ end
 function Player:lockControls()
     self.controlsLocked = true
     self:stopClimbing()
+    self.roll:cancel()
     self.jumpBufferTimer = 0
     self.slamRecoveryTimer = 0
     self.slam.slamPhase = nil
