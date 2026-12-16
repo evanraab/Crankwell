@@ -24,8 +24,9 @@ function Bullet:collisionResponse(other)
 end
 
 -- Called with a dot: Bullet.spawn(x, y, velX, velY)
-function Bullet.spawn(posX, posY, velX, velY)
-    local bullet = Bullet()
+-- Optional bulletClass spawns a subclass instead (e.g. ArcBullet) with the same setup/lifetime
+function Bullet.spawn(posX, posY, velX, velY, bulletClass)
+    local bullet = (bulletClass or Bullet)()
 
     bullet:moveTo(posX, posY)
     bullet.velocityX = velX
@@ -51,8 +52,8 @@ function Bullet:update()
 
     for i = 1, length do
         local other = collisions[i].other
-        -- bullets pass through each other instead of destroying themselves
-        if not other:isa(Bullet) then
+        -- bullets pass through each other and through whoever fired them
+        if not other:isa(Bullet) and other ~= self.owner then
             if other:getTag() == TAGS.Player then
                 other:takeDamage(1, self)
             elseif other.onBulletCollision then

@@ -35,6 +35,7 @@ Z_INDEXES = {
 
 local ENEMY_ENTITIES <const> = {
     PatrolEnemy = true,
+    ProjectileEnemy = true,
     ArmoredEnemy = true,
     FlyingEnemy = true,
     Spikeball = true,
@@ -59,6 +60,7 @@ local entitySpawners <const> = {
     Spikeball = function(x, y, e) Spikeball(x, y, e) end,
     SpikeBall_FixedDistance = function(x, y, e) SpikeBall_FixedDistance(x, y, e) end,
     PatrolEnemy = function(x, y, e) PatrolEnemy(x, y, e) end,
+    ProjectileEnemy = function(x, y, e) ProjectileEnemy(x, y, e) end,
     ArmoredEnemy = function(x, y, e) ArmoredEnemy(x, y, e) end,
     FlyingEnemy = function(x, y, e) FlyingEnemy(x, y, e) end,
     Ability = function(x, y, e) Ability(x, y, e) end,

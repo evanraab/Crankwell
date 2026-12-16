@@ -7,6 +7,9 @@ local gfx <const> = pd.graphics
 --
 -- Add a new character to NpcTypes:
 --   image          path of a still PNG (no extension)
+--   sheet          instead of image: a "-table-W-H" sprite sheet, looped as an idle animation
+--                  (path with the -table-W-H part, no extension, like the enemy sheets)
+--   frameTicks     optional, with sheet: game frames each sheet frame shows (default 8)
 --   dialogueId     key into Dialogues (scripts/dialogue/dialogues.lua): what they say at first.
 --                  Events can change it later with npc:setDialogue(id).
 --   afterTalkEvent optional event id (scripts/events/eventScripts.lua) started when a
@@ -14,7 +17,7 @@ local gfx <const> = pd.graphics
 
 NpcTypes = {
     hubGuide = {
-        image = "images/characters/hubGuide/hub-guide",
+        sheet = "images/characters/hubGuide/hub-guide-table-32-32",
         dialogueId = "hubGuideIntro",
         afterTalkEvent = "hubGuideFloorCollapse",
     },
@@ -39,6 +42,17 @@ local function loadImage(path)
         if not imageCache[path] then print("Npc: missing image '" .. path .. "'") end
     end
     return imageCache[path] or nil
+end
+
+local DEFAULT_FRAME_TICKS <const> = 8
+
+local sheetCache = {}
+local function loadSheet(path)
+    if sheetCache[path] == nil then
+        sheetCache[path] = gfx.imagetable.new(path) or false
+        if not sheetCache[path] then print("Npc: missing sheet '" .. path .. "'") end
+    end
+    return sheetCache[path] or nil
 end
 
 -- Stand-in when an NPC's image can't be found: a white box with an X, so it can't
@@ -74,7 +88,16 @@ function Npc:init(kind, x, y, opts, record)
     -- an event may have changed what they say; that is kept in the record
     self.dialogueId = (record and record.dialogueId) or def.dialogueId
 
-    local image = loadImage(def.image) or missingImage()
+    local image
+    self.frames = def.sheet and loadSheet(def.sheet)
+    if self.frames then
+        self.frameIndex = 1
+        self.frameTick = 0
+        self.frameTicks = def.frameTicks or DEFAULT_FRAME_TICKS
+        image = self.frames:getImage(1)
+    else
+        image = (def.image and loadImage(def.image)) or missingImage()
+    end
     local w, h = image:getSize()
     self:setImage(image)
     self:setCenter(0.5, 1) -- position = feet, so it stands on whatever y it is given
@@ -145,7 +168,20 @@ function Npc:nudgeOutOfSolids()
     end
 end
 
+-- Steps through the sheet's frames on a loop (all frames are the same size, so the
+-- collide rect and the "A" bubble position don't change)
+function Npc:animate()
+    if not self.frames then return end
+    self.frameTick += 1
+    if self.frameTick >= self.frameTicks then
+        self.frameTick = 0
+        self.frameIndex = self.frameIndex % #self.frames + 1
+        self:setImage(self.frames:getImage(self.frameIndex))
+    end
+end
+
 function Npc:update()
+    self:animate()
     if not self.grounded then
         self:fall()
     end

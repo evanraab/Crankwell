@@ -134,7 +134,8 @@ function Enemy:moveAndCollide(prevX, prevY)
     for i = 1, length do
         local collision = collisions[i]
         local tag = collision.other:getTag()
-        if tag ~= TAGS.Player and tag ~= TAGS.Pickup then
+        -- own bullets (ProjectileEnemy) are overlaps, not walls to turn around at
+        if tag ~= TAGS.Player and tag ~= TAGS.Pickup and collision.other.owner ~= self then
             if collision.normal.y ~= 0 and self.affectedByGravity then
                 self.fallSpeed = 0
                 self.yVelocity = 0
@@ -271,6 +272,9 @@ end
 function Enemy:collisionResponse(other)
     local tag = other:getTag()
     if tag == TAGS.Player or tag == TAGS.Pickup then -- walk through keys and other pickups
+        return gfx.sprite.kCollisionTypeOverlap
+    end
+    if other.owner == self then -- walk through bullets this enemy fired
         return gfx.sprite.kCollisionTypeOverlap
     end
     return gfx.sprite.kCollisionTypeSlide
