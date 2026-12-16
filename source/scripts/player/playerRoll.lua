@@ -4,8 +4,10 @@
 -- The first half-turn or so is a wind-up: the ball spins in place, driven by the crank.
 -- Once wound up it launches and keeps speeding up for as long as the crank keeps turning.
 -- Reversing the crank brakes, then rolls the other way. Let go and it coasts to a stop.
--- Left/Right turn the player around, Up jumps out of the ball keeping the speed.
--- Down brakes hard and uncurls; the crank has to stop before it can start another roll.
+-- Left/Right turn the player around. Up jumps as the ball: it keeps its speed and spin
+-- through the air and lands still rolling (Up during the wind-up is a normal jump).
+-- Down brakes hard and uncurls (in the air it just uncurls); the crank has to stop
+-- before it can start another roll.
 -- On slopes the ball speeds up downhill and slows down uphill, and with nothing cranking
 -- it rolls back down. Leaving the top of a slope fast (into the air or over a peak)
 -- launches it up and off, like a ramp.
@@ -48,6 +50,9 @@ local SLOPE_GRAVITY <const> = 0.18       -- px/frame per frame pulling the ball 
 local ROLL_MAX_SLOPE_SPEED <const> = 8   -- downhill can push past ROLL_MAX_SPEED up to this
 local RAMP_LAUNCH_MIN_SPEED <const> = 3  -- slower than this off a slope top just drops off
 local RAMP_LAUNCH_RATIO <const> = 0.8    -- upward speed on launch, as a share of the roll speed
+
+-- ball jump (same height as the normal jump: Player.jumpVelocity)
+local JUMP_CUT_VELOCITY <const> = -2.5   -- max upward speed once Up is released
 
 local MAX_FALL_SPEED <const> = 12
 
@@ -113,6 +118,7 @@ function PlayerRoll:init(player)
     self.crankDir = 0       -- 1 clockwise, -1 counter-clockwise, 0 not cranking
     self.crankGrace = 0
     self.restartBlocked = false -- after a Down brake, until the crank stops turning
+    self.inAir = false      -- jumped as the ball; lands still rolling
     self.spinAngle = 0      -- visual rotation, degrees
     self.dustTimer = 0
     if not rollImages then
@@ -171,6 +177,7 @@ end
 function PlayerRoll:cancel()
     if not self.phase then return end
     self.phase = nil
+    self.inAir = false
     self:exitBallSprite(self.player)
 end
 
@@ -216,8 +223,15 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     end
 
     -- Down brakes hard and uncurls. The ground handling runs this frame too, so Down at
-    -- the top of a ladder still climbs down it.
+    -- the top of a ladder still climbs down it. In the air it uncurls into a fall, keeping
+    -- the speed, so flutter, slam and double jump are available again.
     if pd.buttonJustPressed(pd.kButtonDown) then
+        if self.inAir then
+            self:cancel()
+            self.restartBlocked = true
+            player:changeToFallState()
+            return true
+        end
         self:cancel()
         self.restartBlocked = true
         player.xVelocity *= DOWN_BRAKE_KEEP
@@ -228,12 +242,21 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         return false
     end
 
-    -- Up jumps straight out of the ball, keeping its speed: uncurl into "run" and let the
-    -- normal ground handling see the press this frame (so doors and ladders work too)
-    if pd.buttonJustPressed(pd.kButtonUp) then
-        self:cancel()
-        player:changeStateToRun()
-        return false
+    -- Up: doors and ladders win (uncurl into "run" and let the ground handling take the
+    -- press this frame). Otherwise a rolling ball jumps and stays a ball; during the
+    -- wind-up it's a normal jump.
+    local jumped = false
+    if pd.buttonJustPressed(pd.kButtonUp) and not self.inAir then
+        if self.phase == "windup" or player:isAtDoor() or player:findLadderToClimbUp() then
+            self:cancel()
+            player:changeStateToRun()
+            return false
+        end
+        self.inAir = true
+        jumped = true
+        player.yVelocity = player.jumpVelocity
+        player.coyoteTimer = 0
+        player:kickUpDust(DustParticles.JUMP)
     end
 
     local crank = CrankChangeThisFrame()
@@ -267,17 +290,24 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
             player.xVelocity = facing * sign(self.windupAngle) * ROLL_START_SPEED
             player:kickUpDust(DustParticles.JUMP)
         end
-    else
+    elseif not self.inAir then
         self:updateRollingSpeed(player, crank, crankDir * facing, self:slopeRiseDir(player))
+    end
+    -- in the air the ball keeps its speed: the crank and Left/Right don't change it
+
+    -- variable jump height, like the normal jump
+    if self.inAir and not pd.buttonIsPressed(pd.kButtonUp) and player.yVelocity < JUMP_CUT_VELOCITY then
+        player.yVelocity = JUMP_CUT_VELOCITY
     end
 
     -- rolling up a slope fast enough to launch off its top (checked after the move)
-    local climbing = self.phase == "rolling" and self:slopeRiseDir(player) == sign(player.xVelocity)
+    local climbing = self.phase == "rolling" and not self.inAir
+        and self:slopeRiseDir(player) == sign(player.xVelocity)
         and math.abs(player.xVelocity) >= RAMP_LAUNCH_MIN_SPEED
     local launchVy = climbing and -math.abs(player.xVelocity) * RAMP_LAUNCH_RATIO or nil
 
-    -- physics
-    player:applyGravity()
+    -- physics (the jump frame skips gravity, like the normal jump)
+    if not jumped then player:applyGravity() end
     if player.yVelocity > MAX_FALL_SPEED then
         player.yVelocity = MAX_FALL_SPEED
     end
@@ -299,9 +329,14 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         player.touchingGround = false
     end
 
+    if self.inAir and player.touchingCeiling and player.yVelocity < 0 then
+        player.yVelocity = 0
+    end
+
     if player.grounded then
         if player.yVelocity > 0 then player.yVelocity = 0 end
-    else
+        self.inAir = false -- a ball jump landed: keep rolling
+    elseif not self.inAir then
         -- rolled off a ledge: uncurl and fall, carrying the speed. Off the top of a slope,
         -- keep climbing too (a "fall" state, so releasing Up can't cut the launch short)
         if launchVy then
@@ -323,7 +358,7 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     -- spin with the distance actually travelled
     if self.phase == "rolling" then
         self.spinAngle += math.deg(player.xVelocity / ROLL_RADIUS)
-        self:kickUpRollDust(player)
+        if not self.inAir then self:kickUpRollDust(player) end
     end
     self.spinAngle %= 360
     self:drawBall(player)

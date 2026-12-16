@@ -685,6 +685,17 @@ function Player:tryEnterDoor()
     return false
 end
 
+-- Whether Up right now would try a door (used by the roll ball to let doors win over jumping)
+function Player:isAtDoor()
+    if self.doorCooldown > 0 then return false end
+    for _, s in ipairs(self:overlappingSprites()) do
+        if s:isa(WarpDoor) then
+            return true
+        end
+    end
+    return false
+end
+
 -- Freezes the player while a door opens and the screen fades
 function Player:beginDoorEntry()
     self.inDoor = true
