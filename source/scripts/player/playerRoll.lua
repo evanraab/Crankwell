@@ -1,9 +1,10 @@
 -- ROLL BALL (upgrade "RollBall")
--- On the ground, cranking forward curls the player into a ball (frame 4 of the sheet).
+-- On the ground, turning the crank curls the player into a ball (frame 4 of the sheet).
+-- Clockwise rolls forward (the way the player faces), counter-clockwise rolls backwards.
 -- The first half-turn or so is a wind-up: the ball spins in place, driven by the crank.
--- Once wound up it launches in the facing direction and keeps speeding up for as long as
--- the crank keeps turning. Let go and it coasts to a stop; crank backwards to brake.
--- Left/Right turn the ball around (it brakes first), Up jumps out of it keeping the speed.
+-- Once wound up it launches and keeps speeding up for as long as the crank keeps turning.
+-- Reversing the crank brakes, then rolls the other way. Let go and it coasts to a stop.
+-- Left/Right turn the player around, Up jumps out of the ball keeping the speed.
 
 local pd <const> = playdate
 local gfx <const> = playdate.graphics
@@ -11,8 +12,12 @@ local gfx <const> = playdate.graphics
 local ROLL_FRAME <const> = 4             -- sprite sheet frame used for the ball
 local ROLL_ANGLE_STEPS <const> = 16      -- pre-rotated images (22.5 degrees apart)
 
+-- crank
+local CRANK_SPEED_THRESHOLD <const> = 3  -- degrees/frame, either way, to count as cranking
+local CRANK_GRACE_FRAMES <const> = 2     -- crank speed is jittery; ride out a slow frame
+
 -- wind-up
-local WINDUP_ANGLE <const> = 200         -- degrees of forward crank before the ball takes off
+local WINDUP_ANGLE <const> = 200         -- degrees of crank (either way) before the ball takes off
 local WINDUP_CANCEL_FRAMES <const> = 10  -- frames without cranking that cancel a wind-up
 local WINDUP_SPIN_RATIO <const> = 1.0    -- visual spin per degree of crank while winding up
 local WINDUP_DRAG <const> = 0.4          -- skid to a stop while winding up
@@ -23,7 +28,7 @@ local ROLL_ACCEL_PER_DEGREE <const> = 0.005 -- speed gained per degree of crank 
 local ROLL_MAX_ACCEL <const> = 0.15      -- cap on the above, so flailing the crank isn't instant
 local ROLL_MAX_SPEED <const> = 6         -- px/frame (run is 3)
 local ROLL_COAST_FRICTION <const> = 0.05 -- slowdown per frame while the crank is still
-local ROLL_BRAKE <const> = 0.3           -- slowdown per frame cranking backwards or turning
+local ROLL_BRAKE <const> = 0.3           -- slowdown per frame while cranking against the roll
 local ROLL_STOP_SPEED <const> = 0.3      -- below this, with no cranking, the roll ends
 local ROLL_RADIUS <const> = 10           -- px; sets how fast the ball spins for its speed
 local ROLL_DUST_SPEED <const> = 4        -- kicks up dust every few frames above this speed
@@ -92,7 +97,9 @@ function PlayerRoll:init(player)
     self.player = player
     self.phase = nil        -- nil, "windup" or "rolling"
     self.windupAngle = 0
-    self.idleFrames = 0     -- frames in a row without forward cranking
+    self.idleFrames = 0     -- frames in a row without cranking
+    self.crankDir = 0       -- 1 clockwise, -1 counter-clockwise, 0 not cranking
+    self.crankGrace = 0
     self.spinAngle = 0      -- visual rotation, degrees
     self.dustTimer = 0
     if not rollImages then
@@ -108,7 +115,22 @@ function PlayerRoll:canStart(player)
     if not player.rollAbility or not player.grounded then return false end
     local state = player.currentState
     if state ~= "idle" and state ~= "run" and state ~= "land" then return false end
-    return IsCrankingFast()
+    return math.abs(CrankChangeThisFrame()) > CRANK_SPEED_THRESHOLD
+end
+
+-- Which way the crank is turning (1 clockwise, -1 counter-clockwise, 0 still), holding the
+-- last direction for a couple of slow frames so jitter doesn't stutter the roll
+function PlayerRoll:sampleCrankDir(crank)
+    if math.abs(crank) > CRANK_SPEED_THRESHOLD then
+        self.crankDir = sign(crank)
+        self.crankGrace = CRANK_GRACE_FRAMES
+    elseif self.crankGrace > 0 and sign(crank) ~= -self.crankDir then
+        self.crankGrace -= 1
+    else
+        self.crankDir = 0
+        self.crankGrace = 0
+    end
+    return self.crankDir
 end
 
 -- Swap to the ball sprite: bigger rotated canvas, collide rect moved to stay put
@@ -161,6 +183,8 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         self.windupAngle = 0
         self.idleFrames = 0
         self.spinAngle = 0
+        self.crankDir = 0
+        self.crankGrace = 0
         self:enterBallSprite(player)
     end
 
@@ -173,14 +197,15 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     end
 
     local crank = CrankChangeThisFrame()
-    local forward = IsCrankingFast() and crank > 0
-    if forward then
+    local crankDir = self:sampleCrankDir(crank)
+    local cranking = crankDir ~= 0
+    if cranking then
         self.idleFrames = 0
     else
         self.idleFrames += 1
     end
 
-    -- Left/Right picks the direction the ball wants to go
+    -- Left/Right turns the player around, which flips what forward and backwards mean
     if pd.buttonIsPressed(pd.kButtonLeft) then
         player.globalFlip = 1
     elseif pd.buttonIsPressed(pd.kButtonRight) then
@@ -190,21 +215,20 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
 
     if self.phase == "windup" then
         player:applyDrag(WINDUP_DRAG)
-        if crank > 0 then
-            self.windupAngle += crank
-            self.spinAngle += crank * WINDUP_SPIN_RATIO * facing
-        end
+        -- net crank, so winding one way then the other doesn't add up
+        self.windupAngle += crank
+        self.spinAngle += crank * WINDUP_SPIN_RATIO * facing
         if self.idleFrames > WINDUP_CANCEL_FRAMES then
             self:finish(player)
             return true
         end
-        if self.windupAngle >= WINDUP_ANGLE then
+        if math.abs(self.windupAngle) >= WINDUP_ANGLE then
             self.phase = "rolling"
-            player.xVelocity = facing * math.max(ROLL_START_SPEED, math.abs(player.xVelocity))
+            player.xVelocity = facing * sign(self.windupAngle) * ROLL_START_SPEED
             player:kickUpDust(DustParticles.JUMP)
         end
     else
-        self:updateRollingSpeed(player, crank, forward, facing)
+        self:updateRollingSpeed(player, crank, crankDir * facing)
     end
 
     -- physics
@@ -233,7 +257,7 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     end
 
     -- stopped and not cranking: uncurl
-    if self.phase == "rolling" and not forward and player.xVelocity == 0 then
+    if self.phase == "rolling" and not cranking and player.xVelocity == 0 then
         self:finish(player)
         return true
     end
@@ -248,25 +272,24 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     return true
 end
 
-function PlayerRoll:updateRollingSpeed(player, crank, forward, facing)
+-- `target` is the direction the crank is pushing the ball: 1 right, -1 left, 0 none
+function PlayerRoll:updateRollingSpeed(player, crank, target)
     local vx = player.xVelocity
     local movingDir = sign(vx)
 
-    if movingDir ~= 0 and movingDir ~= facing then
-        -- turned around: brake before rolling the other way
-        vx = movingDir * math.max(0, math.abs(vx) - ROLL_BRAKE)
-    elseif forward then
-        local accel = math.min(ROLL_MAX_ACCEL, crank * ROLL_ACCEL_PER_DEGREE)
-        local speed = math.max(math.abs(vx), ROLL_START_SPEED * 0.5)
-        vx = facing * math.min(ROLL_MAX_SPEED, speed + accel)
-    elseif crank < 0 then
-        -- cranking backwards brakes
+    if target == 0 then
+        -- crank still: coast
+        vx = movingDir * math.max(0, math.abs(vx) - ROLL_COAST_FRICTION)
+    elseif movingDir ~= 0 and movingDir ~= target then
+        -- cranking against the roll: brake before rolling the other way
         vx = movingDir * math.max(0, math.abs(vx) - ROLL_BRAKE)
     else
-        vx = movingDir * math.max(0, math.abs(vx) - ROLL_COAST_FRICTION)
+        local accel = math.min(ROLL_MAX_ACCEL, math.abs(crank) * ROLL_ACCEL_PER_DEGREE)
+        local speed = math.max(math.abs(vx), ROLL_START_SPEED * 0.5)
+        vx = target * math.min(ROLL_MAX_SPEED, speed + accel)
     end
 
-    if math.abs(vx) < ROLL_STOP_SPEED and not forward then
+    if math.abs(vx) < ROLL_STOP_SPEED and target == 0 then
         vx = 0
     end
     player.xVelocity = vx
