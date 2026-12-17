@@ -15,7 +15,7 @@
 -- before it can start another roll.
 -- On slopes the ball speeds up downhill and slows down uphill, and with nothing cranking
 -- it rolls back down. Leaving the top of a slope fast (into the air or over a peak)
--- launches it up and off, like a ramp.
+-- launches it up and off, like a ramp; it stays a ball and lands still rolling.
 
 local pd <const> = playdate
 local gfx <const> = playdate.graphics
@@ -60,10 +60,16 @@ local DOWN_BRAKE_KEEP <const> = 0.3      -- share of the roll speed kept when Do
                                          -- (normal ground deceleration stops the rest)
 
 -- slopes (45 degrees, see scripts/environment/slopes.lua)
-local SLOPE_GRAVITY <const> = 0.18       -- px/frame per frame pulling the ball downhill
+-- Gravity along a slope, px/frame per frame. Climbing is gentler than descending so a
+-- fast ball carries its speed up a ramp: cranking hard holds ~6 up a 5-tile ramp, and
+-- coasting up one from top speed still reaches the top at ~3 (just enough to launch).
+local SLOPE_GRAVITY_UP <const> = 0.08    -- slowing the ball while it rolls uphill
+local SLOPE_GRAVITY_DOWN <const> = 0.18  -- speeding it up downhill (and rolling it back)
 local ROLL_MAX_SLOPE_SPEED <const> = 8   -- downhill can push past ROLL_MAX_SPEED up to this
 local RAMP_LAUNCH_MIN_SPEED <const> = 3  -- slower than this off a slope top just drops off
-local RAMP_LAUNCH_RATIO <const> = 0.8    -- upward speed on launch, as a share of the roll speed
+local RAMP_LAUNCH_RATIO <const> = 1.0    -- upward speed on launch, as a share of the roll speed
+                                         -- (1.0 = straight on along a 45 degree ramp: ~35px
+                                         -- of height at top speed, ~10px at 3)
 
 -- ball jump (same height as the normal jump: Player.jumpVelocity)
 local BALL_REARM_STILL_FRAMES <const> = 5 -- frames the crank must be still in a ball jump
@@ -137,6 +143,7 @@ function PlayerRoll:init(player)
     self.inAir = false      -- jumped as the ball; lands still rolling
     self.stillFrames = 0    -- frames in a row the crank has been still during a ball jump
     self.armed = false      -- crank stopped mid ball jump: slam and flutter are allowed
+    self.jumpCut = false    -- this airborne stretch is a ball jump (releasing Up cuts it)
     self.spinAngle = 0      -- visual rotation, degrees
     self.dustTimer = 0
     self.blockedFrames = 0  -- frames in a row a wall has stopped the ball moving
@@ -214,6 +221,16 @@ function PlayerRoll:finish(player)
     end
 end
 
+-- The ball leaves the ground and stays curled up (a ball jump or a ramp launch).
+-- `jumpCut`: releasing Up cuts the rise short, as with a normal jump.
+function PlayerRoll:startAirborne(player, jumpCut)
+    self.inAir = true
+    self.jumpCut = jumpCut
+    self.stillFrames = 0
+    self.armed = false
+    player.slam.slamFlutterGraceTimer = 0 -- a flutter from before the roll isn't recent
+end
+
 -- Which way the slope under the player rises: 1 right, -1 left, 0 flat (or in the air)
 function PlayerRoll:slopeRiseDir(player)
     if not player.collision.onSlope then return 0 end
@@ -272,11 +289,8 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
             player:changeStateToRun()
             return false
         end
-        self.inAir = true
-        self.stillFrames = 0
-        self.armed = false
+        self:startAirborne(player, true)
         jumped = true
-        player.slam.slamFlutterGraceTimer = 0 -- a flutter from before the roll isn't recent
         player.yVelocity = player.jumpVelocity
         player.coyoteTimer = 0
         player:kickUpDust(DustParticles.JUMP)
@@ -348,8 +362,9 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         player.globalFlip = (dir < 0) and 1 or 0
     end
 
-    -- variable jump height, like the normal jump
-    if self.inAir and not pd.buttonIsPressed(pd.kButtonUp) and player.yVelocity < JUMP_CUT_VELOCITY then
+    -- variable jump height, like the normal jump (a ramp launch can't be cut short)
+    if self.inAir and self.jumpCut and not pd.buttonIsPressed(pd.kButtonUp)
+        and player.yVelocity < JUMP_CUT_VELOCITY then
         player.yVelocity = JUMP_CUT_VELOCITY
     end
 
@@ -400,19 +415,22 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         if player.yVelocity > 0 then player.yVelocity = 0 end
         self.inAir = false -- a ball jump landed: keep rolling
     elseif not self.inAir then
-        -- rolled off a ledge: uncurl and fall, carrying the speed. Off the top of a slope,
-        -- keep climbing too (a "fall" state, so releasing Up can't cut the launch short)
         if launchVy then
+            -- off the top of a slope: launch, staying a ball like a ball jump, so the crank
+            -- has to stop before it can flutter or slam, and it lands still rolling
             player.yVelocity = launchVy
             player.coyoteTimer = 0
             player:kickUpDust(DustParticles.JUMP)
+            self:startAirborne(player, false)
+        else
+            -- rolled off a ledge: uncurl and fall, carrying the speed
+            self:finish(player)
+            return true
         end
-        self:finish(player)
-        return true
     end
 
     -- stopped and not cranking on flat ground: uncurl (on a slope it rolls back down)
-    if self.phase == "rolling" and not cranking and player.xVelocity == 0
+    if self.phase == "rolling" and player.grounded and not cranking and player.xVelocity == 0
         and self:slopeRiseDir(player) == 0 then
         self:finish(player)
         return true
@@ -455,7 +473,8 @@ function PlayerRoll:updateRollingSpeed(player, crank, target, rise)
 
     if rise ~= 0 then
         -- gravity pulls the ball down the slope, crank or no crank
-        vx -= rise * SLOPE_GRAVITY
+        local uphill = sign(vx) == rise
+        vx -= rise * (uphill and SLOPE_GRAVITY_UP or SLOPE_GRAVITY_DOWN)
         vx = math.max(-ROLL_MAX_SLOPE_SPEED, math.min(ROLL_MAX_SLOPE_SPEED, vx))
     elseif math.abs(vx) < ROLL_STOP_SPEED and target == 0 then
         vx = 0
