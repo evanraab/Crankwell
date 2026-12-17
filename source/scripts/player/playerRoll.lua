@@ -7,6 +7,7 @@
 -- Reversing the crank brakes, then rolls the other way. Let go and it coasts to a stop.
 -- Left/Right do nothing while in the ball. Up jumps as the ball: it keeps its speed and spin
 -- through the air and lands still rolling (Up during the wind-up is a normal jump).
+-- A short moment into a ball jump, cranking counter-clockwise uncurls into a slam.
 -- Down brakes hard and uncurls (in the air it just uncurls); the crank has to stop
 -- before it can start another roll.
 -- On slopes the ball speeds up downhill and slows down uphill, and with nothing cranking
@@ -53,6 +54,7 @@ local RAMP_LAUNCH_MIN_SPEED <const> = 3  -- slower than this off a slope top jus
 local RAMP_LAUNCH_RATIO <const> = 0.8    -- upward speed on launch, as a share of the roll speed
 
 -- ball jump (same height as the normal jump: Player.jumpVelocity)
+local BALL_SLAM_DELAY_FRAMES <const> = 8 -- frames into a ball jump before cranking back slams
 local JUMP_CUT_VELOCITY <const> = -2.5   -- max upward speed once Up is released
 
 local MAX_FALL_SPEED <const> = 12
@@ -120,6 +122,7 @@ function PlayerRoll:init(player)
     self.crankGrace = 0
     self.restartBlocked = false -- after a Down brake, until the crank stops turning
     self.inAir = false      -- jumped as the ball; lands still rolling
+    self.airFrames = 0      -- frames since the ball jump
     self.spinAngle = 0      -- visual rotation, degrees
     self.dustTimer = 0
     if not rollImages then
@@ -254,7 +257,9 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
             return false
         end
         self.inAir = true
+        self.airFrames = 0
         jumped = true
+        player.slam.slamFlutterGraceTimer = 0 -- a flutter from before the roll isn't recent
         player.yVelocity = player.jumpVelocity
         player.coyoteTimer = 0
         player:kickUpDust(DustParticles.JUMP)
@@ -267,6 +272,21 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         self.idleFrames = 0
     else
         self.idleFrames += 1
+    end
+
+    -- slam out of a ball jump: after a short delay, cranking counter-clockwise uncurls into
+    -- the normal slam (same crank check as a slam from a regular jump). Only the cranking
+    -- after the delay counts, so the crank that rolled the ball left can't slam instantly.
+    if self.inAir and not jumped then
+        self.airFrames += 1
+        if self.airFrames == BALL_SLAM_DELAY_FRAMES then
+            player.slam:resetCrankWindow()
+        elseif self.airFrames > BALL_SLAM_DELAY_FRAMES and player.slamAbility
+            and player.slam:crankWantsSlam(true) then
+            self:cancel()
+            player.slam:start(player, player.flutter)
+            return true
+        end
     end
 
     if self.phase == "windup" then

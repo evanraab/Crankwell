@@ -49,6 +49,47 @@ function PlayerSlam:isPowerSlamming()
     return self.slamPhase == "drop" and self.powered
 end
 
+-- Feeds this frame's crank change into the slam window (or clears the window when not
+-- airborne) and returns true once the net backward rotation over it is enough to slam.
+function PlayerSlam:crankWantsSlam(airborne)
+    local history = self.crankHistory
+    if airborne then
+        history[#history + 1] = CrankChangeThisFrame()
+        if #history > SLAM_WINDOW_FRAMES then
+            table.remove(history, 1)
+        end
+    elseif #history > 0 then
+        self.crankHistory = {}
+        history = self.crankHistory
+    end
+
+    -- net rotation, so forward cranking inside the window cancels out backward cranking
+    local net = 0
+    for _, change in ipairs(history) do
+        net += change
+    end
+    local requiredAngle = self.slamFlutterGraceTimer > 0 and SLAM_REVERSE_ANGLE_AFTER_FLUTTER or SLAM_REVERSE_ANGLE
+    return airborne and -net >= requiredAngle
+end
+
+-- Starts a slam: the freeze and somersault, then the drop (run by updateSlam)
+function PlayerSlam:start(player, flutter)
+    self.crankHistory = {}
+    self.slamPhase = "freeze"
+    self.slamFreezeTimer = SLAM_FREEZE_FRAMES
+    self.spinDir = (player.globalFlip == 1) and -1 or 1  -- lock direction for the whole spin
+
+    flutter:cancelFlutterAndGlide()
+    if player.currentState ~= "fall" then
+        player:changeToFallState() -- change to fall/slam animation
+    end
+end
+
+-- Clears the slam window, so cranking from before doesn't count towards a slam
+function PlayerSlam:resetCrankWindow()
+    self.crankHistory = {}
+end
+
 -- Runs after handleState so it overrides any input/drag/gravity velocity changes.
 function PlayerSlam:updateSlam(player, flutter)
     self:updateBreakableHint()
@@ -66,34 +107,8 @@ function PlayerSlam:updateSlam(player, flutter)
         end
 
         local airborne = (not player.grounded) and (not player.touchingGround)
-        local history = self.crankHistory
-        if airborne then
-            history[#history + 1] = CrankChangeThisFrame()
-            if #history > SLAM_WINDOW_FRAMES then
-                table.remove(history, 1)
-            end
-        elseif #history > 0 then
-            self.crankHistory = {}
-            history = self.crankHistory
-        end
-
-        -- net rotation, so forward cranking inside the window cancels out backward cranking
-        local net = 0
-        for _, change in ipairs(history) do
-            net += change
-        end
-        local requiredAngle = self.slamFlutterGraceTimer > 0 and SLAM_REVERSE_ANGLE_AFTER_FLUTTER or SLAM_REVERSE_ANGLE
-
-        if airborne and -net >= requiredAngle then
-            self.crankHistory = {}
-            self.slamPhase = "freeze"
-            self.slamFreezeTimer = SLAM_FREEZE_FRAMES
-            self.spinDir = (player.globalFlip == 1) and -1 or 1  -- lock direction for the whole spin
-
-            flutter:cancelFlutterAndGlide()
-            if player.currentState ~= "fall" then
-                player:changeToFallState() -- change to fall/slam animation
-            end
+        if self:crankWantsSlam(airborne) then
+            self:start(player, flutter)
         else
             return
         end
