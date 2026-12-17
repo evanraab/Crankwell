@@ -99,11 +99,12 @@ local entitySpawners <const> = {
 ---@field init fun(self: GameScene)
 local GameScene = {}
 
--- Simulator only: if a DebugStart entity is placed anywhere in World.ldtk, the game
--- starts there instead of the normal spawn. Returns { level, x, y } in world space, or nil.
--- Ignored on device so a forgotten marker can never change where a real build starts.
+-- If a DebugStart entity is placed anywhere in World.ldtk, the game starts there instead
+-- of the normal spawn. Returns { level, x, y } in world space, or nil.
+-- On device it's ignored unless DEBUG_START_ON_DEVICE (main.lua) is true, so a forgotten
+-- marker can't change where a release build starts once that flag is off.
 local function findDebugStart()
-    if not playdate.isSimulator then return nil end
+    if not playdate.isSimulator and DEBUG_START_ON_DEVICE ~= true then return nil end
     for _, level_name in ipairs(ldtk.get_level_names()) do
         for _, entity in ipairs(ldtk.get_entities(level_name) or {}) do
             if entity.name == "DebugStart" then

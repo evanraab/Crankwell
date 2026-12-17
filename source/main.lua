@@ -5,6 +5,12 @@ DEBUG_START_WITH_SLAM = true
 DEBUG_NO_DAMAGE = false
 -- Start with the roll ball upgrade (crank on the ground to roll). Also a system-menu checkmark.
 DEBUG_START_WITH_ROLL = true
+-- Let a DebugStart entity in World.ldtk set the start point on the device too (the
+-- Simulator always uses it). Set to false before a release build. The device loads
+-- source/Levels/LDtk_lua_levels/world.lua, which the Simulator does NOT update: after any
+-- LDtk change, run the Simulator, then copy PlaydateSDK/Disk/Data/com.dullsoft.flutterjump/
+-- LDtk_lua_levels/world.lua over it before building for the device.
+DEBUG_START_ON_DEVICE = true
 
 import "CoreLibs/graphics"
 import "CoreLibs/object"
