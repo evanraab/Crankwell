@@ -59,11 +59,11 @@ local MAX_FALL_SPEED <const> = 12
 -- The ball image is drawn rotated around the body's middle (not the ears), so it rolls
 -- instead of wobbling. Point (16, 23) of the 32x32 frame goes to the middle of a 36x36
 -- canvas, big enough that the ears never clip. The sprite's collide rect is the normal
--- one (6, 8, 19, 20 in the 32x32 frame), moved so it stays in the same world spot.
+-- one (6, 11, 19, 20 in the 32x32 frame), moved so it stays in the same world spot.
 local CANVAS <const> = 36
 local PIVOT_X <const>, PIVOT_Y <const> = 16, 23
 local ROLL_CENTER_Y <const> = PIVOT_Y - 16 -- pivot is this far below player.y
-local NORMAL_COLLIDE <const> = { 6, 8, 19, 20 }
+local NORMAL_COLLIDE <const> = { 6, 11, 19, 20 } -- must match Player:init
 local ROLL_COLLIDE <const> = {
     NORMAL_COLLIDE[1] + (CANVAS / 2 - PIVOT_X),
     NORMAL_COLLIDE[2] + (CANVAS / 2 - PIVOT_Y),

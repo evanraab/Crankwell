@@ -4,7 +4,7 @@ local BOUNCE_VELOCITY <const> = -6
 local STOMP_GRACE_FRAMES <const> = 6
 local LANDING_GRACE_PIXELS <const> = 6
 
--- player.y to the bottom edge of the collide rect (32x32 sprite, centred, rect 6,8,19,23)
+-- player.y to the bottom edge of the collide rect (32x32 sprite, centred, rect 6,11,19,20)
 local FEET_OFFSET <const> = 15
 -- how far above the feet a wall's top can be and still be walked onto from a slope
 local SLOPE_STEP <const> = 11

@@ -52,7 +52,7 @@ local CLIMB_CENTER_SPEED = 2      -- px/frame max while sliding onto the ladder'
 local LADDER_GRAB_MARGIN = 4      -- px either side of a ladder column that still grabs it
 local LADDER_LET_GO_PUSH = 1.5    -- sideways speed when stepping off a ladder mid-climb
 local LADDER_REGRAB_FRAMES = 12   -- after letting go, held Up can't grab straight back on
-local BODY_TOP_OFFSET = 8         -- sprite centre to the top of the collide rect
+local BODY_TOP_OFFSET = 5         -- sprite centre to the top of the collide rect
 
 local DEBUG = false
 
@@ -111,8 +111,10 @@ function Player:init(x, y, gameManager)
     -- Tight box around the drawn Pika art (which is inset inside the 32x32 frame cell),
     -- not the full cell -- a rect matching the cell size made the hitbox much larger than
     -- the visible character.
-    -- reduced collision height so play can walk under single tiles (actual is 23px)
-    self:setCollideRect(6, 8, 19, 20)
+    -- 20px tall (the art is 23) so the player fits under a single tile. It sits on the
+    -- feet (bottom of the frame), so the ear tips overhang the top instead of the feet
+    -- sinking into the floor.
+    self:setCollideRect(6, 11, 19, 20)
     self.collision = PlayerCollision(self)
     self.flutter = PlayerFlutter(self)
     self.slam = PlayerSlam(self, self.flutter)
