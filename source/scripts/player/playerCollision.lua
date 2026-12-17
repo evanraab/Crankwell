@@ -155,6 +155,7 @@ function PlayerCollision:moveAndCollide()
     -- corner hit yields both a vertical and a horizontal normal), so track which
     -- enemies were already hit this frame to guarantee one stomp/slam per landing.
     local hitEnemies = {}
+    local bouncedOff = false -- launched by a bounce surface this frame (one per landing)
 
     for i = 1, length do
         local collision = collisions[i]
@@ -183,20 +184,18 @@ function PlayerCollision:moveAndCollide()
                 self:bouncePlayer()
             end
         elseif other:isa(BouncePlatform) and collision.normal.y == -1 then
-            -- a slam bounces too: end it here so it doesn't keep driving the player down,
-            -- and since we never count as grounded, onLanding's slam shake doesn't fire
-            player.slam.slamPhase = nil
-            player.slam.powered = false
-            -- a flutter is interrupted too: updateFlutterState runs after this and would
-            -- otherwise overwrite the bounce velocity. Reset it like a fresh jump so a new
-            -- flutter can start at the bounce's apex.
-            player.flutter:resetForJump()
-            player.apexGlide:resetApexGlide()
-            if player.currentState == "flutter" then
-                -- go to "fall", not "jump", so the jump-cut (Up not held) doesn't eat the bounce
-                player:changeState("fall")
-            end
+            self:prepareSurfaceBounce()
             self:bouncePlayer(other:onBounced())
+            bouncedOff = true
+        elseif other:isa(SpringTile) and collision.normal.y == -1 and not wasGrounded and not bouncedOff then
+            -- read the slam before prepareSurfaceBounce clears it
+            local slammed = player.slam.slamPhase == "drop"
+            local profile = other:onLanded(player, slammed, player.yVelocity)
+            if profile then -- nil: landed too softly to bounce, so it's a normal landing
+                self:prepareSurfaceBounce()
+                self:bouncePlayer(profile)
+                bouncedOff = true
+            end
         elseif other:getTag() == TAGS.Hazzard then
             if other.instantKill then
                 killed = true
@@ -216,6 +215,11 @@ function PlayerCollision:moveAndCollide()
     if snagged then
         player.touchingGround = true
         player.doubleJumpAvailable = true
+    end
+
+    -- a bounce surface's neighbouring floor tile mustn't make this count as a landing
+    if bouncedOff then
+        player.touchingGround = false
     end
 
     self:snapToSlopes(wasGrounded)
@@ -282,6 +286,24 @@ function PlayerCollision:handleEnemyCollision(enemy, collision)
         end
     elseif enemy.canHurtPlayer and self.stompGrace <= 0 then
         self.player:takeDamage(1, enemy)
+    end
+end
+
+-- Before launching off a bounce surface (BouncePlatform, SpringTile).
+function PlayerCollision:prepareSurfaceBounce()
+    local player = self.player
+    -- a slam bounces too: end it here so it doesn't keep driving the player down,
+    -- and since we never count as grounded, onLanding's slam shake doesn't fire
+    player.slam.slamPhase = nil
+    player.slam.powered = false
+    -- a flutter is interrupted too: updateFlutterState runs after this and would
+    -- otherwise overwrite the bounce velocity. Reset it like a fresh jump so a new
+    -- flutter can start at the bounce's apex.
+    player.flutter:resetForJump()
+    player.apexGlide:resetApexGlide()
+    if player.currentState == "flutter" then
+        -- go to "fall", not "jump", so the jump-cut (Up not held) doesn't eat the bounce
+        player:changeState("fall")
     end
 end
 

@@ -77,6 +77,7 @@ local entitySpawners <const> = {
     TimedPlatform = function(x, y, e) TimedPlatform(x, y, e) end,
     CrumblingPlatform = function(x, y, e) CrumblingPlatform(x, y, e) end,
     BouncePlatform = function(x, y, e) BouncePlatform(x, y, e) end,
+    SpringTile = function(x, y, e) SpringTile(x, y, e) end,
     ProjectileShooter = function(x, y, e) ProjectileShooter(x, y, e) end,
     FireTrap = function(x, y, e) FireTrap(x, y, e) end,
     RetractingSpike = function(x, y, e) RetractingSpike(x, y, e) end,
