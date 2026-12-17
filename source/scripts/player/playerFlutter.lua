@@ -62,7 +62,8 @@ function PlayerFlutter:updateFlutterState(prevVy, player)
         player.apexGlide:updateApexPendingFlag(true)
     end
 
-    local cranking = (not player.grounded) and IsCrankingFast()
+    -- player.crankLocked: still cranking from a ball jump (see PlayerRoll:updateCrankLock)
+    local cranking = (not player.grounded) and IsCrankingFast() and not player.crankLocked
 
     -- later flutters need the cooldown to run out
     if self.flutterSequenceDone and (not self.flutterActive) and (not player.grounded) and self.flutterCooldown > 0 then

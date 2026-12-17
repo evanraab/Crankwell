@@ -288,6 +288,7 @@ function Player:update()
 
     self:handleState()
     if self.climbing then return end -- grabbed a ladder this frame; climbing starts next frame
+    self.roll:updateCrankLock(self)
     self.slam:updateSlam(self, self.flutter)
 
     local p = self.slam:getSpinProgress()

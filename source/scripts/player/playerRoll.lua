@@ -78,6 +78,9 @@ local RAMP_LAUNCH_RATIO <const> = 1.0    -- upward speed on launch, as a share o
 -- ball jump (same height as the normal jump: Player.jumpVelocity)
 local BALL_REARM_STILL_FRAMES <const> = 5 -- frames the crank must be still in a ball jump
                                            -- before it can slam or flutter
+-- A ball jump uncurls into a normal jump after this many frames (a ramp launch stays a
+-- ball). If the crank hasn't stopped yet, flutter and slam stay locked until it does.
+local BALL_JUMP_UNCURL_FRAMES <const> = 12
 local JUMP_CUT_VELOCITY <const> = -2.5   -- max upward speed once Up is released
 
 local MAX_FALL_SPEED <const> = 12
@@ -247,8 +250,28 @@ function PlayerRoll:startAirborne(player, jumpCut)
     self.inAir = true
     self.jumpCut = jumpCut
     self.stillFrames = 0
+    self.airFrames = 0
     self.armed = false
     player.slam.slamFlutterGraceTimer = 0 -- a flutter from before the roll isn't recent
+end
+
+-- After a ball jump uncurls, flutter and slam stay locked (player.crankLocked) until the
+-- crank has been still for a moment, or the player lands. Called every frame by Player.
+function PlayerRoll:updateCrankLock(player)
+    if not player.crankLocked then return end
+    if player.grounded then
+        player.crankLocked = false
+        return
+    end
+    if math.abs(CrankChangeThisFrame()) <= CRANK_SPEED_THRESHOLD then
+        self.stillFrames += 1
+    else
+        self.stillFrames = 0
+    end
+    if self.stillFrames >= BALL_REARM_STILL_FRAMES then
+        player.crankLocked = false
+        player.slam:resetCrankWindow() -- only cranking from here on counts
+    end
 end
 
 -- Which way the slope under the player rises: 1 right, -1 left, 0 flat (or in the air)
@@ -361,6 +384,22 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
                 player:changeState(player.yVelocity < 0 and "jump" or "fall")
                 return false
             end
+        end
+
+        -- a ball jump uncurls into a normal jump after a moment
+        self.airFrames += 1
+        if self.jumpCut and self.airFrames >= BALL_JUMP_UNCURL_FRAMES then
+            local stillFrames = self.stillFrames
+            local armed = self.armed
+            self:cancel()
+            player.flutter:resetForJump()
+            player:changeState(player.yVelocity < 0 and "jump" or "fall")
+            if not armed then
+                -- still cranking from the roll: no flutter or slam until the crank stops
+                player.crankLocked = true
+                self.stillFrames = stillFrames
+            end
+            return false
         end
     end
 

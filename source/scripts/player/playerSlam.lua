@@ -107,6 +107,7 @@ function PlayerSlam:updateSlam(player, flutter)
         end
 
         local airborne = (not player.grounded) and (not player.touchingGround)
+        if player.crankLocked then return end -- still cranking from a ball jump
         if self:crankWantsSlam(airborne) then
             self:start(player, flutter)
         else
