@@ -48,6 +48,11 @@ local ROLL_STOP_SPEED <const> = 0.3      -- below this, with no cranking, the ro
 local ROLL_RADIUS <const> = 10           -- px; sets how fast the ball spins for its speed
 local ROLL_DUST_SPEED <const> = 4        -- kicks up dust every few frames above this speed
 local ROLL_DUST_INTERVAL <const> = 6
+-- A wall only stops the ball once it has made no headway for this many frames in a row.
+-- Climbing a slope onto the block at its top, the ball can touch that block's side for a
+-- frame before the slope code lets it step up; stopping on that contact killed the roll.
+local WALL_BLOCKED_FRAMES <const> = 2
+local WALL_BLOCKED_PROGRESS <const> = 0.5 -- px moved this frame that still counts as blocked
 local WALL_BONK_SPEED <const> = 4        -- hitting a wall faster than this shakes the camera
 local WALL_BONK_SHAKE <const> = 2
 local WALL_BONK_SHAKE_FRAMES <const> = 5
@@ -134,6 +139,7 @@ function PlayerRoll:init(player)
     self.armed = false      -- crank stopped mid ball jump: slam and flutter are allowed
     self.spinAngle = 0      -- visual rotation, degrees
     self.dustTimer = 0
+    self.blockedFrames = 0  -- frames in a row a wall has stopped the ball moving
     if not rollImages then
         buildRollImages(player.imagetable)
     end
@@ -232,6 +238,7 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         self.spinAngle = 0
         self.crankDir = 0
         self.crankGrace = 0
+        self.blockedFrames = 0
         self:enterBallSprite(player)
     end
 
@@ -358,15 +365,25 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         player.yVelocity = MAX_FALL_SPEED
     end
     local speedBefore = math.abs(player.xVelocity)
+    local xBefore = player.x
     player.collision:moveAndCollide()
     if player.dead or not self.phase then return true end -- hit a hazard
     player:onLanding(wasGrounded, prevVy)
 
-    if player.touchingWall and self.phase == "rolling" then
+    -- a real wall: touching it and getting nowhere for a few frames. Until then the ball
+    -- keeps its speed, so a one-frame snag (like a slope's top step) doesn't stop it.
+    if player.touchingWall and self.phase == "rolling"
+        and math.abs(player.x - xBefore) < WALL_BLOCKED_PROGRESS then
+        self.blockedFrames += 1
+    else
+        self.blockedFrames = 0
+    end
+    if self.blockedFrames >= WALL_BLOCKED_FRAMES then
         if speedBefore >= WALL_BONK_SPEED and player.gameManager then
             player.gameManager.camera:shake(WALL_BONK_SHAKE, WALL_BONK_SHAKE_FRAMES)
         end
         player.xVelocity = 0
+        self.blockedFrames = 0
     end
 
     -- went over a peak: the slope now falls away the way the ball was climbing
