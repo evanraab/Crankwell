@@ -17695,7 +17695,24 @@
 					"seed": 5599064,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "DebugStart",
+							"__grid": [10,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "e4764050-e4f0-11f1-8a37-a3d7f2efbe1c",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [200,200],
+							"fieldInstances": [],
+							"__worldX": 2140,
+							"__worldY": -360
+						}
+					]
 				},
 				{
 					"__identifier": "Background",
@@ -22937,24 +22954,7 @@
 					"seed": 3489724,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugStart",
-							"__grid": [25,22],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "7958f2d0-e4f0-11f1-83c8-5bed8f04c705",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [500,440],
-							"fieldInstances": [],
-							"__worldX": 500,
-							"__worldY": -1780
-						}
-					]
+					"entityInstances": []
 				},
 				{
 					"__identifier": "Background",
