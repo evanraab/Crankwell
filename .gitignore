@@ -1,0 +1,13 @@
+# Build output
+builds/
+*.pdx/
+
+# LDtk auto-backups
+**/backups/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Crash reporter state
+.sentry-native/
