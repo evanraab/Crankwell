@@ -1,10 +1,11 @@
 -- ROLL BALL (upgrade "RollBall")
 -- On the ground, turning the crank curls the player into a ball (frame 4 of the sheet).
--- Clockwise rolls forward (the way the player faces), counter-clockwise rolls backwards.
+-- Clockwise always rolls right, counter-clockwise always rolls left, whichever way the
+-- player was facing; the ball turns to face the way it's rolling.
 -- The first half-turn or so is a wind-up: the ball spins in place, driven by the crank.
 -- Once wound up it launches and keeps speeding up for as long as the crank keeps turning.
 -- Reversing the crank brakes, then rolls the other way. Let go and it coasts to a stop.
--- Left/Right turn the player around. Up jumps as the ball: it keeps its speed and spin
+-- Left/Right do nothing while in the ball. Up jumps as the ball: it keeps its speed and spin
 -- through the air and lands still rolling (Up during the wind-up is a normal jump).
 -- Down brakes hard and uncurls (in the air it just uncurls); the crank has to stop
 -- before it can start another roll.
@@ -268,32 +269,32 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         self.idleFrames += 1
     end
 
-    -- Left/Right turns the player around, which flips what forward and backwards mean
-    if pd.buttonIsPressed(pd.kButtonLeft) then
-        player.globalFlip = 1
-    elseif pd.buttonIsPressed(pd.kButtonRight) then
-        player.globalFlip = 0
-    end
-    local facing = (player.globalFlip == 1) and -1 or 1
-
     if self.phase == "windup" then
         player:applyDrag(WINDUP_DRAG)
         -- net crank, so winding one way then the other doesn't add up
         self.windupAngle += crank
-        self.spinAngle += crank * WINDUP_SPIN_RATIO * facing
+        self.spinAngle += crank * WINDUP_SPIN_RATIO
         if self.idleFrames > WINDUP_CANCEL_FRAMES then
             self:finish(player)
             return true
         end
         if math.abs(self.windupAngle) >= WINDUP_ANGLE then
             self.phase = "rolling"
-            player.xVelocity = facing * sign(self.windupAngle) * ROLL_START_SPEED
+            player.xVelocity = sign(self.windupAngle) * ROLL_START_SPEED
             player:kickUpDust(DustParticles.JUMP)
         end
     elseif not self.inAir then
-        self:updateRollingSpeed(player, crank, crankDir * facing, self:slopeRiseDir(player))
+        -- clockwise (+) pushes right, counter-clockwise (-) pushes left
+        self:updateRollingSpeed(player, crank, crankDir, self:slopeRiseDir(player))
     end
-    -- in the air the ball keeps its speed: the crank and Left/Right don't change it
+    -- in the air the ball keeps its speed: the crank doesn't change it
+
+    -- face the way the ball is going (while winding up, the way it's about to go)
+    local dir = sign(player.xVelocity)
+    if self.phase == "windup" then dir = sign(self.windupAngle) end
+    if dir ~= 0 then
+        player.globalFlip = (dir < 0) and 1 or 0
+    end
 
     -- variable jump height, like the normal jump
     if self.inAir and not pd.buttonIsPressed(pd.kButtonUp) and player.yVelocity < JUMP_CUT_VELOCITY then
