@@ -1,5 +1,5 @@
 -- ROLL BALL (upgrade "RollBall")
--- On the ground, turning the crank curls the player into a ball (frame 4 of the sheet).
+-- On the ground, turning the crank curls the player into a ball (frame 18, the last of the sheet).
 -- Clockwise always rolls right, counter-clockwise always rolls left, whichever way the
 -- player was facing; the ball turns to face the way it's rolling.
 -- The first half-turn or so is a wind-up: the ball spins in place, driven by the crank.
@@ -17,7 +17,7 @@
 local pd <const> = playdate
 local gfx <const> = playdate.graphics
 
-local ROLL_FRAME <const> = 4             -- sprite sheet frame used for the ball
+local ROLL_FRAME <const> = 18            -- sprite sheet frame used for the ball (the last one)
 local ROLL_ANGLE_STEPS <const> = 16      -- pre-rotated images (22.5 degrees apart)
 
 -- crank
@@ -32,9 +32,13 @@ local WINDUP_DRAG <const> = 0.4          -- skid to a stop while winding up
 
 -- rolling
 local ROLL_START_SPEED <const> = 1.5     -- px/frame on launch
-local ROLL_ACCEL_PER_DEGREE <const> = 0.005 -- speed gained per degree of crank per frame
-local ROLL_MAX_ACCEL <const> = 0.15      -- cap on the above, so flailing the crank isn't instant
-local ROLL_MAX_SPEED <const> = 6         -- px/frame (run is 3)
+local ROLL_ACCEL_PER_DEGREE <const> = 0.025 -- speed gained per degree of crank per frame
+local ROLL_MAX_ACCEL <const> = 0.4       -- cap on the above, so flailing the crank isn't instant
+local ROLL_MAX_SPEED <const> = 6         -- px/frame (run is 3): the peak cranking can reach
+-- Acceleration tapers off as the ball nears ROLL_MAX_SPEED: full at a standstill, down to
+-- this share of it at the top, so speed builds fast early and eases into the peak.
+-- Cranking hard, the peak takes ~1s from launch; a gentle crank ~2s.
+local ROLL_ACCEL_TAPER_FLOOR <const> = 0.25
 local ROLL_COAST_FRICTION <const> = 0.05 -- slowdown per frame while the crank is still
 local ROLL_BRAKE <const> = 0.3           -- slowdown per frame while cranking against the roll
 local ROLL_STOP_SPEED <const> = 0.3      -- below this, with no cranking, the roll ends
@@ -59,9 +63,9 @@ local JUMP_CUT_VELOCITY <const> = -2.5   -- max upward speed once Up is released
 
 local MAX_FALL_SPEED <const> = 12
 
--- The ball image is drawn rotated around the body's middle (not the ears), so it rolls
+-- The ball image is drawn rotated around its middle, so it rolls
 -- instead of wobbling. Point (16, 23) of the 32x32 frame goes to the middle of a 36x36
--- canvas, big enough that the ears never clip. The sprite's collide rect is the normal
+-- canvas, with room to spare so nothing clips. The sprite's collide rect is the normal
 -- one (6, 11, 19, 20 in the 32x32 frame), moved so it stays in the same world spot.
 local CANVAS <const> = 36
 local PIVOT_X <const>, PIVOT_Y <const> = 16, 23
@@ -400,6 +404,7 @@ function PlayerRoll:updateRollingSpeed(player, crank, target, rise)
         vx = movingDir * math.max(0, math.abs(vx) - ROLL_BRAKE)
     else
         local accel = math.min(ROLL_MAX_ACCEL, math.abs(crank) * ROLL_ACCEL_PER_DEGREE)
+        accel *= math.max(ROLL_ACCEL_TAPER_FLOOR, 1 - math.abs(vx) / ROLL_MAX_SPEED)
         local speed = math.max(math.abs(vx), ROLL_START_SPEED * 0.5)
         if speed < ROLL_MAX_SPEED then
             speed = math.min(ROLL_MAX_SPEED, speed + accel)

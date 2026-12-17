@@ -101,7 +101,7 @@ function Player:init(x, y, gameManager)
     self:addState("flutter", 10, 13, {tickStep = 4})
     self:addState("climb", 14, 17, {tickStep = 4})
     self:addState("climbIdle", 14, 14) -- on a ladder but not moving: hold climb's first frame
-    self:addState("roll", 4, 4) -- roll ball; PlayerRoll draws this frame rotated
+    self:addState("roll", 18, 18) -- roll ball; PlayerRoll draws this frame rotated
     self:playAnimation()
 
     -- sprite stuff
