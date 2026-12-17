@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 321,
+	"nextUid": 322,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -5470,6 +5470,46 @@
 					"tilesetUid": null
 				},
 				{
+					"identifier": "arc",
+					"doc": null,
+					"__type": "Bool",
+					"uid": 321,
+					"type": "F_Bool",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ true ]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
 					"identifier": "arcHeight",
 					"doc": null,
 					"__type": "Float",
@@ -5496,7 +5536,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": null,
+					"defaultOverride": { "id": "V_Float", "params": [48] },
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -17657,7 +17697,7 @@
 					"entityInstances": [
 						{
 							"__identifier": "DebugStart",
-							"__grid": [9,10],
+							"__grid": [2,10],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
@@ -17666,9 +17706,36 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 256,
-							"px": [180,200],
+							"px": [40,200],
 							"fieldInstances": [],
-							"__worldX": 2120,
+							"__worldX": 1980,
+							"__worldY": -360
+						},
+						{
+							"__identifier": "ProjectileEnemy",
+							"__grid": [14,10],
+							"__pivot": [0,0],
+							"__tags": ["Enemy"],
+							"__tile": null,
+							"__smartColor": "#F77622",
+							"iid": "3b9547b0-e4f0-11f1-a529-49be4bff8edd",
+							"width": 20,
+							"height": 20,
+							"defUid": 313,
+							"px": [280,200],
+							"fieldInstances": [
+								{ "__identifier": "direction", "__type": "String", "__value": "Left", "__tile": null, "defUid": 314, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Left"]
+								}] },
+								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1.5, "__tile": null, "defUid": 315, "realEditorValues": [] },
+								{ "__identifier": "maxDistance", "__type": "Float", "__value": 2, "__tile": null, "defUid": 316, "realEditorValues": [] },
+								{ "__identifier": "pauseTime", "__type": "Float", "__value": 0.75, "__tile": null, "defUid": 317, "realEditorValues": [] },
+								{ "__identifier": "bulletSpeed", "__type": "Float", "__value": 3, "__tile": null, "defUid": 318, "realEditorValues": [] },
+								{ "__identifier": "arc", "__type": "Bool", "__value": true, "__tile": null, "defUid": 321, "realEditorValues": [] },
+								{ "__identifier": "arcHeight", "__type": "Float", "__value": 48, "__tile": null, "defUid": 320, "realEditorValues": [] }
+							],
+							"__worldX": 2220,
 							"__worldY": -360
 						}
 					]
