@@ -28,7 +28,11 @@ local CRANK_SPEED_THRESHOLD <const> = 3  -- degrees/frame, either way, to count 
 local CRANK_GRACE_FRAMES <const> = 2     -- crank speed is jittery; ride out a slow frame
 
 -- wind-up
-local WINDUP_ANGLE <const> = 200         -- degrees of crank (either way) before the ball takes off
+-- Curling up takes a half turn of crank on the ground first, so a nudge of the crank
+-- doesn't turn the player into a ball. That crank counts towards the wind-up below.
+local CURL_ANGLE <const> = 180           -- degrees of crank (one way, net) before curling up
+local CURL_RESET_FRAMES <const> = 6      -- frames with the crank still that start the count over
+local WINDUP_ANGLE <const> = 300         -- degrees of crank (either way) before the ball takes off
 local WINDUP_CANCEL_FRAMES <const> = 10  -- frames without cranking that cancel a wind-up
 local WINDUP_SPIN_RATIO <const> = 1.0    -- visual spin per degree of crank while winding up
 local WINDUP_DRAG <const> = 0.4          -- skid to a stop while winding up
@@ -147,6 +151,8 @@ function PlayerRoll:init(player)
     self.spinAngle = 0      -- visual rotation, degrees
     self.dustTimer = 0
     self.blockedFrames = 0  -- frames in a row a wall has stopped the ball moving
+    self.curlAngle = 0      -- net crank on the ground towards curling up
+    self.curlStillFrames = 0
     if not rollImages then
         buildRollImages(player.imagetable)
     end
@@ -160,7 +166,21 @@ function PlayerRoll:canStart(player)
     if not player.rollAbility or not player.grounded then return false end
     local state = player.currentState
     if state ~= "idle" and state ~= "run" and state ~= "land" then return false end
-    return math.abs(CrankChangeThisFrame()) > CRANK_SPEED_THRESHOLD
+    return true
+end
+
+-- Adds this frame's crank towards curling up. Returns true once it's enough.
+function PlayerRoll:updateCurlCount(crank)
+    if math.abs(crank) > CRANK_SPEED_THRESHOLD then
+        self.curlStillFrames = 0
+    else
+        self.curlStillFrames += 1
+        if self.curlStillFrames >= CURL_RESET_FRAMES then
+            self.curlAngle = 0
+        end
+    end
+    self.curlAngle += crank -- net, so cranking back and forth doesn't add up
+    return math.abs(self.curlAngle) >= CURL_ANGLE
 end
 
 -- Which way the crank is turning (1 clockwise, -1 counter-clockwise, 0 still), holding the
@@ -248,9 +268,18 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
             if math.abs(CrankChangeThisFrame()) > CRANK_SPEED_THRESHOLD then return false end
             self.restartBlocked = false
         end
-        if not self:canStart(player) then return false end
+        if not self:canStart(player) then
+            self.curlAngle = 0
+            self.curlStillFrames = 0
+            return false
+        end
+        local crank = CrankChangeThisFrame()
+        if not self:updateCurlCount(crank) then return false end
         self.phase = "windup"
-        self.windupAngle = 0
+        -- the crank so far counts towards the wind-up (which adds this frame's crank itself)
+        self.windupAngle = self.curlAngle - crank
+        self.curlAngle = 0
+        self.curlStillFrames = 0
         self.idleFrames = 0
         self.spinAngle = 0
         self.crankDir = 0
