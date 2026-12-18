@@ -16,42 +16,10 @@ local SLAM_SHAKE_FRAMES <const> = 8
 
 local SQUASH_FRAMES <const> = 6          -- frames the compressed sprite shows after a bounce
 
--- Draws the tile: a base block, a zig-zag coil and a top plate. `squash` lowers the plate.
-local function drawSpring(squash)
-    local img = gfx.image.new(TILE_SIZE, TILE_SIZE, gfx.kColorClear)
-    gfx.pushContext(img)
-    local plateY = squash and 9 or 2
-    local baseY = 14
-
-    -- base
-    gfx.setColor(gfx.kColorBlack)
-    gfx.fillRect(0, baseY, TILE_SIZE, TILE_SIZE - baseY)
-    gfx.setColor(gfx.kColorWhite)
-    gfx.drawLine(2, baseY + 2, TILE_SIZE - 3, baseY + 2)
-
-    -- coil between the plate and the base
-    gfx.setColor(gfx.kColorBlack)
-    gfx.setLineWidth(2)
-    local top, bottom = plateY + 3, baseY
-    local turns = 3
-    local step = (bottom - top) / (turns * 2)
-    local prevX, prevY = 6, top
-    for i = 1, turns * 2 do
-        local x = (i % 2 == 1) and 14 or 6
-        local y = top + step * i
-        gfx.drawLine(prevX, prevY, x, y)
-        prevX, prevY = x, y
-    end
-    gfx.setLineWidth(1)
-
-    -- top plate
-    gfx.fillRoundRect(0, plateY, TILE_SIZE, 4, 1)
-    gfx.popContext()
-    return img
-end
-
-local readyImage <const> = drawSpring(false)
-local squashedImage <const> = drawSpring(true)
+-- Frame 1: at rest, frame 2: squashed (shown briefly after a bounce)
+local frames <const> = gfx.imagetable.new("images/bounce-mushroom/bounce-mushroom")
+local readyImage <const> = frames:getImage(1)
+local squashedImage <const> = frames:getImage(2)
 
 --- A solid 20x20 spring object. Landing on it gives a small springy hop that dies down (a big
 --- jump if jump is held); slamming onto it launches the player high. The bounce is applied by
