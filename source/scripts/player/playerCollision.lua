@@ -46,6 +46,13 @@ function PlayerCollision:getResponse(other)
         return gfx.sprite.kCollisionTypeOverlap
     end
 
+    -- jump-through platforms: solid only from above, and never while on a ladder, so a
+    -- ladder can run up through one
+    if tag == TAGS.JumpThrough
+    and (self.player.climbing or JumpThroughPlatform.passesThrough(self.player, other)) then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
+
     return gfx.sprite.kCollisionTypeSlide
 end
 

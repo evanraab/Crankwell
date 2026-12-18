@@ -144,6 +144,9 @@ function IsRectBlocked(x, y, w, h, self)
 end
 
 function Npc:collisionResponse(other)
+    if JumpThroughPlatform.passesThrough(self, other) then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
     if IsSolidSprite(other) then
         return gfx.sprite.kCollisionTypeSlide
     end

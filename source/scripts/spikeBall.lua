@@ -23,7 +23,7 @@ function Spikeball:init(x, y, entity)
 end
 
 function Spikeball:collisionResponse(other)
-    if other:getTag() == TAGS.Player then
+    if other:getTag() == TAGS.Player or JumpThroughPlatform.passesThrough(self, other) then
         return gfx.sprite.kCollisionTypeOverlap
     end
     return gfx.sprite.kCollisionTypeBounce

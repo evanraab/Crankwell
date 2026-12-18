@@ -39,6 +39,9 @@ function PushBlock:push(dir)
 end
 
 function PushBlock:collisionResponse(other)
+    if JumpThroughPlatform.passesThrough(self, other) then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
     return gfx.sprite.kCollisionTypeSlide
 end
 

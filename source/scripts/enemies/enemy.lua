@@ -277,6 +277,9 @@ function Enemy:collisionResponse(other)
     if other.owner == self then -- walk through bullets this enemy fired
         return gfx.sprite.kCollisionTypeOverlap
     end
+    if JumpThroughPlatform.passesThrough(self, other) then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
     return gfx.sprite.kCollisionTypeSlide
 end
 
