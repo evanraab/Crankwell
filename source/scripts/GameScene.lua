@@ -56,7 +56,7 @@ end
 
 -- Wrappers look up the class globals at call time, so load order doesn't matter
 local entitySpawners <const> = {
-    Spike = function(x, y) Spike(x, y) end,
+    Spike = function(x, y, e) Spike(x, y, e) end,
     Spikeball = function(x, y, e) Spikeball(x, y, e) end,
     SpikeBall_FixedDistance = function(x, y, e) SpikeBall_FixedDistance(x, y, e) end,
     PatrolEnemy = function(x, y, e) PatrolEnemy(x, y, e) end,
