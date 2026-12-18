@@ -53,7 +53,7 @@ end
 local readyImage <const> = drawSpring(false)
 local squashedImage <const> = drawSpring(true)
 
---- A solid 20x20 spring tile. Landing on it gives a small springy hop that dies down (a big
+--- A solid 20x20 spring object. Landing on it gives a small springy hop that dies down (a big
 --- jump if jump is held); slamming onto it launches the player high. The bounce is applied by
 --- PlayerCollision, which calls onLanded() when the player lands on top.
 ---
@@ -61,17 +61,17 @@ local squashedImage <const> = drawSpring(true)
 ---   hopMaxVelocity Float cap on the launch speed of a plain landing's hop
 ---   jumpVelocity  Float  launch speed when landing with jump held
 ---   slamVelocity  Float  launch speed when slamming onto it
---- @class SpringTile : playdate.graphics.sprite
---- @overload fun(...): SpringTile
-SpringTile = {}
-class('SpringTile').extends(gfx.sprite)
+--- @class SpringObject : playdate.graphics.sprite
+--- @overload fun(...): SpringObject
+SpringObject = {}
+class('SpringObject').extends(gfx.sprite)
 
 local function fieldVelocity(value, default)
     return value and -math.abs(value) or default
 end
 
-function SpringTile:init(x, y, entity)
-    SpringTile.super.init(self)
+function SpringObject:init(x, y, entity)
+    SpringObject.super.init(self)
     local fields = (entity and entity.fields) or {}
 
     local function profile(velocity)
@@ -96,7 +96,7 @@ end
 
 -- Called by PlayerCollision when the player lands on top, with their downward speed. Returns
 -- the bounce profile to apply, or nil for a landing too soft to bounce.
-function SpringTile:onLanded(player, slammed, fallSpeed)
+function SpringObject:onLanded(player, slammed, fallSpeed)
     local held = playdate.buttonIsPressed(playdate.kButtonUp)
     if not slammed and not held and fallSpeed < HOP_MIN_FALL_SPEED then
         return nil
@@ -120,7 +120,7 @@ function SpringTile:onLanded(player, slammed, fallSpeed)
     }
 end
 
-function SpringTile:update()
+function SpringObject:update()
     if self.squashTimer > 0 then
         self.squashTimer -= 1
         if self.squashTimer == 0 then

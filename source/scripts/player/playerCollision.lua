@@ -187,7 +187,7 @@ function PlayerCollision:moveAndCollide()
             self:prepareSurfaceBounce()
             self:bouncePlayer(other:onBounced())
             bouncedOff = true
-        elseif other:isa(SpringTile) and collision.normal.y == -1 and not wasGrounded and not bouncedOff then
+        elseif other:isa(SpringObject) and collision.normal.y == -1 and not wasGrounded and not bouncedOff then
             -- read the slam before prepareSurfaceBounce clears it
             local slammed = player.slam.slamPhase == "drop"
             local profile = other:onLanded(player, slammed, player.yVelocity)
@@ -289,7 +289,7 @@ function PlayerCollision:handleEnemyCollision(enemy, collision)
     end
 end
 
--- Before launching off a bounce surface (BouncePlatform, SpringTile).
+-- Before launching off a bounce surface (BouncePlatform, SpringObject).
 function PlayerCollision:prepareSurfaceBounce()
     local player = self.player
     -- a slam bounces too: end it here so it doesn't keep driving the player down,
