@@ -163,7 +163,7 @@ function Player:init(x, y, gameManager)
 
     -- Abilities
     self.doubleJumpAbility = false
-    self.slamAbility = DEBUG_START_WITH_SLAM == false
+    self.slamAbility = DEBUG_START_WITH_SLAM == true
     self.rollAbility = DEBUG_START_WITH_ROLL == true
     self:addSlamDebugMenuItem()
     self:addRollDebugMenuItem()

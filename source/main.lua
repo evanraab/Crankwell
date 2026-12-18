@@ -4,7 +4,7 @@ DEBUG_START_WITH_SLAM = true
 -- Hits don't cost hearts. Also a checkmark in the system menu ("no damage") to flip it live.
 DEBUG_NO_DAMAGE = false
 -- Start with the roll ball upgrade (crank on the ground to roll). Also a system-menu checkmark.
-DEBUG_START_WITH_ROLL = true
+DEBUG_START_WITH_ROLL = false
 -- Let a DebugStart entity in World.ldtk set the start point on the device too (the
 -- Simulator always uses it). Set to false before a release build. The device loads
 -- source/Levels/LDtk_lua_levels/world.lua, which the Simulator does NOT update: after any
