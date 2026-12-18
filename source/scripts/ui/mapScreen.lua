@@ -72,6 +72,140 @@ local function toScreen(wx, wy)
            SCREEN_H / 2 + (wy - MapScreen.panY) * SCALE
 end
 
+local TILE_SIZE <const> = 20           -- world pixels per tile
+local PX <const> = TILE_SIZE * SCALE  -- screen pixels per tile on the map (2)
+-- sparse dots for a room's open space, so rooms read as lit areas against the black void
+local FILL <const> = { 0x88, 0x00, 0x22, 0x00, 0x88, 0x00, 0x22, 0x00 }
+
+local roomImages = {} -- level name -> its full map picture, made by captureRoom
+-- level name -> what the player has seen of it: { cols, rows, seen = { [tile] = true },
+-- img = the seen tiles of its picture, lastKey = the last view revealed }
+local fog = {}
+
+local function fogFor(levelName, cols, rows)
+    local f = fog[levelName]
+    if not f then
+        f = { cols = cols, rows = rows, seen = {}, img = gfx.image.new(cols * PX, rows * PX, gfx.kColorClear) }
+        fog[levelName] = f
+    end
+    return f
+end
+
+-- a room's top-left corner on screen, floored so rooms line up pixel for pixel
+local function roomScreenPos(r)
+    local x, y = toScreen(r.x, r.y)
+    return math.floor(x), math.floor(y)
+end
+
+-- Makes a room's map picture from its tile layers (GameScene:addTileLayers passes them).
+-- Open space is dotted, and a white line runs wherever open space meets a solid tile, so
+-- the map shows the room's real shape. Open room edges stay open: they're the exits.
+-- Called every time the room loads, so tiles removed by events show up on the next visit.
+function MapScreen.captureRoom(levelName, layers)
+    local cols, rows
+    local solid = {}
+    for _, entry in ipairs(layers) do
+        if entry.emptyTiles then
+            local empty = {}
+            for _, id in ipairs(entry.emptyTiles) do empty[id] = true end
+            local tm = entry.tilemap
+            cols, rows = tm:getSize()
+            for row = 0, rows - 1 do
+                for col = 0, cols - 1 do
+                    local index = tm:getTileAtPosition(col + 1, row + 1)
+                    if index and index > 0 and not empty[index] then
+                        solid[row * cols + col] = true
+                    end
+                end
+            end
+        end
+    end
+    if not cols then return end
+
+    local function isSolid(col, row)
+        if col < 0 or row < 0 or col >= cols or row >= rows then return false end
+        return solid[row * cols + col] == true
+    end
+
+    local img = gfx.image.new(cols * PX, rows * PX, gfx.kColorClear)
+    gfx.pushContext(img)
+    gfx.setPattern(FILL)
+    for row = 0, rows - 1 do
+        for col = 0, cols - 1 do
+            if not isSolid(col, row) then gfx.fillRect(col * PX, row * PX, PX, PX) end
+        end
+    end
+    gfx.setColor(gfx.kColorWhite)
+    for row = 0, rows - 1 do
+        for col = 0, cols - 1 do
+            if not isSolid(col, row) then
+                local x, y = col * PX, row * PX
+                if isSolid(col - 1, row) then gfx.fillRect(x, y, 1, PX) end
+                if isSolid(col + 1, row) then gfx.fillRect(x + PX - 1, y, 1, PX) end
+                if isSolid(col, row - 1) then gfx.fillRect(x, y, PX, 1) end
+                if isSolid(col, row + 1) then gfx.fillRect(x, y + PX - 1, PX, 1) end
+                -- inside corners, so diagonal walls don't leave holes in the outline
+                if isSolid(col - 1, row - 1) then gfx.drawPixel(x, y) end
+                if isSolid(col + 1, row - 1) then gfx.drawPixel(x + PX - 1, y) end
+                if isSolid(col - 1, row + 1) then gfx.drawPixel(x, y + PX - 1) end
+                if isSolid(col + 1, row + 1) then gfx.drawPixel(x + PX - 1, y + PX - 1) end
+            end
+        end
+    end
+    gfx.popContext()
+    roomImages[levelName] = img
+
+    -- redo the seen part from the new picture (tiles may have changed since it was made)
+    local f = fogFor(levelName, cols, rows)
+    f.lastKey = nil
+    f.img:clear(gfx.kColorClear)
+    gfx.pushContext(f.img)
+    for tile in pairs(f.seen) do
+        local col, row = tile % cols, tile // cols
+        img:draw(col * PX, row * PX, gfx.kImageUnflipped,
+            pd.geometry.rect.new(col * PX, row * PX, PX, PX))
+    end
+    gfx.popContext()
+end
+
+-- Called by main.lua every frame with the camera's view (world pixels): the tiles of the
+-- current room that are on screen become part of the map. A one-screen room is seen whole
+-- as soon as you enter; bigger rooms fill in as you move through them.
+function MapScreen.reveal(levelName, viewX, viewY, viewW, viewH)
+    local full = roomImages[levelName]
+    local f = fog[levelName]
+    local r = ldtk.get_rect(levelName)
+    if not (full and f and r) then return end
+
+    local c0 = math.max(0, math.floor((viewX - r.x) / TILE_SIZE))
+    local r0 = math.max(0, math.floor((viewY - r.y) / TILE_SIZE))
+    local c1 = math.min(f.cols - 1, math.floor((viewX + viewW - 1 - r.x) / TILE_SIZE))
+    local r1 = math.min(f.rows - 1, math.floor((viewY + viewH - 1 - r.y) / TILE_SIZE))
+    if c0 > c1 or r0 > r1 then return end
+
+    local key = c0 .. "," .. r0 .. "," .. c1 .. "," .. r1
+    if f.lastKey == key then return end -- the view hasn't moved a whole tile
+    f.lastKey = key
+
+    local anyNew = false
+    for row = r0, r1 do
+        for col = c0, c1 do
+            local tile = row * f.cols + col
+            if not f.seen[tile] then
+                f.seen[tile] = true
+                anyNew = true
+            end
+        end
+    end
+    if not anyNew then return end
+
+    local x, y = c0 * PX, r0 * PX
+    gfx.pushContext(f.img)
+    full:draw(x, y, gfx.kImageUnflipped,
+        pd.geometry.rect.new(x, y, (c1 - c0 + 1) * PX, (r1 - r0 + 1) * PX))
+    gfx.popContext()
+end
+
 function MapScreen.draw()
     local scene = MapScreen.scene
     if not scene then return end
@@ -82,16 +216,12 @@ function MapScreen.draw()
     gfx.setColor(gfx.kColorBlack)
     gfx.fillRect(0, 0, SCREEN_W, SCREEN_H)
 
-    -- visited rooms: white blocks with a 1px black gap, so neighbouring rooms stay distinct
-    -- (corners rounded to whole pixels so every gap is exactly 1px)
-    gfx.setColor(gfx.kColorWhite)
     for name in pairs(scene.visitedLevels) do
         local r = ldtk.get_rect(name)
         if r then
-            local x0, y0 = toScreen(r.x, r.y)
-            local x1, y1 = toScreen(r.x + r.width, r.y + r.height)
-            x0, y0, x1, y1 = math.floor(x0), math.floor(y0), math.floor(x1), math.floor(y1)
-            gfx.fillRect(x0, y0, x1 - x0 - 1, y1 - y0 - 1)
+            local x, y = roomScreenPos(r)
+            local f = fog[name]
+            if f then f.img:draw(x, y) end -- only what the player has seen
         end
     end
 

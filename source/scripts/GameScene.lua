@@ -225,6 +225,7 @@ function GameScene:addTileLayers(level_name, offsetX, offsetY)
             end
         end
     end
+    MapScreen.captureRoom(level_name, layers) -- its shape on the map screen
 end
 
 -- One Ladder per vertical run of ladder tiles, so a tall ladder is a single climbable column

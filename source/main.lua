@@ -172,6 +172,7 @@ function playdate.update()
    -- the camera must set the draw offset before sprites are drawn
    GameScene.camera:checkLevelExit(player)
    GameScene.camera:update()
+   MapScreen.reveal(GameScene.level_name, GameScene.camera.x, GameScene.camera.y, 400, 240)
    gfx.sprite.update()
    GameScene:update()
    Events.update() -- runs the current scripted event, if any, one frame
