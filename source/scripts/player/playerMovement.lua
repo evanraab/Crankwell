@@ -1,7 +1,7 @@
 local pd <const> = playdate
 local gfx <const> = playdate.graphics
 
-local MAX_RUN_SPEED = 3
+local MAX_RUN_SPEED = 4.5
 local RUN_ACCEL = 0.25   -- per frame; ~17 frames to reach MAX_RUN_SPEED from standstill
 local RUN_DECEL = 0.4    -- per frame; used when no input or reversing
 local RUN_REDUCE = 0.32   -- decel when above max speed with input in the same direction
