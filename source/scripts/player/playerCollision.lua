@@ -195,7 +195,11 @@ function PlayerCollision:moveAndCollide()
                 self:prepareSurfaceBounce()
                 self:bouncePlayer(profile)
                 bouncedOff = true
+            else
+                other:onStoodOn(player)
             end
+        elseif other:isa(SpringObject) and collision.normal.y == -1 then
+            other:onStoodOn(player)
         elseif other:getTag() == TAGS.Hazzard then
             if other.instantKill then
                 killed = true
