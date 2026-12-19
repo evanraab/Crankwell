@@ -26086,25 +26086,6 @@
 					"entityInstances": [
 						{
 							"__identifier": "FlutterOrb",
-							"__grid": [14,6],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#5FCDE4",
-							"iid": "a8955c90-e4f0-11f1-9411-99cd271fc778",
-							"width": 20,
-							"height": 20,
-							"defUid": 334,
-							"px": [280,120],
-							"fieldInstances": [
-								{ "__identifier": "extraLift", "__type": "Int", "__value": 32, "__tile": null, "defUid": 335, "realEditorValues": [] },
-								{ "__identifier": "respawnFrames", "__type": "Int", "__value": 120, "__tile": null, "defUid": 336, "realEditorValues": [] }
-							],
-							"__worldX": -420,
-							"__worldY": -1920
-						},
-						{
-							"__identifier": "FlutterOrb",
 							"__grid": [5,6],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -26156,6 +26137,25 @@
 							"fieldInstances": [],
 							"__worldX": -500,
 							"__worldY": -1840
+						},
+						{
+							"__identifier": "FlutterOrb",
+							"__grid": [12,6],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5FCDE4",
+							"iid": "79695120-e4f0-11f1-a9f2-a796c4e9afee",
+							"width": 20,
+							"height": 20,
+							"defUid": 334,
+							"px": [240,120],
+							"fieldInstances": [
+								{ "__identifier": "extraLift", "__type": "Int", "__value": 32, "__tile": null, "defUid": 335, "realEditorValues": [] },
+								{ "__identifier": "respawnFrames", "__type": "Int", "__value": 120, "__tile": null, "defUid": 336, "realEditorValues": [] }
+							],
+							"__worldX": -460,
+							"__worldY": -1920
 						}
 					]
 				},
