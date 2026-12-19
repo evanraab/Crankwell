@@ -80,6 +80,7 @@ local entitySpawners <const> = {
     CrumblingPlatform = function(x, y, e) CrumblingPlatform(x, y, e) end,
     BouncePlatform = function(x, y, e) BouncePlatform(x, y, e) end,
     SpringObject = function(x, y, e) SpringObject(x, y, e) end,
+    FlutterOrb = function(x, y, e) FlutterOrb(x, y, e) end,
     ProjectileShooter = function(x, y, e) ProjectileShooter(x, y, e) end,
     FireTrap = function(x, y, e) FireTrap(x, y, e) end,
     RetractingSpike = function(x, y, e) RetractingSpike(x, y, e) end,

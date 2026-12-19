@@ -178,6 +178,30 @@ function PlayerFlutter:handleConsumeJump()
         self.flutterSequenceDone = false
 end
 
+-- Called by a FlutterOrb the player touches. During a flutter it adds `extraLift` pixels of
+-- rise (and the fuel to spend on them); after a flutter, still airborne, it clears the
+-- cooldown so the next flutter can start right away. Returns whether it did anything, so
+-- the orb is only used up when it helped.
+function PlayerFlutter:extendFlutter(extraLift)
+    local player = self.player
+    if player.grounded or player.slam.slamPhase then
+        return false
+    end
+
+    if self.flutterActive then
+        self.flutterLiftRemaining += extraLift
+        self.flutterFuel += math.ceil(extraLift / math.abs(FLUTTER_LIFT_SPEED))
+        return true
+    end
+
+    if self.flutterSequenceDone then
+        self.flutterCooldown = 0
+        return true
+    end
+
+    return false
+end
+
 function PlayerFlutter:updateFlutterFuel()
      if self.flutterFuel < 0 then
         self.flutterFuel = 0

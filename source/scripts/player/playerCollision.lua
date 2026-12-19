@@ -180,6 +180,8 @@ function PlayerCollision:moveAndCollide()
                 hitEnemies[other] = true
                 self:handleEnemyCollision(other, collision)
             end
+        elseif other:isa(FlutterOrb) then
+            other:touch(player)
         elseif other:isa(KeyDoor) then
             other:tryUnlock(player)
         elseif other:isa(PushBlock) and collision.normal.x ~= 0 and wasGrounded then
