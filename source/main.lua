@@ -149,7 +149,7 @@ function HitStop.start(frames)
    HitStop.frames = math.max(HitStop.frames, frames)
 end
 
--- Menu button: the left half of the pause screen shows the Haypile total
+-- Menu button: the left half of the pause screen shows Player Status (hearts, Haypile)
 function playdate.gameWillPause()
    PauseScreen.show(player)
 end
