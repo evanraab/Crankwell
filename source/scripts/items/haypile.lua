@@ -7,7 +7,7 @@
 
 local TIERS <const> = {
     -- bottomPadding: transparent/empty rows under the drawing, so it rests on the ground
-    Haypile = { value = 1, image = "images/haypile/flower", bottomPadding = 2 },
+    Haypile = { value = 5, image = "images/haypile/flower", bottomPadding = 1 },
     Haypile50 = { value = 50, image = "images/haypile/haypile-50", bottomPadding = 0 }, -- placeholder art
 }
 
