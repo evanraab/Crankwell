@@ -20,7 +20,7 @@
 local pd <const> = playdate
 local gfx <const> = playdate.graphics
 
-local ROLL_FRAME <const> = 18            -- sprite sheet frame used for the ball (the last one)
+local ROLL_FRAME <const> = 22            -- sprite sheet frame used for the ball (the last one)
 local ROLL_ANGLE_STEPS <const> = 16      -- pre-rotated images (22.5 degrees apart)
 
 -- crank

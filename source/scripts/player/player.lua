@@ -85,6 +85,9 @@ function CrankChangeThisFrame()
    return crankChangeThisFrame
 end
 
+-- idle frame-1 hold before each blink, in steps of 4 ticks (30 * 4 = 120 ticks, ~4s at 30fps)
+local IDLE_BLINK_HOLD_STEPS <const> = 30
+
 function Player:init(x, y, gameManager)
     self.gameManager = gameManager
     self.inventory = Inventory()
@@ -94,15 +97,20 @@ function Player:init(x, y, gameManager)
     local playerImageTable = gfx.imagetable.new("images/Pika/player-table-32-32")
     Player.super.init(self, playerImageTable)
 
-    self:addState("idle", 1, 1)
-    self:addState("run", 2, 4, {tickStep = 4})
-    self:addState("jump", 5, 6, {tickStep = 4})
-    self:addState("fall", 6, 6)
-    self:addState("land", 7, 8, {tickStep = 2, nextAnimation = "idle"}) -- plays once, then hands off to idle
-    self:addState("flutter", 10, 13, {tickStep = 4})
-    self:addState("climb", 14, 17, {tickStep = 4})
-    self:addState("climbIdle", 14, 14) -- on a ladder but not moving: hold climb's first frame
-    self:addState("roll", 18, 18) -- roll ball; PlayerRoll draws this frame rotated
+    -- idle: hold frame 1, then blink (frames 2-5) once the player has stood still long enough.
+    -- changeState("idle") restarts at the hold, so the blink only comes after a full wait.
+    local idleFrames = {}
+    for i = 1, IDLE_BLINK_HOLD_STEPS do idleFrames[i] = 1 end
+    for f = 2, 5 do idleFrames[#idleFrames + 1] = f end
+    self:addState("idle", 1, 5, {tickStep = 4, frames = idleFrames})
+    self:addState("run", 6, 8, {tickStep = 4})
+    self:addState("jump", 9, 10, {tickStep = 4})
+    self:addState("fall", 10, 10)
+    self:addState("land", 11, 12, {tickStep = 2, nextAnimation = "idle"}) -- plays once, then hands off to idle
+    self:addState("flutter", 14, 17, {tickStep = 4})
+    self:addState("climb", 18, 21, {tickStep = 4})
+    self:addState("climbIdle", 18, 18) -- on a ladder but not moving: hold climb's first frame
+    self:addState("roll", 22, 22) -- roll ball; PlayerRoll draws this frame rotated
     self:playAnimation()
 
     -- sprite stuff
