@@ -23,6 +23,7 @@ import "scripts/libraries/AnimatedSprite"
 import "scripts/effects/deathParticles" -- before enemies: they reference its styles at load time
 import "scripts/effects/dustParticles"
 import "scripts/effects/snow"
+import "scripts/effects/floatingText"
 import "scripts/environment/slopes"
 import "scripts/player/playerCollision"
 import "scripts/player/playerHealth"
@@ -71,6 +72,7 @@ import "scripts/inventory/collectible"
 import "scripts/player/ability"
 import "scripts/inventory/key"
 import "scripts/items/heart" -- after collectible: it extends Collectible
+import "scripts/items/haypile" -- after collectible: it extends Collectible
 import "scripts/items/drops"
 import "scripts/ui/promptBubble" -- before chest and sign: they use its "A" bubble image
 import "scripts/chests/chest"
@@ -92,6 +94,7 @@ import "scripts/events/eventScripts"
 import "scripts/npcs/npc" -- after promptBubble: uses its "A" bubble image
 import "scripts/ui/mapScreen"
 import "scripts/ui/healthHud"
+import "scripts/ui/pauseScreen"
 
 local GameScene = import "scripts/GameScene"
 GameScene:init()
@@ -144,6 +147,11 @@ HitStop = { frames = 0 }
 
 function HitStop.start(frames)
    HitStop.frames = math.max(HitStop.frames, frames)
+end
+
+-- Menu button: the left half of the pause screen shows Player Status (hearts, Haypile)
+function playdate.gameWillPause()
+   PauseScreen.show(player)
 end
 
 -- MAIN LOOP

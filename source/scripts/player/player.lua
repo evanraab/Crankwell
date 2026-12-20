@@ -88,6 +88,7 @@ end
 function Player:init(x, y, gameManager)
     self.gameManager = gameManager
     self.inventory = Inventory()
+    self.haypile = 0 -- currency total (see scripts/items/haypile.lua), shown on the pause screen
 
     -- state machine
     local playerImageTable = gfx.imagetable.new("images/Pika/player-table-32-32")
@@ -652,6 +653,12 @@ end
 -- refill = true also tops up every other heart. Returns how many were added.
 function Player:addMaxHealth(amount, refill)
     return self.health:increaseMax(amount, refill)
+end
+
+-- Adds Haypile currency and pops a "+amount" above the player.
+function Player:addHaypile(amount)
+    self.haypile += amount
+    FloatingAmount.show(self, amount)
 end
 
 function Player:die()
