@@ -66,6 +66,7 @@ import "scripts/environment/doors/switchDoor"
 import "scripts/environment/doors/warpDoor"
 import "scripts/environment/doors/switch"
 import "scripts/environment/doors/slamSwitch"
+import "scripts/environment/rollGate"
 
 import "scripts/inventory/inventory"
 import "scripts/inventory/collectible"

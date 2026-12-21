@@ -221,6 +221,10 @@ function PlayerCollision:moveAndCollide()
             if self.player.slam:isPowerSlamming() then
                 other:breakBlock() 
             end
+        elseif other.getTag() == TAGS.RollGate then
+            if self.player.playerRoll.isRolling() then
+                other:allowPlayerThrough()
+            end
         end
     end
 

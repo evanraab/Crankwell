@@ -25,6 +25,7 @@ TAGS = {
     Platform = 7,
     Interactable = 8,
     JumpThrough = 9,
+    RollGate = 10,
 }
 
 Z_INDEXES = {
