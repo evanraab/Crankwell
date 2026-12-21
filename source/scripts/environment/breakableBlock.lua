@@ -10,8 +10,6 @@ local blockImage <const> = gfx.image.new("images/terrain/breakable-tile-upscaled
 BreakableBlock = {}
 class('BreakableBlock').extends(gfx.sprite)
 
-
-
 function BreakableBlock:init(x, y)
     BreakableBlock.super.init(self)
 
