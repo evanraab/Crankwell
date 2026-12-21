@@ -42,6 +42,12 @@ function PlayerCollision:getResponse(other)
         return gfx.sprite.kCollisionTypeOverlap
     end
 
+    -- Roll gates are solid unless the player is curled up in the ball
+    -- (rolling needs the roll ability, so that doesn't need checking here).
+    if tag == TAGS.RollGate and self.player.roll:isRolling() then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
+
     if self:isSlopeStep(other) then
         return gfx.sprite.kCollisionTypeOverlap
     end
@@ -221,8 +227,9 @@ function PlayerCollision:moveAndCollide()
             if self.player.slam:isPowerSlamming() then
                 other:breakBlock() 
             end
-        elseif other.getTag() == TAGS.RollGate then
-            if self.player.playerRoll.isRolling() then
+        elseif other:getTag() == TAGS.RollGate then
+            -- passing through is decided in getResponse; this is for the gate's own effects
+            if self.player.roll:isRolling() then
                 other:allowPlayerThrough()
             end
         end

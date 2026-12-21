@@ -75,6 +75,7 @@ local entitySpawners <const> = {
     BigHelmet = function(x, y, e) BigHelmet(x, y, e) end,
     Checkpoint = function(x, y, e) Checkpoint(x, y, e) end,
     Breakable = function(x, y, e) BreakableBlock(x, y, e) end,
+    RollGate = function(x, y, e, rect) RollGate(x, y, e, rect) end,
     MovingPlatform = function(x, y, e) MovingPlatform(x, y, e) end,
     TriggeredPlatform = function(x, y, e) TriggeredPlatform(x, y, e) end,
     TimedPlatform = function(x, y, e) TimedPlatform(x, y, e) end,
@@ -542,7 +543,7 @@ function GameScene:resetBosses(level_name)
         local spawn = entitySpawners[entity.name]
         if toReset[entity.iid] and spawn then
             local before = snapshotSprites()
-            spawn(rect.x + entity.position.x, rect.y + entity.position.y, entity)
+            spawn(rect.x + entity.position.x, rect.y + entity.position.y, entity, rect)
             for _, s in ipairs(spritesCreatedSince(before)) do
                 s:setUpdatesEnabled(isRunning)
                 kept[#kept + 1] = s
@@ -625,7 +626,7 @@ function GameScene:spawnEntities(level_name, rect, enemies)
                 self.levelStarts[level_name] = { x = x, y = y }
             else
                 local spawn = entitySpawners[entity.name]
-                if spawn then spawn(x, y, entity) end
+                if spawn then spawn(x, y, entity, rect) end
             end
         end
     end
