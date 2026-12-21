@@ -146,6 +146,10 @@ function PlayerRoll:init(player)
     self.idleFrames = 0     -- frames in a row without cranking
     self.crankDir = 0       -- 1 clockwise, -1 counter-clockwise, 0 not cranking
     self.crankGrace = 0
+    -- out of a tunnel facing against the crank: the crank direction (1/-1) that pushes the
+    -- ball the way it came out. The crank stays mirrored like this until the ball comes to
+    -- a stop (or uncurls or leaves the ground). nil otherwise.
+    self.crankMirror = nil
     self.restartBlocked = false -- after a Down brake, until the crank stops turning
     self.inAir = false      -- jumped as the ball; lands still rolling
     self.stillFrames = 0    -- frames in a row the crank has been still during a ball jump
@@ -221,16 +225,30 @@ function PlayerRoll:drawBall(player)
     player:setImage(rollImages[flip][step])
 end
 
--- Coming out of a tunnel: a ball rolling along the ground, whatever it was doing going in
--- (the crank doesn't need winding up again)
-function PlayerRoll:emergeFromTunnel(player)
+-- Coming out of a tunnel: a rolling ball, whatever it was doing going in (the crank
+-- doesn't need winding up again). `airborne`: out of an up- or down-facing tunnel, so the
+-- ball is in the air (still curled up, like after a ball jump) instead of on the floor.
+-- `entryDir`: 1 or -1, the way the ball was rolling when it went in.
+function PlayerRoll:emergeFromTunnel(player, airborne, entryDir)
     self.phase = "rolling"
     self.inAir = false
     self.jumpCut = false
     self.blockedFrames = 0
     self.idleFrames = 0
-    player.grounded = true
-    player.touchingGround = true
+    player.grounded = not airborne
+    player.touchingGround = not airborne
+    -- the crank was driving the ball into the entrance (clockwise for rightwards); if the
+    -- exit sends it back the other way, mirror the crank so the same cranking keeps it
+    -- going out instead of rolling it straight back in
+    local outDir = sign(player.xVelocity)
+    self.crankMirror = nil
+    if not airborne and entryDir and outDir ~= 0 and outDir ~= entryDir then
+        self.crankMirror = entryDir
+    end
+    if airborne then
+        player.coyoteTimer = 0
+        self:startAirborne(player, false)
+    end
     self:drawBall(player)
 end
 
@@ -240,6 +258,7 @@ function PlayerRoll:cancel()
     if not self.phase then return end
     self.phase = nil
     self.inAir = false
+    self.crankMirror = nil
     self:exitBallSprite(self.player)
 end
 
@@ -364,6 +383,8 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     local crank = CrankChangeThisFrame()
     local crankDir = self:sampleCrankDir(crank)
     local cranking = crankDir ~= 0
+    -- the way the crank pushes the ball: clockwise right, unless mirrored after a tunnel
+    local pushDir = self.crankMirror and -crankDir or crankDir
     if cranking then
         self.idleFrames = 0
     else
@@ -432,9 +453,15 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         end
     elseif not self.inAir then
         -- clockwise (+) pushes right, counter-clockwise (-) pushes left
-        self:updateRollingSpeed(player, crank, crankDir, self:slopeRiseDir(player))
+        self:updateRollingSpeed(player, crank, pushDir, self:slopeRiseDir(player))
+        if player.xVelocity == 0 then
+            self.crankMirror = nil -- stopped: back to clockwise = right
+        end
     end
     -- in the air the ball keeps its speed: the crank doesn't change it
+    if self.inAir then
+        self.crankMirror = nil -- so after landing, clockwise is right again
+    end
 
     -- face the way the ball is going (while winding up, the way it's about to go)
     local dir = sign(player.xVelocity)

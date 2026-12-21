@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 347,
+	"nextUid": 349,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2390,6 +2390,43 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"defaultOverride": { "id": "V_Float", "params": [0.5] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "facing",
+					"doc": "Way the mouth opens, which is the way the ball comes out. Leave empty to face away from the wall beside it.",
+					"__type": "LocalEnum.TunnelFacing",
+					"uid": 348,
+					"type": "F_Enum(347)",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "ValueOnly",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6239,6 +6276,12 @@
 			{ "id": "None", "tileRect": null, "color": 12470831 },
 			{ "id": "Light", "tileRect": null, "color": 14120515 },
 			{ "id": "Medium", "tileRect": null, "color": 15389866 }
+		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
+		{ "identifier": "TunnelFacing", "uid": 347, "values": [
+			{ "id": "Left", "tileRect": null, "color": 14984818 },
+			{ "id": "Right", "tileRect": null, "color": 7552569 },
+			{ "id": "Up", "tileRect": null, "color": 12470831 },
+			{ "id": "Down", "tileRect": null, "color": 15389866 }
 		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] }
 	], "externalEnums": [], "levelFields": [
 		{
@@ -25615,20 +25658,58 @@
 							"__worldY": -1180
 						},
 						{
-							"__identifier": "RollGate",
+							"__identifier": "Tunnel",
 							"__grid": [19,10],
 							"__pivot": [0,0],
-							"__tags": ["RollGate"],
+							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#EAD4AA",
-							"iid": "baf1ba40-e4f0-11f1-94a4-f3ab2f340547",
+							"__smartColor": "#5A6988",
+							"iid": "9069ed40-e4f0-11f1-8fd7-77d7daf4a294",
 							"width": 20,
 							"height": 20,
-							"defUid": 341,
+							"defUid": 344,
 							"px": [380,200],
-							"fieldInstances": [],
+							"fieldInstances": [
+								{ "__identifier": "target", "__type": "EntityRef", "__value": {
+									"entityIid": "b27a0500-e4f0-11f1-8fd7-338ee1db3683",
+									"layerIid": "e6dfe685-e4f0-11f1-94a4-61a3dcaa8fa8",
+									"levelIid": "e6dfe680-e4f0-11f1-94a4-a7018c27d388",
+									"worldIid": "f591a1f1-6fc0-11f1-96f2-7fd0865dc523"
+								}, "__tile": null, "defUid": 345, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["b27a0500-e4f0-11f1-8fd7-338ee1db3683"]
+								}] },
+								{ "__identifier": "delay", "__type": "Float", "__value": 0.5, "__tile": null, "defUid": 346, "realEditorValues": [] },
+								{ "__identifier": "facing", "__type": "LocalEnum.TunnelFacing", "__value": "Left", "__tile": null, "defUid": 348, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Left"]
+								}] }
+							],
 							"__worldX": 500,
 							"__worldY": -1180
+						},
+						{
+							"__identifier": "Tunnel",
+							"__grid": [18,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5A6988",
+							"iid": "b27a0500-e4f0-11f1-8fd7-338ee1db3683",
+							"width": 20,
+							"height": 20,
+							"defUid": 344,
+							"px": [360,80],
+							"fieldInstances": [
+								{ "__identifier": "target", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 345, "realEditorValues": [] },
+								{ "__identifier": "delay", "__type": "Float", "__value": 0.5, "__tile": null, "defUid": 346, "realEditorValues": [] },
+								{ "__identifier": "facing", "__type": "LocalEnum.TunnelFacing", "__value": "Left", "__tile": null, "defUid": 348, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Left"]
+								}] }
+							],
+							"__worldX": 480,
+							"__worldY": -1300
 						}
 					]
 				},

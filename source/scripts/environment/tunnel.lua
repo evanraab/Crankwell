@@ -4,7 +4,7 @@ local ldtk <const> = LDtk
 
 -- TUNNEL: a 20x20 burrow mouth the roll ball can go into. Roll into one and the ball
 -- vanishes, travels unseen for a moment (the camera glides along with it), and pops
--- out of the tunnel it's linked to, still rolling, heading away from that tunnel's wall.
+-- out of the tunnel it's linked to, still rolling, heading the way that tunnel faces.
 -- Anything that isn't a rolling ball finds it solid, like a wall.
 --
 -- LDtk fields:
@@ -13,8 +13,11 @@ local ldtk <const> = LDtk
 --           the exit, so the exit can't be rolled into.
 --   delay   Float - seconds spent inside before popping out (default 0.5). Only used
 --           when both ends are in the same room; to another room it fades like a door.
---
--- The art faces open on one side: it flips so its back is against the wall next to it.
+--   facing  Enum TunnelFacing (Left / Right / Up / Down) - the way the mouth opens, which
+--           is the way the ball comes out of it. Left/Right roll out along the floor, Up
+--           pops the ball up like a ball jump, Down drops it out of the ceiling.
+--           Leave it empty to face away from the wall beside it (left or right), or, with
+--           no wall to go by, the way the ball was rolling when it went in.
 
 local tunnelImage <const> = gfx.image.new("images/terrain/tunnel")
 assert(tunnelImage, "missing images/terrain/tunnel.png")
@@ -42,6 +45,33 @@ local function openDirAt(x, y)
     return left and 1 or -1
 end
 
+-- Unit vector out of the mouth, and the art for it (the drawn mouth opens to the left)
+local FACINGS <const> = {
+    Left  = { dx = -1, dy = 0 },
+    Right = { dx = 1,  dy = 0 },
+    Up    = { dx = 0,  dy = -1 },
+    Down  = { dx = 0,  dy = 1 },
+}
+local facingImages <const> = {
+    Left  = tunnelImage,
+    Right = gfx.image.new(TILE, TILE, gfx.kColorClear),
+    Up    = tunnelImage:rotatedImage(90),   -- clockwise: the left-hand mouth turns to the top
+    Down  = tunnelImage:rotatedImage(270),
+}
+do -- Right: a mirrored copy, so every facing is just an image
+    gfx.pushContext(facingImages.Right)
+    tunnelImage:draw(0, 0, gfx.kImageFlippedX)
+    gfx.popContext()
+end
+
+-- The facing set in LDtk, else the one the walls beside the tile give (nil if they can't tell)
+local function facingFor(fields, x, y)
+    if fields and FACINGS[fields.facing] then return fields.facing end
+    local dir = openDirAt(x, y)
+    if dir == 1 then return "Right" elseif dir == -1 then return "Left" end
+    return nil
+end
+
 local function smoothstep(t)
     return t * t * (3 - 2 * t)
 end
@@ -56,13 +86,15 @@ function Tunnel:init(x, y, entity)
     self.iid = entity.iid
     self.target = entity.fields.target -- { entityIid, levelIid, ... } or nil
     self.delay = entity.fields.delay or DEFAULT_DELAY
+    self.tileX, self.tileY = x, y
+    self.facing = facingFor(entity.fields, x, y) -- nil: no wall to go by
 
-    -- the art opens to the left; flip it when the wall is on the left instead
-    local dir = openDirAt(x, y)
-    self:setImage(tunnelImage, dir == 1 and gfx.kImageFlippedX or gfx.kImageUnflipped)
-    self:setCenter(0, 0)
-    self:moveTo(x, y)
-    self:setCollideRect(0, 0, TILE, TILE)
+    -- centred on the tile, so a rotated image that comes out a pixel bigger still lines up
+    local image = facingImages[self.facing or "Left"]
+    local w, h = image:getSize()
+    self:setImage(image)
+    self:moveTo(x + TILE / 2, y + TILE / 2)
+    self:setCollideRect((w - TILE) / 2, (h - TILE) / 2, TILE, TILE)
     self:setTag(TAGS.Tunnel)
     self:add()
 end
@@ -72,23 +104,34 @@ function Tunnel:canEnter()
     return self.target ~= nil
 end
 
+-- Is the ball heading into the mouth (towards the tunnel's back), not out of it?
+function Tunnel:isHeadingIn(player)
+    local f = FACINGS[self.facing]
+    if not f then return true end -- no facing to go by: any way in
+    if f.dx ~= 0 then return player.xVelocity * f.dx < 0 end
+    if f.dy < 0 then return player.yVelocity >= 0 end -- a floor hole: rolled or dropped onto
+    return player.yVelocity < 0 -- a ceiling hole: jumped up into
+end
+
 -- Called by PlayerCollision every frame a rolling ball overlaps the tunnel. The ball goes
--- in once its middle is inside the mouth, so it visibly rolls into the hole first.
+-- in once its middle is inside the mouth, so it visibly rolls into the hole first, and
+-- only while heading in, so one it has just come out of can't swallow it straight back.
 function Tunnel:touchedBy(player)
     if not self:canEnter() or player.inTunnel or player.tunnelExit == self then return end
-    local x = self:getBounds()
+    if not self:isHeadingIn(player) then return end
+    local x = self.tileX
     if player.x < x or player.x > x + TILE then return end
     Tunnel.travel(player, self)
 end
 
--- The world rect { x, y } of the tunnel entity `ref` points to, and its level's name
+-- The world position of the tunnel entity `ref` points to, its level's name and its fields
 local function findTarget(ref)
     local level_name = ldtk.get_level_name(ref.levelIid)
     assert(level_name, "tunnel target is in an unknown level")
     local rect = ldtk.get_rect(level_name)
     for _, entity in ipairs(ldtk.get_entities(level_name) or {}) do
         if entity.iid == ref.entityIid then
-            return rect.x + entity.position.x, rect.y + entity.position.y, level_name
+            return rect.x + entity.position.x, rect.y + entity.position.y, level_name, entity.fields
         end
     end
     error("tunnel target entity " .. tostring(ref.entityIid) .. " not found in " .. level_name)
@@ -105,15 +148,16 @@ end
 -- Takes the ball in at `entrance` and sends it to the entrance's target.
 function Tunnel.travel(player, entrance)
     local scene = player.gameManager
-    local toX, toY, toLevel = findTarget(entrance.target)
+    local toX, toY, toLevel, toFields = findTarget(entrance.target)
     local trip = {
         fromX = player.x, fromY = player.y,
         toX = toX + TILE / 2, toY = toY + BALL_Y_IN_TILE,
         tileX = toX, tileY = toY,
         level = toLevel,
         exitIid = entrance.target.entityIid,
+        exitFields = toFields,
         speed = math.max(EXIT_MIN_SPEED, math.abs(player.xVelocity)),
-        dir = (player.xVelocity < 0) and -1 or 1, -- used if the exit's wall can't tell
+        dir = (player.xVelocity < 0) and -1 or 1, -- used if the exit has no facing
         frame = 0,
     }
     player:enterTunnel(trip)
@@ -143,10 +187,11 @@ function Tunnel.updateTrip(player, trip)
     end
 end
 
--- Pops the ball out of the exit tunnel, rolling away from its wall
+-- Pops the ball out of the exit tunnel, the way it faces
 function Tunnel.emerge(player, trip)
-    local dir = openDirAt(trip.tileX, trip.tileY) or trip.dir
     local exit = findTunnelSprite(player.gameManager, trip.level, trip.exitIid)
+    local facing = (exit and exit.facing) or facingFor(trip.exitFields, trip.tileX, trip.tileY)
+    local f = FACINGS[facing] or { dx = trip.dir, dy = 0 }
     player:moveTo(trip.toX, trip.toY)
-    player:exitTunnel(exit, dir * trip.speed)
+    player:exitTunnel(exit, f.dx * trip.speed, f.dy, trip.dir)
 end

@@ -802,14 +802,20 @@ function Player:enterTunnel(trip)
     self:setCollisionsEnabled(false)
 end
 
--- Out of the `exit` tunnel sprite (nil if its room isn't loaded), rolling at `xVelocity`
-function Player:exitTunnel(exit, xVelocity)
+-- Out of the `exit` tunnel sprite (nil if its room isn't loaded), rolling at `xVelocity`.
+-- `dy` is the way the mouth faces up or down: -1 pops the ball up as high as a jump,
+-- 1 drops it out of a ceiling, 0 rolls it out along the floor. `entryDir`: 1 or -1, the
+-- way the ball was rolling when it went in.
+function Player:exitTunnel(exit, xVelocity, dy, entryDir)
+    dy = dy or 0
     self.inTunnel = nil
     self.tunnelExit = exit
     self.xVelocity = xVelocity
-    self.yVelocity = 0
-    self.globalFlip = (xVelocity < 0) and 1 or 0
-    self.roll:emergeFromTunnel(self)
+    self.yVelocity = (dy < 0) and self.jumpVelocity or 0
+    if xVelocity ~= 0 then
+        self.globalFlip = (xVelocity < 0) and 1 or 0
+    end
+    self.roll:emergeFromTunnel(self, dy ~= 0, entryDir)
     self:setVisible(true)
     self:setCollisionsEnabled(true)
     self:kickUpDust(DustParticles.JUMP)
