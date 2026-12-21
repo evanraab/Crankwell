@@ -221,6 +221,19 @@ function PlayerRoll:drawBall(player)
     player:setImage(rollImages[flip][step])
 end
 
+-- Coming out of a tunnel: a ball rolling along the ground, whatever it was doing going in
+-- (the crank doesn't need winding up again)
+function PlayerRoll:emergeFromTunnel(player)
+    self.phase = "rolling"
+    self.inAir = false
+    self.jumpCut = false
+    self.blockedFrames = 0
+    self.idleFrames = 0
+    player.grounded = true
+    player.touchingGround = true
+    self:drawBall(player)
+end
+
 -- Ends the roll without picking a new state: callers set the state they want.
 -- Safe to call when not rolling.
 function PlayerRoll:cancel()
@@ -451,6 +464,7 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     local xBefore = player.x
     player.collision:moveAndCollide()
     if player.dead or not self.phase then return true end -- hit a hazard
+    if player.inTunnel then return true end -- rolled into a tunnel: it moves us from here
     player:onLanding(wasGrounded, prevVy)
 
     -- a real wall: touching it and getting nowhere for a few frames. Until then the ball

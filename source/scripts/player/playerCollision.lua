@@ -48,6 +48,13 @@ function PlayerCollision:getResponse(other)
         return gfx.sprite.kCollisionTypeOverlap
     end
 
+    -- Tunnels let a rolling ball in (or out of the one it just came out of); otherwise
+    -- they're solid. An exit-only tunnel can't be rolled into.
+    if tag == TAGS.Tunnel and self.player.roll:isRolling()
+    and (other:canEnter() or self.player.tunnelExit == other) then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
+
     if self:isSlopeStep(other) then
         return gfx.sprite.kCollisionTypeOverlap
     end
@@ -230,6 +237,10 @@ function PlayerCollision:moveAndCollide()
         elseif other:getTag() == TAGS.RollGate then
             -- passing through is decided in getResponse; this just rustles the branches
             other:touchedBy(player, player.roll:isRolling())
+        elseif other:getTag() == TAGS.Tunnel then
+            if collision.type == gfx.sprite.kCollisionTypeOverlap then
+                other:touchedBy(player)
+            end
         end
     end
 

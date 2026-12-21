@@ -26,6 +26,7 @@ TAGS = {
     Interactable = 8,
     JumpThrough = 9,
     RollGate = 10,
+    Tunnel = 11,
 }
 
 Z_INDEXES = {
@@ -76,6 +77,7 @@ local entitySpawners <const> = {
     Checkpoint = function(x, y, e) Checkpoint(x, y, e) end,
     Breakable = function(x, y, e) BreakableBlock(x, y, e) end,
     RollGate = function(x, y, e, rect) RollGate(x, y, e, rect) end,
+    Tunnel = function(x, y, e) Tunnel(x, y, e) end,
     MovingPlatform = function(x, y, e) MovingPlatform(x, y, e) end,
     TriggeredPlatform = function(x, y, e) TriggeredPlatform(x, y, e) end,
     TimedPlatform = function(x, y, e) TimedPlatform(x, y, e) end,

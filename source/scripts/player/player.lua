@@ -163,6 +163,10 @@ function Player:init(x, y, gameManager)
     self.inDoor = false
     self.doorCooldown = 0   -- frames until the player can use a door again
 
+    -- tunnels (scripts/environment/tunnel.lua)
+    self.inTunnel = nil     -- the trip in progress while the ball is inside one
+    self.tunnelExit = nil   -- the tunnel just come out of: ignored until the ball leaves it
+
     -- coyote time
     self.coyoteTimer = 0
 
@@ -250,6 +254,13 @@ function Player:update()
     if self.dead then
         return
     end
+
+    -- inside a tunnel: hidden, gliding to the exit (before the flicker, which would show us)
+    if self.inTunnel then
+        Tunnel.updateTrip(self, self.inTunnel)
+        return
+    end
+    self:updateTunnelExit()
 
     self:updateInvulnerability()
 
@@ -580,7 +591,7 @@ end
 -- the knockback pushes away from it. Ignored while invulnerable; the last heart kills.
 -- Returns true if the hit landed.
 function Player:takeDamage(amount, source)
-    if self.dead or self.inDoor or self.controlsLocked or DEBUG_NO_DAMAGE
+    if self.dead or self.inDoor or self.inTunnel or self.controlsLocked or DEBUG_NO_DAMAGE
         or not self.health:damage(amount or 1) then
         return false
     end
@@ -779,6 +790,40 @@ function Player:updateSlamRecovery(wasGrounded, prevVy)
             self:changeToFallState()
         end
     end
+end
+
+-- The ball goes into a tunnel: hidden and out of reach until exitTunnel. It stays a
+-- rolling ball the whole way, so it comes out still rolling.
+function Player:enterTunnel(trip)
+    self.inTunnel = trip
+    self.xVelocity = 0
+    self.yVelocity = 0
+    self:setVisible(false)
+    self:setCollisionsEnabled(false)
+end
+
+-- Out of the `exit` tunnel sprite (nil if its room isn't loaded), rolling at `xVelocity`
+function Player:exitTunnel(exit, xVelocity)
+    self.inTunnel = nil
+    self.tunnelExit = exit
+    self.xVelocity = xVelocity
+    self.yVelocity = 0
+    self.globalFlip = (xVelocity < 0) and 1 or 0
+    self.roll:emergeFromTunnel(self)
+    self:setVisible(true)
+    self:setCollisionsEnabled(true)
+    self:kickUpDust(DustParticles.JUMP)
+end
+
+-- Forgets the tunnel just come out of once the ball is clear of it, so a two-way
+-- tunnel doesn't swallow the ball straight back up
+function Player:updateTunnelExit()
+    local exit = self.tunnelExit
+    if not exit then return end
+    for _, s in ipairs(self:overlappingSprites()) do
+        if s == exit then return end
+    end
+    self.tunnelExit = nil
 end
 
 function Player:endDoorEntry()
