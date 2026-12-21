@@ -228,10 +228,8 @@ function PlayerCollision:moveAndCollide()
                 other:breakBlock() 
             end
         elseif other:getTag() == TAGS.RollGate then
-            -- passing through is decided in getResponse; this is for the gate's own effects
-            if self.player.roll:isRolling() then
-                other:allowPlayerThrough()
-            end
+            -- passing through is decided in getResponse; this just rustles the branches
+            other:touchedBy(player, player.roll:isRolling())
         end
     end
 
