@@ -49,9 +49,11 @@ function PlayerCollision:getResponse(other)
     end
 
     -- Tunnels let a rolling ball in (or out of the one it just came out of); otherwise
-    -- they're solid. An exit-only tunnel can't be rolled into.
-    if tag == TAGS.Tunnel and self.player.roll:isRolling()
-    and (other:canEnter() or self.player.tunnelExit == other) then
+    -- they're solid. An exit-only tunnel can't be rolled into, and none can just after
+    -- coming out of one (player.tunnelCooldown).
+    local player = self.player
+    if tag == TAGS.Tunnel and player.roll:isRolling()
+    and ((other:canEnter() and player.tunnelCooldown == 0) or player.tunnelExit == other) then
         return gfx.sprite.kCollisionTypeOverlap
     end
 

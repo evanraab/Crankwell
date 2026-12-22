@@ -25,6 +25,7 @@ assert(tunnelImage, "missing images/terrain/tunnel.png")
 local TILE <const> = 20
 local DEFAULT_DELAY <const> = 0.5   -- seconds
 local EXIT_MIN_SPEED <const> = 3    -- px/frame the ball comes out at, at least
+local REENTRY_DELAY <const> = 0.5   -- seconds after coming out before any tunnel takes the ball
 -- player.y for a ball lying in the tile: its collide rect (6,11,19,20 of the 32x32 frame,
 -- centred) then fills the tile's height with the feet on its bottom edge
 local BALL_Y_IN_TILE <const> = 5
@@ -118,6 +119,7 @@ end
 -- only while heading in, so one it has just come out of can't swallow it straight back.
 function Tunnel:touchedBy(player)
     if not self:canEnter() or player.inTunnel or player.tunnelExit == self then return end
+    if (player.tunnelCooldown or 0) > 0 then return end
     if not self:isHeadingIn(player) then return end
     local x = self.tileX
     if player.x < x or player.x > x + TILE then return end
@@ -194,4 +196,5 @@ function Tunnel.emerge(player, trip)
     local f = FACINGS[facing] or { dx = trip.dir, dy = 0 }
     player:moveTo(trip.toX, trip.toY)
     player:exitTunnel(exit, f.dx * trip.speed, f.dy, trip.dir)
+    player.tunnelCooldown = math.floor(REENTRY_DELAY * pd.display.getRefreshRate() + 0.5)
 end

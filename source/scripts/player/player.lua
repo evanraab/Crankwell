@@ -166,6 +166,7 @@ function Player:init(x, y, gameManager)
     -- tunnels (scripts/environment/tunnel.lua)
     self.inTunnel = nil     -- the trip in progress while the ball is inside one
     self.tunnelExit = nil   -- the tunnel just come out of: ignored until the ball leaves it
+    self.tunnelCooldown = 0 -- frames until a tunnel can take the ball again (set by Tunnel)
 
     -- coyote time
     self.coyoteTimer = 0
@@ -261,6 +262,9 @@ function Player:update()
         return
     end
     self:updateTunnelExit()
+    if self.tunnelCooldown > 0 then
+        self.tunnelCooldown -= 1
+    end
 
     self:updateInvulnerability()
 

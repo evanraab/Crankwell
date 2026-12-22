@@ -148,7 +148,7 @@ function PlayerRoll:init(player)
     self.crankGrace = 0
     -- out of a tunnel facing against the crank: the crank direction (1/-1) that pushes the
     -- ball the way it came out. The crank stays mirrored like this until the ball comes to
-    -- a stop (or uncurls or leaves the ground). nil otherwise.
+    -- a stop or uncurls. nil otherwise.
     self.crankMirror = nil
     self.restartBlocked = false -- after a Down brake, until the crank stops turning
     self.inAir = false      -- jumped as the ball; lands still rolling
@@ -245,10 +245,12 @@ function PlayerRoll:emergeFromTunnel(player, airborne, entryDir)
     if not airborne and entryDir and outDir ~= 0 and outDir ~= entryDir then
         self.crankMirror = entryDir
     end
-    if airborne then
-        player.coyoteTimer = 0
-        self:startAirborne(player, false)
-    end
+    -- always leaves as an airborne ball, so with no floor under the exit it flies out
+    -- still curled up instead of uncurling inside the tunnel tile (where the uncurled
+    -- player would be inside a solid and get shoved out, maybe through the wall behind).
+    -- With floor under it, it lands on the next frame and rolls on.
+    player.coyoteTimer = 0
+    self:startAirborne(player, false)
     self:drawBall(player)
 end
 
@@ -416,7 +418,7 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
                 self:cancel()
                 player.flutter:resetForJump()
                 player:changeState(player.yVelocity < 0 and "jump" or "fall")
-                return false
+                return false 
             end
         end
 
@@ -459,9 +461,6 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
         end
     end
     -- in the air the ball keeps its speed: the crank doesn't change it
-    if self.inAir then
-        self.crankMirror = nil -- so after landing, clockwise is right again
-    end
 
     -- face the way the ball is going (while winding up, the way it's about to go)
     local dir = sign(player.xVelocity)
