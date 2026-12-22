@@ -148,7 +148,7 @@ function PlayerRoll:init(player)
     self.crankGrace = 0
     -- out of a tunnel facing against the crank: the crank direction (1/-1) that pushes the
     -- ball the way it came out. The crank stays mirrored like this until the ball comes to
-    -- a stop or uncurls. nil otherwise.
+    -- a stop with the crank still, or uncurls. nil otherwise.
     self.crankMirror = nil
     self.restartBlocked = false -- after a Down brake, until the crank stops turning
     self.inAir = false      -- jumped as the ball; lands still rolling
@@ -456,8 +456,11 @@ function PlayerRoll:update(player, wasGrounded, prevVy)
     elseif not self.inAir then
         -- clockwise (+) pushes right, counter-clockwise (-) pushes left
         self:updateRollingSpeed(player, crank, pushDir, self:slopeRiseDir(player))
-        if player.xVelocity == 0 then
-            self.crankMirror = nil -- stopped: back to clockwise = right
+        if player.xVelocity == 0 and crankDir == 0 then
+            -- stopped and not cranking: back to clockwise = right. (Cranking the other way
+            -- also passes through 0 as it brakes and turns the ball round; that keeps the
+            -- mirror, so reversing the crank reverses the ball.)
+            self.crankMirror = nil
         end
     end
     -- in the air the ball keeps its speed: the crank doesn't change it
