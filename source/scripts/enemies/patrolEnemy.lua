@@ -55,17 +55,49 @@ function PatrolEnemy:isGroundAhead()
 end
 
 
+-- Returns true if a hazard (spikes, etc.) sits just ahead at foot level.
+-- Probes a few pixels past the leading edge so the enemy turns before it presses into the hitbox.
+local HAZARD_LOOKAHEAD <const> = 4
+function PatrolEnemy:isHazardAhead()
+    local x, y = self:getPosition()
+    local cx, cy, cw, ch = self:getCollideRect():unpack()
+    local left, right, bottom = x + cx, x + cx + cw, y + cy + ch
+    local probeX = (self.xVelocity > 0) and (right + HAZARD_LOOKAHEAD) or (left - HAZARD_LOOKAHEAD)
+    local probeY = bottom - 4
+
+    local sprites = gfx.sprite.querySpritesAtPoint(probeX, probeY)
+    for i = 1, #sprites do
+        local other = sprites[i]
+        if other:getTag() == TAGS.Hazzard then
+            -- sprite bounds can be bigger than the hitbox; test the real hitbox
+            local bounds = other:getCollideBounds()
+            local bx, by, bw, bh
+            if bounds then bx, by, bw, bh = bounds:unpack() end
+            if bw and probeX >= bx and probeX <= bx + bw and probeY >= by and probeY <= by + bh then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 function PatrolEnemy:checkLedge()
-    -- only ground walkers that are currently standing on something
-    if not self.affectedByGravity or not self.onGround or self.xVelocity == 0 then
+    if self.xVelocity == 0 then
         return
     end
 
-    if not self:isGroundAhead() then
+    -- any enemy moving sideways turns back before a hazard, grounded or not
+    local turn = self:isHazardAhead()
+
+    -- ground walkers that are currently standing on something also turn at ledges
+    if not turn and self.affectedByGravity and self.onGround then
+        turn = not self:isGroundAhead()
+    end
+
+    if turn then
         self.xVelocity *= -1
         self:resetDistanceTraveled()
     end
-   
 end
 
 function PatrolEnemy:patrol(prevX, prevY)
