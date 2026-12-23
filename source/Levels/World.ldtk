@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 358,
+	"nextUid": 360,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -11530,7 +11530,7 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "n" }, { "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "w" }, { "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "e" }, { "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "se" } ]
+			"__neighbours": [ { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "n" }, { "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "e" }, { "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "se" }, { "levelIid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4", "dir": "n" } ]
 		},
 		{
 			"identifier": "Level_13",
@@ -11924,7 +11924,7 @@
 				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "n" },
 				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "nw" },
 				{ "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "sw" },
-				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "s" }
+				{ "levelIid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2", "dir": "s" }
 			]
 		},
 		{
@@ -12230,10 +12230,10 @@
 				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "ne" },
 				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "n" },
 				{ "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "s" },
-				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "se" },
 				{ "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "nw" },
 				{ "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "w" },
-				{ "levelIid": "fc248be0-e4f0-11f1-a4f9-a18f649011d7", "dir": "sw" }
+				{ "levelIid": "fc248be0-e4f0-11f1-a4f9-a18f649011d7", "dir": "sw" },
+				{ "levelIid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2", "dir": "se" }
 			]
 		},
 		{
@@ -12342,8 +12342,8 @@
 						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
 						0,1,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 					],
 					"autoLayerTiles": [
 						{ "px": [220,0], "src": [40,40], "f": 0, "t": 14, "d": [153,11], "a": 1 },
@@ -12432,7 +12432,6 @@
 						{ "px": [380,200], "src": [40,40], "f": 0, "t": 14, "d": [153,219], "a": 1 },
 						{ "px": [0,240], "src": [40,40], "f": 0, "t": 14, "d": [153,240], "a": 1 },
 						{ "px": [380,380], "src": [40,40], "f": 0, "t": 14, "d": [153,399], "a": 1 },
-						{ "px": [380,460], "src": [40,40], "f": 0, "t": 14, "d": [153,479], "a": 1 },
 						{ "px": [220,20], "src": [0,40], "f": 0, "t": 12, "d": [152,31], "a": 1 },
 						{ "px": [220,40], "src": [0,40], "f": 0, "t": 12, "d": [152,51], "a": 1 },
 						{ "px": [220,60], "src": [0,40], "f": 0, "t": 12, "d": [152,71], "a": 1 },
@@ -12449,9 +12448,6 @@
 						{ "px": [380,320], "src": [0,40], "f": 0, "t": 12, "d": [152,339], "a": 1 },
 						{ "px": [380,340], "src": [0,40], "f": 0, "t": 12, "d": [152,359], "a": 1 },
 						{ "px": [380,360], "src": [0,40], "f": 0, "t": 12, "d": [152,379], "a": 1 },
-						{ "px": [380,400], "src": [0,40], "f": 0, "t": 12, "d": [152,419], "a": 1 },
-						{ "px": [380,420], "src": [0,40], "f": 0, "t": 12, "d": [152,439], "a": 1 },
-						{ "px": [380,440], "src": [0,40], "f": 0, "t": 12, "d": [152,459], "a": 1 },
 						{ "px": [0,0], "src": [40,80], "f": 0, "t": 26, "d": [151,0], "a": 1 },
 						{ "px": [20,0], "src": [40,80], "f": 0, "t": 26, "d": [151,1], "a": 1 },
 						{ "px": [40,0], "src": [40,80], "f": 0, "t": 26, "d": [151,2], "a": 1 },
@@ -12509,7 +12505,9 @@
 						{ "px": [320,460], "src": [20,0], "f": 0, "t": 1, "d": [149,476], "a": 1 },
 						{ "px": [340,460], "src": [20,0], "f": 0, "t": 1, "d": [149,477], "a": 1 },
 						{ "px": [360,460], "src": [20,0], "f": 0, "t": 1, "d": [149,478], "a": 1 },
+						{ "px": [380,460], "src": [20,0], "f": 0, "t": 1, "d": [149,479], "a": 1 },
 						{ "px": [140,200], "src": [0,80], "f": 0, "t": 24, "d": [148,207], "a": 1 },
+						{ "px": [380,400], "src": [0,80], "f": 0, "t": 24, "d": [148,419], "a": 1 },
 						{ "px": [0,380], "src": [80,80], "f": 0, "t": 28, "d": [147,380], "a": 1 },
 						{ "px": [0,60], "src": [80,0], "f": 0, "t": 4, "d": [146,60], "a": 1 },
 						{ "px": [140,180], "src": [0,0], "f": 0, "t": 0, "d": [145,187], "a": 1 },
@@ -12613,6 +12611,25 @@
 							"fieldInstances": [],
 							"__worldX": 3560,
 							"__worldY": 1080
+						},
+						{
+							"__identifier": "KeyDoor",
+							"__grid": [19,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#E4A672",
+							"iid": "d41b1710-e4f0-11f1-a4f9-89a0cc79f91b",
+							"width": 20,
+							"height": 40,
+							"defUid": 79,
+							"px": [380,420],
+							"fieldInstances": [
+								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 80, "realEditorValues": [] },
+								{ "__identifier": "Keys", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 81, "realEditorValues": [] }
+							],
+							"__worldX": 3920,
+							"__worldY": 1060
 						}
 					]
 				},
@@ -12647,7 +12664,8 @@
 				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "w" },
 				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "w" },
 				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "nw" },
-				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "s" }
+				{ "levelIid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4", "dir": "e" },
+				{ "levelIid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2", "dir": "sw" }
 			]
 		},
 		{
@@ -13822,27 +13840,33 @@
 					"optionalRules": [],
 					"intGridCsv": [
 						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,1,
+						1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
 						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 					],
 					"autoLayerTiles": [
+						{ "px": [180,60], "src": [40,40], "f": 0, "t": 14, "d": [153,69], "a": 1 },
+						{ "px": [200,60], "src": [40,40], "f": 0, "t": 14, "d": [153,70], "a": 1 },
 						{ "px": [0,220], "src": [40,40], "f": 0, "t": 14, "d": [153,220], "a": 1 },
 						{ "px": [380,0], "src": [0,40], "f": 0, "t": 12, "d": [152,19], "a": 1 },
 						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
 						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [160,60], "src": [0,40], "f": 0, "t": 12, "d": [152,68], "a": 1 },
 						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
 						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
 						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
 						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
 						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [180,80], "src": [40,80], "f": 0, "t": 26, "d": [151,89], "a": 1 },
+						{ "px": [200,80], "src": [40,80], "f": 0, "t": 26, "d": [151,90], "a": 1 },
 						{ "px": [0,0], "src": [80,40], "f": 0, "t": 16, "d": [150,0], "a": 1 },
 						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
 						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
 						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [220,60], "src": [80,40], "f": 0, "t": 16, "d": [150,71], "a": 1 },
 						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
 						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
 						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
@@ -13850,6 +13874,8 @@
 						{ "px": [0,160], "src": [80,40], "f": 0, "t": 16, "d": [150,160], "a": 1 },
 						{ "px": [0,180], "src": [80,40], "f": 0, "t": 16, "d": [150,180], "a": 1 },
 						{ "px": [0,200], "src": [80,40], "f": 0, "t": 16, "d": [150,200], "a": 1 },
+						{ "px": [180,40], "src": [20,0], "f": 0, "t": 1, "d": [149,49], "a": 1 },
+						{ "px": [200,40], "src": [20,0], "f": 0, "t": 1, "d": [149,50], "a": 1 },
 						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
 						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
 						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
@@ -13869,7 +13895,11 @@
 						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
 						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
 						{ "px": [380,220], "src": [20,0], "f": 0, "t": 1, "d": [149,239], "a": 1 },
-						{ "px": [380,160], "src": [0,80], "f": 0, "t": 24, "d": [148,179], "a": 1 }
+						{ "px": [160,80], "src": [0,80], "f": 0, "t": 24, "d": [148,88], "a": 1 },
+						{ "px": [380,160], "src": [0,80], "f": 0, "t": 24, "d": [148,179], "a": 1 },
+						{ "px": [220,80], "src": [80,80], "f": 0, "t": 28, "d": [147,91], "a": 1 },
+						{ "px": [220,40], "src": [80,0], "f": 0, "t": 4, "d": [146,51], "a": 1 },
+						{ "px": [160,40], "src": [0,0], "f": 0, "t": 0, "d": [145,48], "a": 1 }
 					],
 					"seed": 6259956,
 					"overrideTilesetUid": null,
@@ -13963,17 +13993,17 @@
 			"__neighbours": [
 				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "ne" },
 				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "n" },
-				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "e" },
 				{ "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "nw" },
-				{ "levelIid": "fc248be0-e4f0-11f1-a4f9-a18f649011d7", "dir": "w" }
+				{ "levelIid": "fc248be0-e4f0-11f1-a4f9-a18f649011d7", "dir": "w" },
+				{ "levelIid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2", "dir": "e" }
 			]
 		},
 		{
 			"identifier": "Level_20",
 			"iid": "dd304af0-e4f0-11f1-8678-dbffee7b903c",
 			"uid": 238,
-			"worldX": 3140,
-			"worldY": 1120,
+			"worldX": 4340,
+			"worldY": 880,
 			"worldDepth": 0,
 			"pxWid": 640,
 			"pxHei": 240,
@@ -14221,8 +14251,8 @@
 								{ "__identifier": "speed", "__type": "Float", "__value": 1, "__tile": null, "defUid": 162, "realEditorValues": [] },
 								{ "__identifier": "pauseFrames", "__type": "Int", "__value": 30, "__tile": null, "defUid": 163, "realEditorValues": [] }
 							],
-							"__worldX": 3220,
-							"__worldY": 1280
+							"__worldX": 4420,
+							"__worldY": 1040
 						},
 						{
 							"__identifier": "MovingPlatform",
@@ -14244,8 +14274,8 @@
 								{ "__identifier": "speed", "__type": "Float", "__value": 1, "__tile": null, "defUid": 162, "realEditorValues": [] },
 								{ "__identifier": "pauseFrames", "__type": "Int", "__value": 30, "__tile": null, "defUid": 163, "realEditorValues": [] }
 							],
-							"__worldX": 3320,
-							"__worldY": 1200
+							"__worldX": 4520,
+							"__worldY": 960
 						},
 						{
 							"__identifier": "MovingPlatform",
@@ -14267,8 +14297,8 @@
 								{ "__identifier": "speed", "__type": "Float", "__value": 1, "__tile": null, "defUid": 162, "realEditorValues": [] },
 								{ "__identifier": "pauseFrames", "__type": "Int", "__value": 30, "__tile": null, "defUid": 163, "realEditorValues": [] }
 							],
-							"__worldX": 3620,
-							"__worldY": 1260
+							"__worldX": 4820,
+							"__worldY": 1020
 						},
 						{
 							"__identifier": "Spikeball",
@@ -14286,8 +14316,8 @@
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 29, "realEditorValues": [{ "id": "V_Float", "params": [0] }] },
 								{ "__identifier": "yVelocity", "__type": "Float", "__value": 1.5, "__tile": null, "defUid": 30, "realEditorValues": [{ "id": "V_Float", "params": [1.5] }] }
 							],
-							"__worldX": 3580,
-							"__worldY": 1240
+							"__worldX": 4780,
+							"__worldY": 1000
 						},
 						{
 							"__identifier": "Spikeball",
@@ -14305,8 +14335,8 @@
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 29, "realEditorValues": [{ "id": "V_Float", "params": [0] }] },
 								{ "__identifier": "yVelocity", "__type": "Float", "__value": -1.5, "__tile": null, "defUid": 30, "realEditorValues": [{ "id": "V_Float", "params": [-1.5] }] }
 							],
-							"__worldX": 3700,
-							"__worldY": 1240
+							"__worldX": 4900,
+							"__worldY": 1000
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -14321,8 +14351,8 @@
 							"defUid": 130,
 							"px": [20,200],
 							"fieldInstances": [],
-							"__worldX": 3160,
-							"__worldY": 1320
+							"__worldX": 4360,
+							"__worldY": 1080
 						}
 					]
 				},
@@ -14353,11 +14383,11 @@
 				}
 			],
 			"__neighbours": [
-				{ "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "e" },
-				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "n" },
-				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "nw" },
-				{ "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "n" },
-				{ "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "w" }
+				{ "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "s" },
+				{ "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "s" },
+				{ "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "se" },
+				{ "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "e" },
+				{ "levelIid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4", "dir": "w" }
 			]
 		},
 		{
@@ -14744,7 +14774,13 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "w" }, { "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "s" }, { "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "e" } ]
+			"__neighbours": [
+				{ "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "w" },
+				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "n" },
+				{ "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "s" },
+				{ "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "e" },
+				{ "levelIid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4", "dir": "n" }
+			]
 		},
 		{
 			"identifier": "Level_22",
@@ -15429,7 +15465,13 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "w" }, { "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "sw" }, { "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "e" }, { "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "ne" } ]
+			"__neighbours": [
+				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "n" },
+				{ "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "w" },
+				{ "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "sw" },
+				{ "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "e" },
+				{ "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "ne" }
+			]
 		},
 		{
 			"identifier": "Level_24",
@@ -15809,7 +15851,13 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "w" }, { "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "e" }, { "levelIid": "059726f0-e4f0-11f1-925e-3f261a052b0d", "dir": "e" }, { "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "n" } ]
+			"__neighbours": [
+				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "nw" },
+				{ "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "w" },
+				{ "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "e" },
+				{ "levelIid": "059726f0-e4f0-11f1-925e-3f261a052b0d", "dir": "e" },
+				{ "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "n" }
+			]
 		},
 		{
 			"identifier": "Level_25",
@@ -16938,7 +16986,7 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "sw" }, { "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "s" }, { "levelIid": "059726f0-e4f0-11f1-925e-3f261a052b0d", "dir": "e" } ]
+			"__neighbours": [ { "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "w" }, { "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "sw" }, { "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "s" }, { "levelIid": "059726f0-e4f0-11f1-925e-3f261a052b0d", "dir": "e" } ]
 		},
 		{
 			"identifier": "Level_28",
@@ -29841,6 +29889,522 @@
 				}
 			],
 			"__neighbours": [ { "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "ne" }, { "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "e" }, { "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "n" }, { "levelIid": "50919640-e4f0-11f1-a0ae-6708e5c82f9e", "dir": "nw" } ]
+		},
+		{
+			"identifier": "Level_63",
+			"iid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4",
+			"uid": 358,
+			"worldX": 3940,
+			"worldY": 880,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
+			],
+			"layerInstances": [
+				{
+					"__identifier": "Platforms",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 332,
+					"__tilesetRelPath": "../images/platforms/jumpThroughPlatform/jump-through-platform-table-20-20.png",
+					"iid": "d92e3931-e4f0-11f1-a4f9-a38aab088c82",
+					"levelId": 358,
+					"layerDefUid": 333,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 1267376,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Ladders",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 310,
+					"__tilesetRelPath": "../images/ladders/ladder-upscaled-table-20-20.png",
+					"iid": "d92e3932-e4f0-11f1-a4f9-fdb0d4bb6506",
+					"levelId": 358,
+					"layerDefUid": 311,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 3175019,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "d92e3933-e4f0-11f1-a4f9-9d6b1e91660a",
+					"levelId": 358,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [0,0], "src": [40,40], "f": 0, "t": 14, "d": [153,0], "a": 1 },
+						{ "px": [20,0], "src": [40,80], "f": 0, "t": 26, "d": [151,1], "a": 1 },
+						{ "px": [40,0], "src": [40,80], "f": 0, "t": 26, "d": [151,2], "a": 1 },
+						{ "px": [60,0], "src": [40,80], "f": 0, "t": 26, "d": [151,3], "a": 1 },
+						{ "px": [80,0], "src": [40,80], "f": 0, "t": 26, "d": [151,4], "a": 1 },
+						{ "px": [100,0], "src": [40,80], "f": 0, "t": 26, "d": [151,5], "a": 1 },
+						{ "px": [120,0], "src": [40,80], "f": 0, "t": 26, "d": [151,6], "a": 1 },
+						{ "px": [140,0], "src": [40,80], "f": 0, "t": 26, "d": [151,7], "a": 1 },
+						{ "px": [160,0], "src": [40,80], "f": 0, "t": 26, "d": [151,8], "a": 1 },
+						{ "px": [180,0], "src": [40,80], "f": 0, "t": 26, "d": [151,9], "a": 1 },
+						{ "px": [200,0], "src": [40,80], "f": 0, "t": 26, "d": [151,10], "a": 1 },
+						{ "px": [220,0], "src": [40,80], "f": 0, "t": 26, "d": [151,11], "a": 1 },
+						{ "px": [240,0], "src": [40,80], "f": 0, "t": 26, "d": [151,12], "a": 1 },
+						{ "px": [260,0], "src": [40,80], "f": 0, "t": 26, "d": [151,13], "a": 1 },
+						{ "px": [280,0], "src": [40,80], "f": 0, "t": 26, "d": [151,14], "a": 1 },
+						{ "px": [300,0], "src": [40,80], "f": 0, "t": 26, "d": [151,15], "a": 1 },
+						{ "px": [320,0], "src": [40,80], "f": 0, "t": 26, "d": [151,16], "a": 1 },
+						{ "px": [340,0], "src": [40,80], "f": 0, "t": 26, "d": [151,17], "a": 1 },
+						{ "px": [360,0], "src": [40,80], "f": 0, "t": 26, "d": [151,18], "a": 1 },
+						{ "px": [380,0], "src": [40,80], "f": 0, "t": 26, "d": [151,19], "a": 1 },
+						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
+						{ "px": [0,140], "src": [80,40], "f": 0, "t": 16, "d": [150,140], "a": 1 },
+						{ "px": [0,220], "src": [20,0], "f": 0, "t": 1, "d": [149,220], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
+						{ "px": [140,220], "src": [20,0], "f": 0, "t": 1, "d": [149,227], "a": 1 },
+						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [149,228], "a": 1 },
+						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,229], "a": 1 },
+						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [149,230], "a": 1 },
+						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [149,231], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
+						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
+						{ "px": [380,220], "src": [20,0], "f": 0, "t": 1, "d": [149,239], "a": 1 },
+						{ "px": [0,160], "src": [80,80], "f": 0, "t": 28, "d": [147,160], "a": 1 }
+					],
+					"seed": 5533664,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Snow",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 264,
+					"__tilesetRelPath": "snow/snow-table-20-20.png",
+					"iid": "d92e3934-e4f0-11f1-a4f9-b1e67b6898c6",
+					"levelId": 358,
+					"layerDefUid": 266,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+					],
+					"autoLayerTiles": [],
+					"seed": 3190008,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "d92e3935-e4f0-11f1-a4f9-0b2536346089",
+					"levelId": 358,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 5627369,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Background",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 239,
+					"__tilesetRelPath": "bg-texture-1-table-20-20.png",
+					"iid": "d92e6040-e4f0-11f1-a4f9-0da0983f8858",
+					"levelId": 358,
+					"layerDefUid": 240,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 4113469,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": [ { "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "s" }, { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "w" }, { "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "e" }, { "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "s" } ]
+		},
+		{
+			"identifier": "Level_64",
+			"iid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2",
+			"uid": 359,
+			"worldX": 3140,
+			"worldY": 1120,
+			"worldDepth": 0,
+			"pxWid": 400,
+			"pxHei": 240,
+			"__bgColor": "#696A79",
+			"bgColor": null,
+			"useAutoIdentifier": true,
+			"bgRelPath": null,
+			"bgPos": null,
+			"bgPivotX": 0.5,
+			"bgPivotY": 0.5,
+			"__smartColor": "#ADADB5",
+			"__bgPos": null,
+			"externalRelPath": null,
+			"fieldInstances": [
+				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
+				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
+			],
+			"layerInstances": [
+				{
+					"__identifier": "Platforms",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 332,
+					"__tilesetRelPath": "../images/platforms/jumpThroughPlatform/jump-through-platform-table-20-20.png",
+					"iid": "282e8710-e4f0-11f1-a4f9-3d933c839a41",
+					"levelId": 359,
+					"layerDefUid": 333,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 6109968,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Ladders",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 310,
+					"__tilesetRelPath": "../images/ladders/ladder-upscaled-table-20-20.png",
+					"iid": "282e8711-e4f0-11f1-a4f9-c91be6d54402",
+					"levelId": 359,
+					"layerDefUid": 311,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 8137991,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Walls_2",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 135,
+					"__tilesetRelPath": "solid-table-20-20.png",
+					"iid": "282e8712-e4f0-11f1-a4f9-ef56278d2290",
+					"levelId": 359,
+					"layerDefUid": 136,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+					],
+					"autoLayerTiles": [
+						{ "px": [0,0], "src": [40,40], "f": 0, "t": 14, "d": [153,0], "a": 1 },
+						{ "px": [380,0], "src": [40,40], "f": 0, "t": 14, "d": [153,19], "a": 1 },
+						{ "px": [380,220], "src": [40,40], "f": 0, "t": 14, "d": [153,239], "a": 1 },
+						{ "px": [380,20], "src": [0,40], "f": 0, "t": 12, "d": [152,39], "a": 1 },
+						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [152,59], "a": 1 },
+						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [152,79], "a": 1 },
+						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [152,99], "a": 1 },
+						{ "px": [380,100], "src": [0,40], "f": 0, "t": 12, "d": [152,119], "a": 1 },
+						{ "px": [380,120], "src": [0,40], "f": 0, "t": 12, "d": [152,139], "a": 1 },
+						{ "px": [380,140], "src": [0,40], "f": 0, "t": 12, "d": [152,159], "a": 1 },
+						{ "px": [380,160], "src": [0,40], "f": 0, "t": 12, "d": [152,179], "a": 1 },
+						{ "px": [380,180], "src": [0,40], "f": 0, "t": 12, "d": [152,199], "a": 1 },
+						{ "px": [380,200], "src": [0,40], "f": 0, "t": 12, "d": [152,219], "a": 1 },
+						{ "px": [20,0], "src": [40,80], "f": 0, "t": 26, "d": [151,1], "a": 1 },
+						{ "px": [40,0], "src": [40,80], "f": 0, "t": 26, "d": [151,2], "a": 1 },
+						{ "px": [60,0], "src": [40,80], "f": 0, "t": 26, "d": [151,3], "a": 1 },
+						{ "px": [80,0], "src": [40,80], "f": 0, "t": 26, "d": [151,4], "a": 1 },
+						{ "px": [100,0], "src": [40,80], "f": 0, "t": 26, "d": [151,5], "a": 1 },
+						{ "px": [120,0], "src": [40,80], "f": 0, "t": 26, "d": [151,6], "a": 1 },
+						{ "px": [140,0], "src": [40,80], "f": 0, "t": 26, "d": [151,7], "a": 1 },
+						{ "px": [160,0], "src": [40,80], "f": 0, "t": 26, "d": [151,8], "a": 1 },
+						{ "px": [180,0], "src": [40,80], "f": 0, "t": 26, "d": [151,9], "a": 1 },
+						{ "px": [200,0], "src": [40,80], "f": 0, "t": 26, "d": [151,10], "a": 1 },
+						{ "px": [220,0], "src": [40,80], "f": 0, "t": 26, "d": [151,11], "a": 1 },
+						{ "px": [240,0], "src": [40,80], "f": 0, "t": 26, "d": [151,12], "a": 1 },
+						{ "px": [260,0], "src": [40,80], "f": 0, "t": 26, "d": [151,13], "a": 1 },
+						{ "px": [280,0], "src": [40,80], "f": 0, "t": 26, "d": [151,14], "a": 1 },
+						{ "px": [300,0], "src": [40,80], "f": 0, "t": 26, "d": [151,15], "a": 1 },
+						{ "px": [320,0], "src": [40,80], "f": 0, "t": 26, "d": [151,16], "a": 1 },
+						{ "px": [340,0], "src": [40,80], "f": 0, "t": 26, "d": [151,17], "a": 1 },
+						{ "px": [360,0], "src": [40,80], "f": 0, "t": 26, "d": [151,18], "a": 1 },
+						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
+						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
+						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
+						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
+						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
+						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
+						{ "px": [0,140], "src": [80,40], "f": 0, "t": 16, "d": [150,140], "a": 1 },
+						{ "px": [0,220], "src": [20,0], "f": 0, "t": 1, "d": [149,220], "a": 1 },
+						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
+						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
+						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
+						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
+						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
+						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
+						{ "px": [140,220], "src": [20,0], "f": 0, "t": 1, "d": [149,227], "a": 1 },
+						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [149,228], "a": 1 },
+						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,229], "a": 1 },
+						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [149,230], "a": 1 },
+						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [149,231], "a": 1 },
+						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
+						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
+						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
+						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
+						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
+						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
+						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
+						{ "px": [0,160], "src": [80,80], "f": 0, "t": 28, "d": [147,160], "a": 1 }
+					],
+					"seed": 4494998,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Snow",
+					"__type": "IntGrid",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 264,
+					"__tilesetRelPath": "snow/snow-table-20-20.png",
+					"iid": "282e8713-e4f0-11f1-a4f9-515537715f4f",
+					"levelId": 359,
+					"layerDefUid": 266,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+					],
+					"autoLayerTiles": [],
+					"seed": 307968,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "Entities",
+					"__type": "Entities",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "282e8714-e4f0-11f1-a4f9-77c19556c1d4",
+					"levelId": 359,
+					"layerDefUid": 31,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 8139448,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "Key",
+							"__grid": [18,10],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": { "tilesetUid": 1, "x": 256, "y": 64, "w": 16, "h": 16 },
+							"__smartColor": "#63C74D",
+							"iid": "32bae020-e4f0-11f1-a4f9-b34720046732",
+							"width": 20,
+							"height": 20,
+							"defUid": 74,
+							"px": [360,200],
+							"fieldInstances": [
+								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 76, "realEditorValues": [] },
+								{ "__identifier": "pickedUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 77, "realEditorValues": [] }
+							],
+							"__worldX": 3500,
+							"__worldY": 1320
+						}
+					]
+				},
+				{
+					"__identifier": "Background",
+					"__type": "Tiles",
+					"__cWid": 20,
+					"__cHei": 12,
+					"__gridSize": 20,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": 239,
+					"__tilesetRelPath": "bg-texture-1-table-20-20.png",
+					"iid": "282e8715-e4f0-11f1-a4f9-97c6a5d7ca93",
+					"levelId": 359,
+					"layerDefUid": 240,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 1170811,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				}
+			],
+			"__neighbours": [ { "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "n" }, { "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "nw" }, { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "ne" }, { "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "w" } ]
 		}
 	],
 	"worlds": [],
