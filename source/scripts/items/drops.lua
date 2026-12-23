@@ -14,6 +14,8 @@ Drops = {}
 Drops.ITEMS = {
     Heart = function(x, y, entity) return Heart(x, y, entity) end,
     Key = function(x, y, entity) return Key(x, y, entity) end,
+    Hapile = function(x, y, entity) return Haypile(x, y, entity) end,
+    Haypile50 = function(x, y, entity) return Haypile50(x, y, entity) end,
 }
 
 -- Each entry: item = a name in Drops.ITEMS, chance = 0..1, fields = optional extra
@@ -21,7 +23,7 @@ Drops.ITEMS = {
 -- item drops; keep each table's chances adding up to 1 or less.
 Drops.TABLES = {
     common = {
-        { item = "Heart", chance = 0.25 },
+        { item = "Haypile", chance = 0.25 },
     },
     rare = {
         { item = "Heart", chance = 0.5 },
