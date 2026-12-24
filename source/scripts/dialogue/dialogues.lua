@@ -37,6 +37,14 @@ Dialogues = {
         "Ow... well, that's one way down.",
         "Don't worry, I've got a feeling this is where we needed to be anyway.",
     },
+    -- shown by HeartPiece (scripts/items/heartPiece.lua) on every piece picked up
+    gotHeartPiece = {
+        "You got a heart piece! Collect 3 to increase your health.",
+    },
+    -- shown right after the piece that completes a heart container
+    gotHeartContainer = {
+        "Three pieces! Your max health went up by one heart.",
+    },
     jumpHint = {
         "Press UP on the Dpad to JUMP",
     },

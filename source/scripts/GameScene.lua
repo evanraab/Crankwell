@@ -100,6 +100,7 @@ local entitySpawners <const> = {
         Npc(e.fields.kind, x + e.size.width / 2, y + e.size.height, nil, e.fields)
     end,
     Heart = function(x, y, e) Heart(x, y, e) end,
+    HeartPiece = function(x, y, e) HeartPiece(x, y, e) end,
     Haypile = function(x, y, e) Haypile(x, y, e) end,
     Haypile50 = function(x, y, e) Haypile50(x, y, e) end,
 }

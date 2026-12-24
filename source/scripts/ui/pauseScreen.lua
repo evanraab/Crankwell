@@ -28,12 +28,28 @@ local HEART_TOP_PADDING <const> = 4 * HEART_SCALE
 local HEART_DRAWN_H <const> = 12 * HEART_SCALE
 local HEART_GAP <const> = 4
 local HEART_ROW_GAP <const> = 4
+local HEART_W <const>, HEART_H <const> = heartImage:getSize()
 local HEART_STEP <const> = 16 * HEART_SCALE + HEART_GAP
 local HEARTS_PER_ROW <const> = math.max(1, (PANEL_W - 2 * MARGIN + HEART_GAP) // HEART_STEP)
 
 -- full and lost (dithered, so the max still shows) hearts at display size
 local fullHeart <const> = heartImage:scaledImage(HEART_SCALE)
 local lostHeart <const> = heartImage:fadedImage(LOST_HEART_ALPHA, gfx.image.kDitherTypeBayer4x4):scaledImage(HEART_SCALE)
+
+-- Heart-piece meter: an empty white heart outline that fills in a third per piece collected,
+-- starting top left, then top right, then the bottom. The art is white on transparent.
+local pieceOutline <const> = gfx.image.new("images/items/hearts/heart-ui-outline"):scaledImage(HEART_SCALE)
+local piecePieces <const> = {}
+for i = 1, 3 do
+    piecePieces[i] = gfx.image.new("images/items/hearts/heart-ui-piece" .. i):scaledImage(HEART_SCALE)
+end
+
+local function drawPieceHeart(x, y, pieces)
+    pieceOutline:draw(x, y)
+    for i = 1, math.min(pieces, #piecePieces) do
+        piecePieces[i]:draw(x, y)
+    end
+end
 
 local function heartRowsHeight(max)
     local rows = math.ceil(math.max(max, 1) / HEARTS_PER_ROW)
@@ -96,14 +112,20 @@ function PauseScreen.show(player)
 
     -- centre everything vertically in the panel
     local heartsH = heartRowsHeight(max)
+    local pieceH = HEART_DRAWN_H
     local totalH = playerDrawnH + GAP_AFTER_PLAYER
-        + heartsH + GAP_AFTER_HEARTS + haypileRowH
+        + heartsH + GAP_AFTER_HEARTS + pieceH + GAP_AFTER_HEARTS + haypileRowH
     local y = math.max(MARGIN, math.floor((SCREEN_H - totalH) / 2))
 
     playerImage:drawScaled(centeredX(playerW * PLAYER_SCALE), y - PLAYER_TOP_PADDING * PLAYER_SCALE, PLAYER_SCALE)
     y += playerDrawnH + GAP_AFTER_PLAYER
 
     y += drawHearts(y, current, max) + GAP_AFTER_HEARTS
+
+    -- heart piece meter, centred on the heart itself (not its transparent padding)
+    local pieceX = centeredX(16 * HEART_SCALE) - HEART_SIDE_PADDING
+    drawPieceHeart(pieceX, y - HEART_TOP_PADDING, player.heartPieces or 0)
+    y += pieceH + GAP_AFTER_HEARTS
 
     local rowW = iconW * ICON_SCALE + 6 + countW * TEXT_SCALE
     local x = centeredX(rowW)

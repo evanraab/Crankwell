@@ -88,9 +88,12 @@ end
 -- idle frame-1 hold before each blink, in steps of 4 ticks (30 * 4 = 120 ticks, ~4s at 30fps)
 local IDLE_BLINK_HOLD_STEPS <const> = 30
 
+HEART_PIECES_PER_CONTAINER = 3 -- global: the pause screen draws the piece meter from it
+
 function Player:init(x, y, gameManager)
     self.gameManager = gameManager
     self.inventory = Inventory()
+    self.heartPieces = 0 -- 0..HEART_PIECES_PER_CONTAINER-1 toward the next heart container
     self.haypile = 0 -- currency total (see scripts/items/haypile.lua), shown on the pause screen
 
     -- state machine
@@ -676,6 +679,18 @@ end
 -- refill = true also tops up every other heart. Returns how many were added.
 function Player:addMaxHealth(amount, refill)
     return self.health:increaseMax(amount, refill)
+end
+
+-- Collects one heart piece. Every HEART_PIECES_PER_CONTAINER of them adds a heart container.
+-- Returns true when this piece completed a container.
+function Player:addHeartPiece()
+    self.heartPieces += 1
+    if self.heartPieces < HEART_PIECES_PER_CONTAINER then
+        return false
+    end
+    self.heartPieces = 0
+    self:addMaxHealth(1)
+    return true
 end
 
 -- Adds Haypile currency and pops a "+amount" above the player.
