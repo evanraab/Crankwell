@@ -7,6 +7,8 @@ class("PatrolEnemy").extends(Enemy)
 
 PatrolEnemy.PATROL_ENEMY_SHEET = "images/enemies/enemy-table-16-16"
 
+PatrolEnemy.TURN_PAUSE_FRAMES = 20
+
 PatrolEnemy.DEBUG = false
 local debugProbes = {}
 
@@ -16,9 +18,13 @@ function PatrolEnemy:init(x, y, entity, sheetPath)
     if self.maxDistance then
         self.maxDistance *= Enemy.TILE_SIZE
     end
+
+    -- optional pause
+    self.turnPause = (entity.fields and entity.fields.turnPause) or PatrolEnemy.TURN_PAUSE_FRAMES
 end
 
 function PatrolEnemy:update()
+    self:updateTurnPause()
     self:checkLedge()
 
     local prevX, prevY = self:getPosition()
@@ -95,7 +101,7 @@ function PatrolEnemy:checkLedge()
     end
 
     if turn then
-        self.xVelocity *= -1
+        self:turnAround(true, false)
         self:resetDistanceTraveled()
     end
 end
@@ -115,14 +121,38 @@ function PatrolEnemy:patrol(prevX, prevY)
     if self.maxDistance and self.maxDistance > 0
        and self.distanceTraveled >= self.maxDistance then
         self.distanceTraveled -= self.maxDistance  -- keep overshoot
-
-        if self.patrolAxis ~= "y" then
-            self.xVelocity = -self.xVelocity
-        end
-        if self.patrolAxis ~= "x" then
-            self.yVelocity = -self.yVelocity
-        end
+        self:turnAround(self.patrolAxis ~= "y", self.patrolAxis ~= "x")
     end
+end
+
+function PatrolEnemy:turnAround(flipX, flipY)
+    if self.turnPauseFrames then return end
+    if self.turnPause <= 0 then
+        if flipX then self.xVelocity = -self.xVelocity end
+        if flipY then self.yVelocity = -self.yVelocity end
+        return
+    end
+    self.pendingXVelocity = flipX and -self.xVelocity or self.xVelocity
+    self.pendingYVelocity = flipY and -self.yVelocity or self.yVelocity
+    self.xVelocity = 0
+    if not self.affectedByGravity then self.yVelocity = 0 end
+    self.turnPauseFrames = self.turnPause
+end
+
+function PatrolEnemy:updateTurnPause()
+    -- hold the countdown while stunned or recovering (ArmoredEnemy), so the turn finishes afterward
+    if not self.turnPauseFrames or self:isStunned() or self.recovering then return end
+    self.turnPauseFrames -= 1
+    if self.turnPauseFrames <= 0 then
+        self.turnPauseFrames = nil
+        self.xVelocity = self.pendingXVelocity
+        if not self.affectedByGravity then self.yVelocity = self.pendingYVelocity end
+    end
+end
+
+function PatrolEnemy:onHitWall()
+    self:turnAround(true, not self.affectedByGravity)
+    self:resetDistanceTraveled()
 end
 
 -- Call after gfx.sprite.update() while the camera draw offset is active.
