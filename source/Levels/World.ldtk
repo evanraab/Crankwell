@@ -25932,7 +25932,48 @@
 					"seed": 6393495,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "Chest",
+							"__grid": [18,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#0099DB",
+							"iid": "0864ce00-e4f0-11f1-a941-51538bfb28e0",
+							"width": 20,
+							"height": 20,
+							"defUid": 197,
+							"px": [360,200],
+							"fieldInstances": [
+								{ "__identifier": "ability", "__type": "LocalEnum.Abilities", "__value": null, "__tile": null, "defUid": 222, "realEditorValues": [] },
+								{ "__identifier": "dialogueId", "__type": "String", "__value": null, "__tile": null, "defUid": 237, "realEditorValues": [] },
+								{ "__identifier": "item", "__type": "String", "__value": "HeartPiece", "__tile": null, "defUid": 260, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["HeartPiece"]
+								}] },
+								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 261, "realEditorValues": [] }
+							],
+							"__worldX": 2300,
+							"__worldY": 600
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [12,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "b2ec0c10-e4f0-11f1-94a4-33f01e1f35c6",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [240,200],
+							"fieldInstances": [],
+							"__worldX": 2180,
+							"__worldY": 600
+						}
+					]
 				},
 				{
 					"__identifier": "Background",
@@ -26209,22 +26250,6 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": [
-						{
-							"__identifier": "DebugStart",
-							"__grid": [10,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "b2ec0c10-e4f0-11f1-94a4-33f01e1f35c6",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [200,200],
-							"fieldInstances": [],
-							"__worldX": 320,
-							"__worldY": -1180
-						},
 						{
 							"__identifier": "RollGate",
 							"__grid": [0,10],
