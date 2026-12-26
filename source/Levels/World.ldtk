@@ -2246,7 +2246,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Bool", "params": [false] },
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -2320,7 +2323,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_String", "params": ["rise"] },
+					"defaultOverride": {
+						"id": "V_String",
+						"params": ["rise"]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3360,7 +3366,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Bool", "params": [false] },
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3434,7 +3443,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_String", "params": ["rise"] },
+					"defaultOverride": {
+						"id": "V_String",
+						"params": ["rise"]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3870,7 +3882,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Bool", "params": [false] },
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3944,7 +3959,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_String", "params": ["rise"] },
+					"defaultOverride": {
+						"id": "V_String",
+						"params": ["rise"]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -5679,7 +5697,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Bool", "params": [false] },
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6489,7 +6510,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Bool", "params": [false] },
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6563,7 +6587,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_String", "params": ["rise"] },
+					"defaultOverride": {
+						"id": "V_String",
+						"params": ["rise"]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -20159,7 +20186,24 @@
 					"seed": 5599064,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "DebugStart",
+							"__grid": [8,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "b2ec0c10-e4f0-11f1-94a4-33f01e1f35c6",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [160,200],
+							"fieldInstances": [],
+							"__worldX": 2100,
+							"__worldY": -360
+						}
+					]
 				},
 				{
 					"__identifier": "Background",
@@ -26694,22 +26738,6 @@
 								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 261, "realEditorValues": [] }
 							],
 							"__worldX": 2300,
-							"__worldY": 600
-						},
-						{
-							"__identifier": "DebugStart",
-							"__grid": [12,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "b2ec0c10-e4f0-11f1-94a4-33f01e1f35c6",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [240,200],
-							"fieldInstances": [],
-							"__worldX": 2180,
 							"__worldY": 600
 						}
 					]
