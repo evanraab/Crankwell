@@ -67,6 +67,7 @@ local entitySpawners <const> = {
     ProjectileEnemy = function(x, y, e) ProjectileEnemy(x, y, e) end,
     ArmoredEnemy = function(x, y, e) ArmoredEnemy(x, y, e) end,
     FlyingEnemy = function(x, y, e) FlyingEnemy(x, y, e) end,
+    AmbushTrigger = function(x, y, e) AmbushTrigger(x, y, e) end,
     Ability = function(x, y, e) Ability(x, y, e) end,
     Key = function(x, y, e) Key(x, y, e) end,
     KeyDoor = function(x, y, e) KeyDoor(x, y, e) end,
@@ -432,6 +433,7 @@ function GameScene:setActiveLevel(level_name, loadNow)
         self:resetPushBlocks(previous)
     end
     self.level_name = level_name
+    Enemy.activeLevel = level_name
     self.levelRect = ldtk.get_rect(level_name)
     self.visitedLevels[level_name] = true -- revealed on the map screen
 
@@ -642,7 +644,10 @@ function GameScene:spawnEnemies(level_name)
     self:spawnEntities(level_name, rect, true)
     local sprites = spritesCreatedSince(before)
     local isRunning = self.runningLevels[level_name] == true
-    for _, s in ipairs(sprites) do s:setUpdatesEnabled(isRunning) end
+    for _, s in ipairs(sprites) do
+        s:setUpdatesEnabled(isRunning)
+        s.levelName = level_name -- hidden enemies reveal by room (see Enemy:enterHiding)
+    end
     self.enemySprites[level_name] = sprites
 end
 

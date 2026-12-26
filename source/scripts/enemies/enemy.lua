@@ -60,6 +60,101 @@ function Enemy:init(x, y, entity, sheetPath)
     self.recovering = false
 
     self.patrolAxis = patrolAxis or "x"   -- "x", "y", or "both"
+
+    self.triggerId = fields.triggerId ~= "" and fields.triggerId or nil
+    if fields.hidden and not fields.revealed then
+        self:enterHiding()
+    end
+end
+
+-- Hidden enemies (ambushes) -------------------------------------------------------------
+-- LDtk fields on any enemy:
+--   hidden        (Bool)    starts invisible and harmless until revealed
+--   triggerId     (String)  empty: reveals when the player enters the room.
+--                           otherwise: reveals when an AmbushTrigger with the same id fires
+--                           (in the same room)
+--   revealStyle   (String)  "rise" (default): comes up out of the floor
+--                           "drop": falls in from above
+--   revealDistance (Float)  tiles it travels while appearing; default 2 (rise) / 5 (drop)
+-- Once revealed it stays revealed (entity.fields.revealed), even after the room reloads.
+Enemy.RISE_SPEED = 1.5
+Enemy.DROP_GRAVITY = 0.6
+Enemy.DROP_MAX_SPEED = 8
+-- below the tile layers (z >= 0) and above the Background layer (-1000), so the floor or
+-- ceiling the enemy appears from covers it
+Enemy.REVEAL_Z = -500
+
+-- Set by GameScene.setActiveLevel; room-triggered enemies reveal when theirs matches
+Enemy.activeLevel = nil
+
+function Enemy:enterHiding()
+    self.hiddenState = "hidden"
+    self:setVisible(false)
+    self:setCollisionsEnabled(false)
+    -- an instance `update` replaces the class one, so the subclass logic (patrol, shooting,
+    -- ledge checks...) is skipped entirely until the enemy is revealed
+    self.update = Enemy.updateHidden
+end
+
+function Enemy:updateHidden()
+    if self.hiddenState == "hidden" then
+        -- no triggerId: the room itself is the trigger
+        if not self.triggerId and self.levelName == Enemy.activeLevel then
+            self:reveal()
+        end
+        return
+    end
+
+    self:updateAnimation()
+    local x, y = self:getPosition()
+    if self.revealStyle == "drop" then
+        self.revealSpeed = math.min(self.revealSpeed + Enemy.DROP_GRAVITY, Enemy.DROP_MAX_SPEED)
+        y = math.min(y + self.revealSpeed, self.homeY)
+    else
+        y = math.max(y - Enemy.RISE_SPEED, self.homeY)
+    end
+    self:moveTo(x, y)
+    if y == self.homeY then
+        self:finishReveal()
+    end
+end
+
+function Enemy:reveal()
+    if self.hiddenState ~= "hidden" then return end
+    self.hiddenState = "revealing"
+    self.entityFields.revealed = true
+
+    local x, y = self:getPosition()
+    self.homeX, self.homeY = x, y
+    local fields = self.entityFields
+    self.revealStyle = fields.revealStyle == "drop" and "drop" or "rise"
+    if self.revealStyle == "drop" then
+        self.revealSpeed = 0
+        y -= (fields.revealDistance or 5) * Enemy.TILE_SIZE
+    else
+        local _, height = self:getSize()
+        y += math.min(height, (fields.revealDistance or 2) * Enemy.TILE_SIZE)
+    end
+    self:setZIndex(Enemy.REVEAL_Z)
+    self:moveTo(x, y)
+    self:setVisible(true)
+end
+
+function Enemy:finishReveal()
+    self.hiddenState = nil
+    self.update = nil -- back to the class update
+    self:setZIndex(Z_INDEXES.Enemy)
+    self:setCollisionsEnabled(true)
+end
+
+-- Reveals every hidden enemy in the active room that listens for `triggerId`
+function Enemy.revealGroup(triggerId)
+    for _, s in ipairs(gfx.sprite.getAllSprites()) do
+        if s.hiddenState == "hidden" and s.triggerId == triggerId
+        and s.levelName == Enemy.activeLevel then
+            s:reveal()
+        end
+    end
 end
 
 function Enemy:getPlayer()

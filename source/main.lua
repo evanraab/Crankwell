@@ -48,6 +48,7 @@ import "scripts/enemies/patrolEnemy"
 import "scripts/enemies/projectileEnemy"
 import "scripts/enemies/armoredEnemy"
 import "scripts/enemies/flyingEnemy"
+import "scripts/enemies/ambushTrigger"
 
 import "scripts/environment/breakableBlock"
 import "scripts/environment/movingPlatform"
