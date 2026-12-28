@@ -2,6 +2,7 @@
 -- must match one of these keys. Each entry is a list of pages; A advances a page.
 -- A page can be a table to ask a question with choices, each branching to another id:
 --   { text = "Sound good?", choices = { { label = "Yes", next = "idA" }, { label = "No", next = "idB" } } }
+-- A dialogue entry can also set npcDialogue = "<id>": the NPC says that next time.
 -- A choice with npcDialogue = "<id>" makes the NPC being talked to say that dialogue next time.
 -- Note: playdate's drawText treats *text* as bold and _text_ as italic.
 -- Optional helperImage = "<name>" shows a picture from images/helpers/ above the
@@ -83,6 +84,16 @@ Dialogues = {
     -- what he says every time you talk to him after taking the deal
     badBunnyAfterDeal = {
         "Go on, the key's right through there. I'll be here.",
+    },
+    -- the player talks to him holding the key after the deal. Afterwards he switches to
+    -- badBunnyAfterKey (npcDialogue)
+    badBunnyKeyReturn = {
+        "You got the key! Told you it was back there.",
+        "A deal's a deal. The haypile is past the locked door, then follow the flowers.",
+        npcDialogue = "badBunnyAfterKey",
+    },
+    badBunnyAfterKey = {
+        "Good luck out there. Watch your haypile!",
     },
     badBunnyYes = {
         "Great! Knew you looked smart. Key's right behind me. Don't get spooked.",

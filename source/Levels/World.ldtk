@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 381,
+	"nextUid": 382,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -28029,7 +28029,10 @@
 							"px": [0,420],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 80, "realEditorValues": [] },
-								{ "__identifier": "Keys", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 81, "realEditorValues": [] }
+								{ "__identifier": "Keys", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 81, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorKey"]
+								}] }
 							],
 							"__worldX": 1540,
 							"__worldY": 340
@@ -29599,7 +29602,10 @@
 							"defUid": 74,
 							"px": [360,60],
 							"fieldInstances": [
-								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 76, "realEditorValues": [] },
+								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 76, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["DoorKey"]
+								}] },
 								{ "__identifier": "pickedUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 77, "realEditorValues": [] }
 							],
 							"__worldX": 3900,

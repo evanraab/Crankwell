@@ -11,6 +11,8 @@ local gfx <const> = pd.graphics
 --                  (path with the -table-W-H part, no extension, like the enemy sheets)
 --   collideRect    optional { x, y, w, h } inside the image, for art with empty margins (the
 --                  default is the whole image, which can snag on walls beside a narrow sprite)
+--   dialogueWhenHas optional { item, dialogueId, from }: while their current dialogue is `from`,
+--                  a player holding inventory item `item` hears `dialogueId` instead.
 --   frameTicks     optional, with sheet: game frames each sheet frame shows (default 8)
 --   dialogueId     key into Dialogues (scripts/dialogue/dialogues.lua): what they say at first.
 --                  Events can change it later with npc:setDialogue(id).
@@ -26,6 +28,8 @@ NpcTypes = {
     badBunny = {
         image = "images/characters/badBunny/bad-bunny",
         collideRect = { 18, 4, 30, 60 }, -- the 64x64 image has empty space around the bunny
+        -- once he has made the deal, a player carrying the key gets the "you got it" talk
+        dialogueWhenHas = { item = "key_DoorKey", dialogueId = "badBunnyKeyReturn", from = "badBunnyAfterDeal" },
         dialogueId = "badBunnyIntro",
     },
 }
@@ -207,7 +211,16 @@ end
 
 function Npc:talk()
     local event = self.def.afterTalkEvent
-    DialogueBox.show(self.dialogueId, function()
+    local id = self.dialogueId
+    local when = self.def.dialogueWhenHas
+    local player = Events.scene and Events.scene.player
+    if when and id == when.from and player and player.inventory:has(when.item) then
+        id = when.dialogueId
+    end
+    DialogueBox.show(id, function()
+        -- a dialogue can change what they say next time (npcDialogue = "<id>" on its entry)
+        local entry = Dialogues[id]
+        if type(entry) == "table" and entry.npcDialogue then self:setDialogue(entry.npcDialogue) end
         -- a choice can change what they say next time (e.g. declining an offer)
         local picked = DialogueBox.lastChoiceDef
         if picked and picked.npcDialogue then self:setDialogue(picked.npcDialogue) end
