@@ -285,23 +285,21 @@ end
 -- Counts a clipped corner/side hit as a landing when the player is falling (or
 -- slamming) and their feet are within a few pixels of the enemy's top.
 function PlayerCollision:isLandingOnEnemy(enemy, collision)
-    if collision.normal.y == -1 then return true end
     if collision.normal.y == 1 then return false end
 
     local player = self.player
     local falling = player.yVelocity > 0 or player.slam:isPowerSlamming()
     if not falling then return false end
 
+    -- Overlap collisions report a vertical normal even when the player just walked into
+    -- the enemy's side (gravity nudges them down every frame), so a stomp is only valid
+    -- if the feet started this move at or above the enemy's top.
     -- getCollideBounds is relative to the sprite, so convert to world coordinates
-    local _, playerRy, _, playerRh = player:getCollideBounds()
-    local _, playerSpriteY = player:getBounds()
-    local playerBottom = playerSpriteY + playerRy + playerRh
-
     local _, enemyRy = enemy:getCollideBounds()
     local _, enemySpriteY = enemy:getBounds()
     local enemyTop = enemySpriteY + enemyRy
 
-    return playerBottom <= enemyTop + LANDING_GRACE_PIXELS
+    return self.feetBeforeMove <= enemyTop + LANDING_GRACE_PIXELS
 end
 
 function PlayerCollision:handleEnemyCollision(enemy, collision)
