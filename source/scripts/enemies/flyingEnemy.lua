@@ -45,6 +45,8 @@ end
 -- horizontal direction toward them and commit to it.
 function FlyingEnemy:checkTrigger()
     if self.triggered then return end
+    -- only react to the player in this enemy's own room, not from a neighbouring one
+    if self.levelName ~= Enemy.activeLevel then return end
     local player = self:getPlayer()
     if not player then return end
 
