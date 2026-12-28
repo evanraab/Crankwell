@@ -35,6 +35,8 @@ function PatrolEnemy:update()
     end
 end
 
+local SLOPE_LEDGE_REACH <const> = 4
+
 -- Returns true if there is solid ground just ahead of the leading foot
 function PatrolEnemy:isGroundAhead()
     local x, y = self:getPosition() -- top-left, since center is (0, 0)
@@ -52,6 +54,13 @@ function PatrolEnemy:isGroundAhead()
             found = true
             break
         end
+    end
+
+    -- slope tiles have no sprite: count a slope surface within reach of the leading foot as
+    -- ground (a downhill slope drops about half the hitbox width over that distance)
+    if not found and self.walksSlopes then
+        local surface = Slopes.surfaceBelow(probeX, bottom)
+        found = surface ~= nil and surface - bottom <= cw / 2 + SLOPE_LEDGE_REACH
     end
 
     if PatrolEnemy.DEBUG then

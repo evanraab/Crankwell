@@ -12,6 +12,7 @@ Enemy.DEFAULT_SHEET = "images/enemies/enemy-table-32-32"
 Enemy.STUN_FRAMES = 45  -- ~1.5s at Playdate's default 30 fps
 Enemy.ART_FACING = 1   -- 1 = art faces right, -1 = art faces left
 Enemy.TILE_SIZE = 20
+Enemy.WALKS_SLOPES = false -- subclasses can default this on; the LDtk `walksSlopes` field overrides it
 -- x, y, w, h relative to the sprite's top-left; subclasses with different art override this
 Enemy.COLLIDE_RECT = { 6, 12, 20, 18 }
 Enemy.DEATH_FX = DeathParticles.ENEMY  -- particle style for the death burst; subclasses can override
@@ -54,6 +55,14 @@ function Enemy:init(x, y, entity, sheetPath)
     self.yVelocity = fields.yVelocity or 0
     self.affectedByGravity = self.yVelocity == 0
     self.fallSpeed = 0
+
+    -- Slope walking (see scripts/environment/slopes.lua). Off unless the LDtk Bool field
+    -- `walksSlopes` is set, or a subclass sets WALKS_SLOPES. Only ground walkers can use it.
+    local walksSlopes = fields.walksSlopes
+    if walksSlopes == nil then walksSlopes = self.WALKS_SLOPES end
+    self.walksSlopes = walksSlopes and self.affectedByGravity or false
+    self.onSlope = false
+    self.feetBeforeMove = 0
 
     self.maxDistance = fields.maxDistance
     self:resetDistanceTraveled()
@@ -240,6 +249,8 @@ end
 
 -- Moves the sprite, resolves collisions, returns true if a wall was hit
 function Enemy:moveAndCollide(prevX, prevY)
+    local wasGrounded = self.onGround
+    self.feetBeforeMove = self:feetY()
     local goalX, goalY, hitBorder = self:clampToRoom(prevX + self.xVelocity, prevY + self.yVelocity)
     local _, _, collisions, length = self:moveWithCollisions(goalX, goalY)
     local hitWall = hitBorder
@@ -264,7 +275,60 @@ function Enemy:moveAndCollide(prevX, prevY)
             end
         end
     end
+    if self.walksSlopes then self:snapToSlopes(wasGrounded) end
     return hitWall
+end
+
+-- y of the bottom edge of the collide rect
+function Enemy:feetY()
+    local _, y = self:getPosition()
+    local rect = self:getCollideRect()
+    return y + rect.y + rect.height
+end
+
+-- Walking up a slope, the hitbox's uphill side reaches the block at the top of the slope
+-- while the feet are still lower than that block's top. Let the enemy pass into a wall whose
+-- top is just above its feet; snapToSlopes then lifts it onto it (same trick as the player,
+-- see PlayerCollision:isSlopeStep). Taller walls still block.
+function Enemy:isSlopeStep(other)
+    if not (self.onSlope and other.isWall) then return false end
+    local _, spriteY = other:getBounds()
+    local _, rectY = other:getCollideBounds()
+    local top = spriteY + rectY
+    local step = self:getCollideRect().width / 2 + 2
+    return top < self.feetBeforeMove and top >= self.feetBeforeMove - step
+end
+
+-- Slope tiles have no wall sprite, so after moving, put the feet on the diagonal: lift
+-- them when they've sunk into a slope (walking uphill) and pull them down when they were
+-- grounded and the slope drops away (walking downhill). Mirrors PlayerCollision:snapToSlopes.
+function Enemy:snapToSlopes(wasGrounded)
+    local wasOnSlope = self.onSlope
+    self.onSlope = false
+    if self.yVelocity < 0 then return end
+
+    local x, y = self:getPosition()
+    local rect = self:getCollideRect()
+    local feet = y + rect.y + rect.height
+    local surface, kind = Slopes.surfaceBelow(x + rect.x + rect.width / 2, feet)
+    if not surface then return end
+
+    local onSlopeCell = Slopes.isSlope(kind)
+    if not (onSlopeCell or wasOnSlope) then return end
+
+    local gap = surface - feet -- > 0: ground is below the feet, < 0: feet are inside it
+    local speedX = math.abs(self.xVelocity)
+    if gap < 0 then
+        if -gap > self.yVelocity + speedX + 2 then return end
+    elseif gap > 0 then
+        if not wasGrounded or gap > speedX + 2 then return end
+    end
+
+    self:moveTo(x, y + gap)
+    self.yVelocity = 0
+    self.fallSpeed = 0
+    self.onGround = true
+    self.onSlope = onSlopeCell
 end
 
 function Enemy:resetDistanceTraveled()
@@ -392,6 +456,9 @@ function Enemy:collisionResponse(other)
         return gfx.sprite.kCollisionTypeOverlap
     end
     if JumpThroughPlatform.passesThrough(self, other) then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
+    if self.walksSlopes and self:isSlopeStep(other) then
         return gfx.sprite.kCollisionTypeOverlap
     end
     return gfx.sprite.kCollisionTypeSlide
