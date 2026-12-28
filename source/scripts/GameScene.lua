@@ -483,7 +483,7 @@ end
 function GameScene:setCheckpoint(cp)
     if self.checkpoint and self.checkpoint.sprite == cp then return end
     if self.checkpoint and self.checkpoint.sprite then
-        -- optional: deactivate the old one visually, if it's still loaded
+        self.checkpoint.sprite:deactivate()
     end
     cp:activate()
     self.checkpoint = {
