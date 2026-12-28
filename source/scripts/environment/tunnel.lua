@@ -19,8 +19,13 @@ local ldtk <const> = LDtk
 --           Leave it empty to face away from the wall beside it (left or right), or, with
 --           no wall to go by, the way the ball was rolling when it went in.
 
-local tunnelImage <const> = gfx.image.new("images/terrain/tunnel")
-assert(tunnelImage, "missing images/terrain/tunnel.png")
+local sourceImage <const> = gfx.image.new("images/terrain/tunnel")
+assert(sourceImage, "missing images/terrain/tunnel.png")
+-- the art is mirrored on load; every facing below is built from this flipped copy
+local tunnelImage <const> = gfx.image.new(sourceImage:getSize())
+gfx.pushContext(tunnelImage)
+sourceImage:draw(0, 0, gfx.kImageFlippedX)
+gfx.popContext()
 
 local TILE <const> = 20
 local DEFAULT_DELAY <const> = 0.5   -- seconds

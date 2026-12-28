@@ -27069,6 +27069,22 @@
 							],
 							"__worldX": 500,
 							"__worldY": -1300
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [10,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "bc72a3c0-e4f0-11f1-947c-af63bd1e304d",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [200,200],
+							"fieldInstances": [],
+							"__worldX": 320,
+							"__worldY": -1180
 						}
 					]
 				},
@@ -28847,22 +28863,6 @@
 							"px": [200,200],
 							"fieldInstances": [],
 							"__worldX": 2940,
-							"__worldY": 360
-						},
-						{
-							"__identifier": "DebugStart",
-							"__grid": [5,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "bc72a3c0-e4f0-11f1-947c-af63bd1e304d",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [100,200],
-							"fieldInstances": [],
-							"__worldX": 2840,
 							"__worldY": 360
 						}
 					]

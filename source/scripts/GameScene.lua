@@ -48,6 +48,11 @@ local ENEMY_ENTITIES <const> = {
     BigHelmet = true,   -- bosses must be listed so resetBosses can respawn them
 }
 
+-- Bosses are never revived by reviveEnemies: a defeated boss stays defeated for the session
+local BOSS_ENTITIES <const> = {
+    BigHelmet = true,
+}
+
 -- Path is CASE-SENSITIVE on the device (Windows hides this): must match the folder/file exactly.
 -- Simulator: parse the .ldtk JSON and export precomputed Lua levels.
 -- Device: load the precomputed Lua levels (parsing the JSON there is slow and memory-hungry).
@@ -535,6 +540,7 @@ function GameScene:respawnPlayer()
     self.camera:startRespawnFade(function()
         self.player:revive()
         self:resetPlayer()
+        self:reviveEnemies() -- killed enemies come back only when the player dies (bosses excluded)
         self:resetBosses(self.level_name)
     end)
 end
@@ -691,7 +697,8 @@ end
 
 -- Brings killed enemies back. Pass a level name to revive just that level, or nil for every
 -- level the player has visited or has loaded (the only places an enemy can have died).
--- Not called anywhere yet: hook it up to checkpoint reloads / player death when ready.
+-- Called from respawnPlayer: changing rooms never revives anything. Defeated bosses
+-- (BOSS_ENTITIES) stay dead; a living boss in a loaded level is simply respawned fresh.
 -- Loaded levels respawn their enemies right away; the rest respawn them on load. An
 -- uncollected drop disappears and is dropped again on the next kill; a collected one never is.
 function GameScene:reviveEnemies(level_name)
@@ -705,7 +712,9 @@ function GameScene:reviveEnemies(level_name)
 
     for name in pairs(levels) do
         for _, entity in ipairs(ldtk.get_entities(name) or {}) do
-            entity.fields.killed = nil
+            if not BOSS_ENTITIES[entity.name] then
+                entity.fields.killed = nil
+            end
         end
         if self.loadedLevels[name] then
             self:removeEnemies(name) -- also removes drops lying in the level
