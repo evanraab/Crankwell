@@ -15,7 +15,7 @@ Drops.ITEMS = {
     Heart = function(x, y, entity) return Heart(x, y, entity) end,
     HeartPiece = function(x, y, entity) return HeartPiece(x, y, entity) end,
     Key = function(x, y, entity) return Key(x, y, entity) end,
-    Hapile = function(x, y, entity) return Haypile(x, y, entity) end,
+    Haypile = function(x, y, entity) return Haypile(x, y, entity) end,
     Haypile50 = function(x, y, entity) return Haypile50(x, y, entity) end,
 }
 

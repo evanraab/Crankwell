@@ -5,6 +5,8 @@ class("Checkpoint").extends(gfx.sprite)
 
 -- GameScene assigns this so the checkpoint doesn't need to know about the scene
 Checkpoint.onActivated = nil
+-- GameScene assigns this: true if this checkpoint is the saved one (e.g. its level reloaded)
+Checkpoint.isSaved = nil
 
 function Checkpoint:init(x, y, entity)
     Checkpoint.super.init(self)
@@ -28,6 +30,11 @@ function Checkpoint:init(x, y, entity)
     self.prompt:setZIndex(Z_INDEXES.Player + 1)
     self.prompt:moveTo(x + w / 2, y - 14)
     self.promptShown = false
+
+    if Checkpoint.isSaved and Checkpoint.isSaved(self) then
+        self.active = true
+        self:setImage(self:makeImage(w, h, true))
+    end
 end
 
 -- Little bubble: down arrow + "Save", shown while the player stands at an unsaved checkpoint

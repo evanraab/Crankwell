@@ -7,6 +7,7 @@ local ldtk <const> = LDtk
 local TILE_SIZE = 20
 -- The LDtk "Background" tile layer is drawn behind every other
 -- sprite, including ones left at the default z of 0
+local START_LEVEL <const> = "Level_35" -- respawn here until the player saves a checkpoint
 local BACKGROUND_LAYER <const> = "Background"
 local BACKGROUND_Z <const> = -1000
 -- Tiles painted on the LDtk "Ladders" tile layer are climbable, never solid
@@ -146,6 +147,7 @@ function GameScene:init()
     self.checkpoint = nil     -- { level = "Level_2", x = ..., y = ..., sprite = cp }
 
     Checkpoint.onActivated = function(cp) self:setCheckpoint(cp) end
+    Checkpoint.isSaved = function(cp) return self:claimCheckpoint(cp, self.spawningLevel or self.level_name) end
     Enemy.onItemDropped = function(enemy, item) self:trackDroppedItem(enemy, item) end
     Events.init(self)
 
@@ -481,9 +483,10 @@ function GameScene:setActiveLevel(level_name, loadNow)
 end
 
 function GameScene:setCheckpoint(cp)
-    if self.checkpoint and self.checkpoint.sprite == cp then return end
-    if self.checkpoint and self.checkpoint.sprite then
-        self.checkpoint.sprite:deactivate()
+    local old = self.checkpoint
+    if old and old.sprite == cp then return end
+    if old and old.sprite then
+        old.sprite:deactivate() -- harmless if its level has since unloaded
     end
     cp:activate()
     self.checkpoint = {
@@ -494,25 +497,36 @@ function GameScene:setCheckpoint(cp)
     }
 end
 
-function GameScene:getRespawnPoint()
-    -- Checkpoint only counts if it's in the level the player is currently in
+-- Called by a Checkpoint as it spawns: true if it's the saved one (its level was unloaded
+-- and reloaded since), so it shows as saved again and the scene tracks the new sprite.
+function GameScene:claimCheckpoint(cp, level_name)
+    local saved = self.checkpoint
+    if saved and saved.level == level_name
+        and saved.x == cp.levelRespawnX and saved.y == cp.levelRespawnY then
+        saved.sprite = cp
+        return true
+    end
+    return false
+end
+
+-- Where the player respawns: the last checkpoint saved (in whatever level it's in), or
+-- the PlayerStart of the starting level if none has been saved yet.
+function GameScene:getRespawnLevel()
     local cp = self.checkpoint
-    if cp and cp.level == self.level_name then
+    return cp and cp.level or START_LEVEL
+end
+
+function GameScene:getRespawnPoint()
+    local cp = self.checkpoint
+    if cp then
         return cp.x, cp.y
     end
 
-    -- Then the door the player last came through, if it's in this level
-    local door = self.doorArrival
-    if door and door.level == self.level_name then
-        return door.x, door.y
-    end
-
-    -- Fallback: start of the current level
-    local start = self.levelStarts[self.level_name]
+    local start = self.levelStarts[START_LEVEL]
     if start then
         return start.x, start.y
     end
-    local rect = self.levelRect
+    local rect = ldtk.get_rect(START_LEVEL)
     return rect.x + 2 * TILE_SIZE, rect.y + 10 * TILE_SIZE
 end
 
@@ -605,8 +619,8 @@ function GameScene:getDoorArrivalPoint(level_name, entityIid)
 end
 
 function GameScene:resetPlayer()
-    local x, y = self:getRespawnPoint()
-    self:setActiveLevel(self.level_name, true)  -- make sure neighbours are loaded
+    self:setActiveLevel(self:getRespawnLevel(), true)  -- may be a different room than the one the player died in
+    local x, y = self:getRespawnPoint()           -- after the level loads: its PlayerStart is read on load
     TriggeredPlatform.resetAll()
     TimedPlatform.resetAll() -- also restores Crumbling and Bounce platforms
     RetractingSpike.resetAll()
@@ -618,6 +632,7 @@ end
 -- enemies == true spawns only enemy entities, false spawns everything else.
 -- Killed enemies stay dead: only their uncollected drop (if any) is spawned instead.
 function GameScene:spawnEntities(level_name, rect, enemies)
+    self.spawningLevel = level_name -- lets Checkpoints know which level they belong to
     for _, entity in ipairs(ldtk.get_entities(level_name) or {}) do
         if (ENEMY_ENTITIES[entity.name] == true) == enemies then
             local x = rect.x + entity.position.x

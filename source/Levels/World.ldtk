@@ -20186,24 +20186,7 @@
 					"seed": 5599064,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugStart",
-							"__grid": [8,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "b2ec0c10-e4f0-11f1-94a4-33f01e1f35c6",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [160,200],
-							"fieldInstances": [],
-							"__worldX": 2100,
-							"__worldY": -360
-						}
-					]
+					"entityInstances": []
 				},
 				{
 					"__identifier": "Background",
@@ -28400,7 +28383,11 @@
 								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": true, "__tile": null, "defUid": 107, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ true ]
-								}] }
+								}] },
+								{ "__identifier": "hidden", "__type": "Bool", "__value": false, "__tile": null, "defUid": 361, "realEditorValues": [] },
+								{ "__identifier": "triggerId", "__type": "String", "__value": null, "__tile": null, "defUid": 362, "realEditorValues": [] },
+								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 363, "realEditorValues": [] },
+								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 364, "realEditorValues": [] }
 							],
 							"__worldX": 2240,
 							"__worldY": 360
@@ -28467,7 +28454,11 @@
 							"px": [380,160],
 							"fieldInstances": [
 								{ "__identifier": "oscillationAmplitude", "__type": "Float", "__value": 9, "__tile": null, "defUid": 132, "realEditorValues": [] },
-								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.14, "__tile": null, "defUid": 133, "realEditorValues": [] }
+								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.14, "__tile": null, "defUid": 133, "realEditorValues": [] },
+								{ "__identifier": "hidden", "__type": "Bool", "__value": false, "__tile": null, "defUid": 369, "realEditorValues": [] },
+								{ "__identifier": "triggerId", "__type": "String", "__value": null, "__tile": null, "defUid": 370, "realEditorValues": [] },
+								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 371, "realEditorValues": [] },
+								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 372, "realEditorValues": [] }
 							],
 							"__worldX": 2320,
 							"__worldY": 320
@@ -28509,7 +28500,11 @@
 								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": true, "__tile": null, "defUid": 107, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ true ]
-								}] }
+								}] },
+								{ "__identifier": "hidden", "__type": "Bool", "__value": false, "__tile": null, "defUid": 361, "realEditorValues": [] },
+								{ "__identifier": "triggerId", "__type": "String", "__value": null, "__tile": null, "defUid": 362, "realEditorValues": [] },
+								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 363, "realEditorValues": [] },
+								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 364, "realEditorValues": [] }
 							],
 							"__worldX": 2420,
 							"__worldY": 360
@@ -28576,7 +28571,11 @@
 							"px": [760,120],
 							"fieldInstances": [
 								{ "__identifier": "oscillationAmplitude", "__type": "Float", "__value": 9, "__tile": null, "defUid": 132, "realEditorValues": [] },
-								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.14, "__tile": null, "defUid": 133, "realEditorValues": [] }
+								{ "__identifier": "oscillationFrequency", "__type": "Float", "__value": 0.14, "__tile": null, "defUid": 133, "realEditorValues": [] },
+								{ "__identifier": "hidden", "__type": "Bool", "__value": false, "__tile": null, "defUid": 369, "realEditorValues": [] },
+								{ "__identifier": "triggerId", "__type": "String", "__value": null, "__tile": null, "defUid": 370, "realEditorValues": [] },
+								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 371, "realEditorValues": [] },
+								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 372, "realEditorValues": [] }
 							],
 							"__worldX": 2700,
 							"__worldY": 280
@@ -28833,7 +28832,40 @@
 					"seed": 423675,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "Checkpoint",
+							"__grid": [10,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FEAE34",
+							"iid": "de106720-e4f0-11f1-947c-7d3a677c1b8e",
+							"width": 20,
+							"height": 20,
+							"defUid": 129,
+							"px": [200,200],
+							"fieldInstances": [],
+							"__worldX": 2940,
+							"__worldY": 360
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [5,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "bc72a3c0-e4f0-11f1-947c-af63bd1e304d",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [100,200],
+							"fieldInstances": [],
+							"__worldX": 2840,
+							"__worldY": 360
+						}
+					]
 				},
 				{
 					"__identifier": "Background",
