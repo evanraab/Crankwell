@@ -565,6 +565,7 @@ function GameScene:resetBosses(level_name)
             spawn(rect.x + entity.position.x, rect.y + entity.position.y, entity, rect)
             for _, s in ipairs(spritesCreatedSince(before)) do
                 s:setUpdatesEnabled(isRunning)
+                s.levelName = level_name
                 kept[#kept + 1] = s
             end
         end

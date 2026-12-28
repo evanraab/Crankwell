@@ -1,4 +1,5 @@
 local gfx <const> = playdate.graphics
+local ldtk <const> = LDtk
 local enemyImage <const> = gfx.image.new("images/enemies/enemy")
 
 
@@ -220,10 +221,28 @@ end
 -- No-op by default; subclasses use it for patrol limits, ledge checks, etc.
 function Enemy:afterMove(prevX, prevY) end
 
+-- Enemies never leave the room they spawned in (set as self.levelName by GameScene). Pulls a
+-- goal position back so the collide rect stays inside the room; the third return is true
+-- if it had to, which the caller treats like hitting a wall so the enemy turns around.
+-- A future enemy that may cross rooms can set `canLeaveRoom = true`.
+function Enemy:clampToRoom(goalX, goalY)
+    if self.canLeaveRoom or not self.levelName then return goalX, goalY, false end
+    local room = ldtk.get_rect(self.levelName)
+    if not room then return goalX, goalY, false end
+
+    local rx, ry, rw, rh = self:getCollideBounds()
+    local minX, maxX = room.x - rx, room.x + room.width - rx - rw
+    local minY, maxY = room.y - ry, room.y + room.height - ry - rh
+    local x = math.max(minX, math.min(maxX, goalX))
+    local y = math.max(minY, math.min(maxY, goalY))
+    return x, y, (x ~= goalX) or (y ~= goalY)
+end
+
 -- Moves the sprite, resolves collisions, returns true if a wall was hit
 function Enemy:moveAndCollide(prevX, prevY)
-    local _, _, collisions, length = self:moveWithCollisions(prevX + self.xVelocity, prevY + self.yVelocity)
-    local hitWall = false
+    local goalX, goalY, hitBorder = self:clampToRoom(prevX + self.xVelocity, prevY + self.yVelocity)
+    local _, _, collisions, length = self:moveWithCollisions(goalX, goalY)
+    local hitWall = hitBorder
     self.onGround = false
 
     for i = 1, length do
