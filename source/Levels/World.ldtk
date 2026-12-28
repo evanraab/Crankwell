@@ -22983,6 +22983,46 @@
 							],
 							"__worldX": 560,
 							"__worldY": 40
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [25,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "6314c010-e4f0-11f1-b3ec-7d454da3d056",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [500,40],
+							"fieldInstances": [],
+							"__worldX": 700,
+							"__worldY": -280
+						},
+						{
+							"__identifier": "PatrolEnemy",
+							"__grid": [9,21],
+							"__pivot": [0,0],
+							"__tags": ["Enemy"],
+							"__tile": null,
+							"__smartColor": "#FF0044",
+							"iid": "69aad8b0-e4f0-11f1-b3ec-01d19d9131fc",
+							"width": 20,
+							"height": 20,
+							"defUid": 43,
+							"px": [180,420],
+							"fieldInstances": [
+								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1.5, "__tile": null, "defUid": 44, "realEditorValues": [] },
+								{ "__identifier": "maxDistance", "__type": "Float", "__value": 0, "__tile": null, "defUid": 73, "realEditorValues": [{ "id": "V_Float", "params": [0] }] },
+								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] },
+								{ "__identifier": "hidden", "__type": "Bool", "__value": false, "__tile": null, "defUid": 361, "realEditorValues": [] },
+								{ "__identifier": "triggerId", "__type": "String", "__value": null, "__tile": null, "defUid": 362, "realEditorValues": [] },
+								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 363, "realEditorValues": [] },
+								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 364, "realEditorValues": [] }
+							],
+							"__worldX": 380,
+							"__worldY": 100
 						}
 					]
 				},
@@ -28138,22 +28178,6 @@
 								}] }
 							],
 							"__worldX": 1920,
-							"__worldY": 360
-						},
-						{
-							"__identifier": "DebugStart",
-							"__grid": [9,22],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "2f6bc590-e4f0-11f1-b7f3-bbac1311513a",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [180,440],
-							"fieldInstances": [],
-							"__worldX": 1720,
 							"__worldY": 360
 						},
 						{

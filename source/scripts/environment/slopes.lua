@@ -91,6 +91,25 @@ function Slopes.surfaceBelow(px, feetY)
     return surfaceIn(kind, px, left, top, size), kind
 end
 
+-- The slope surface closest to feetY at px, looking at the cells one above, at and one
+-- below the feet. Unlike surfaceBelow this finds a slope whose diagonal is above the feet
+-- (uphill ahead), where the feet's own cell is the empty one under the diagonal. Returns
+-- the surfaceY, or nil when there is no slope there. Slopes only, solid cells are ignored.
+function Slopes.nearestSurface(px, feetY)
+    local best, bestDist
+    local _, _, _, size = cellAt(px, feetY - 1)
+    if not size then return nil end
+    for offset = -size, size, size do
+        local kind, left, top, cellSize = cellAt(px, feetY - 1 + offset)
+        if Slopes.isSlope(kind) then
+            local surface = surfaceIn(kind, px, left, top, cellSize)
+            local dist = math.abs(surface - feetY)
+            if not bestDist or dist < bestDist then best, bestDist = surface, dist end
+        end
+    end
+    return best
+end
+
 function Slopes.isSlope(kind)
     return SLOPE_KINDS[kind] == true
 end

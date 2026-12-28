@@ -8,6 +8,8 @@ class("PatrolEnemy").extends(Enemy)
 PatrolEnemy.PATROL_ENEMY_SHEET = "images/enemies/enemy-table-16-16"
 
 PatrolEnemy.TURN_PAUSE_FRAMES = 20
+-- ground patrollers walk slopes unless the LDtk Bool field `walksSlopes` is set to false
+PatrolEnemy.WALKS_SLOPES = true
 
 PatrolEnemy.DEBUG = false
 local debugProbes = {}
@@ -57,10 +59,11 @@ function PatrolEnemy:isGroundAhead()
     end
 
     -- slope tiles have no sprite: count a slope surface within reach of the leading foot as
-    -- ground (a downhill slope drops about half the hitbox width over that distance)
+    -- ground, above it (uphill) or below it (downhill). A 45 degree slope moves about half
+    -- the hitbox width over that distance.
     if not found and self.walksSlopes then
-        local surface = Slopes.surfaceBelow(probeX, bottom)
-        found = surface ~= nil and surface - bottom <= cw / 2 + SLOPE_LEDGE_REACH
+        local surface = Slopes.nearestSurface(probeX, bottom)
+        found = surface ~= nil and math.abs(surface - bottom) <= cw / 2 + SLOPE_LEDGE_REACH
     end
 
     if PatrolEnemy.DEBUG then
@@ -85,9 +88,8 @@ function PatrolEnemy:isHazardAhead()
         local other = sprites[i]
         if other:getTag() == TAGS.Hazzard then
             -- sprite bounds can be bigger than the hitbox; test the real hitbox
-            local bounds = other:getCollideBounds()
-            local bx, by, bw, bh
-            if bounds then bx, by, bw, bh = bounds:unpack() end
+            -- getCollideBounds returns x, y, w, h as four numbers (nothing without a collide rect)
+            local bx, by, bw, bh = other:getCollideBounds()
             if bw and probeX >= bx and probeX <= bx + bw and probeY >= by and probeY <= by + bh then
                 return true
             end

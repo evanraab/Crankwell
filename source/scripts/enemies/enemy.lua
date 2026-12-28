@@ -291,10 +291,13 @@ end
 -- top is just above its feet; snapToSlopes then lifts it onto it (same trick as the player,
 -- see PlayerCollision:isSlopeStep). Taller walls still block.
 function Enemy:isSlopeStep(other)
-    if not (self.onSlope and other.isWall) then return false end
+    -- level walls are the untagged sprites. `other.isWall` can't be used here: the field set
+    -- in GameScene isn't there on the sprite handed to a collision callback (see IsSolidSprite)
+    if not (self.onSlope and other:getTag() == 0) then return false end
     local _, spriteY = other:getBounds()
-    local _, rectY = other:getCollideBounds()
-    local top = spriteY + rectY
+    local rect = other:getCollideRect() -- relative to the sprite, like self's rect elsewhere
+    if not rect then return false end
+    local top = spriteY + rect.y
     local step = self:getCollideRect().width / 2 + 2
     return top < self.feetBeforeMove and top >= self.feetBeforeMove - step
 end
