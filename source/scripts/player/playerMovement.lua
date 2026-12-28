@@ -112,9 +112,6 @@ function PlayerMovement:handleGroundInput(player)
         player:changeToJumpState()
         return
     end
-    if player.jumpBufferTimer > 0 then
-        player.jumpBufferTimer -= 1
-    end
 
     if player.currentState == "land" and dir == 0 then
         -- let the landing animation finish; it switches to idle on its own

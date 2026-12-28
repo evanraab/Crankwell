@@ -21,6 +21,9 @@ local JUMP_CUT_VELOCITY = -2.5 -- max upward speed once the jump button is relea
 -- Coyote properties
 local COYOTE_FRAMES = 6
 
+-- Jump buffer properties
+local JUMP_BUFFER_FRAMES = 6
+
 -- jump properties
 local SLAM_SHAKE_MAGNITUDE = 4 -- pixels
 local SLAM_SHAKE_FRAMES = 8
@@ -335,6 +338,7 @@ function Player:update()
     self.flutter:updateFlutterFuel()
     self:handlePlayerFall()
     self:handleCoyoteTime()
+    self:updateJumpBuffer()
     self:checkForConsumeJump()
     self:updateFlutterAnimation()
 end
@@ -578,6 +582,19 @@ function Player:changeStateToRun()
     self:changeState("run")
 end
 
+
+-- Remembers an Up press made just before landing so the jump fires on touchdown.
+-- Presses that already do something (ground jump, coyote jump, double jump) aren't buffered.
+function Player:updateJumpBuffer()
+    if self.jumpBufferTimer > 0 then
+        self.jumpBufferTimer -= 1
+    end
+    local pressUsed = self.grounded or self.coyoteTimer > 0
+        or (self.doubleJumpAvailable and self.doubleJumpAbility)
+    if pd.buttonJustPressed(pd.kButtonUp) and not pressUsed then
+        self.jumpBufferTimer = JUMP_BUFFER_FRAMES
+    end
+end
 
 function Player:checkForConsumeJump()
     if self.jumpBufferTimer > 0 and (self.grounded or self.coyoteTimer > 0) then
