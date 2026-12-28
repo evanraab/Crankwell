@@ -28974,24 +28974,7 @@
 					"seed": 423675,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "Checkpoint",
-							"__grid": [10,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FEAE34",
-							"iid": "de106720-e4f0-11f1-947c-7d3a677c1b8e",
-							"width": 20,
-							"height": 20,
-							"defUid": 129,
-							"px": [200,200],
-							"fieldInstances": [],
-							"__worldX": 2940,
-							"__worldY": 360
-						}
-					]
+					"entityInstances": []
 				},
 				{
 					"__identifier": "Background",
