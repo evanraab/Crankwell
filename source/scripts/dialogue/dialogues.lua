@@ -51,4 +51,14 @@ Dialogues = {
     attackHint = {
         "Jump on an enemy to squash them",
     },
+     badBunnyIntro = {
+        "Hey! You stocking up your haypile too?",
+        "What?",
+        "Someone's been taking haypiles from your family?",
+        "Shameful. But maybe we can help each other out.",
+        "Rumor is there's a whole flower field around here with haypiles taller than the mountains.",
+        "Of course someone locked this door. Probably trying to keep people out of their haypile stash too. Can't say I blame them.",
+        "Heard the key is behind me. Been a little too freaked out by how protective everyone is getting so I've been keeping this gate closed.",
+        "If you can get that key, I'll tell you where the haypile is. Sound good?",
+    },
 }
