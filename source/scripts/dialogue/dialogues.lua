@@ -65,7 +65,7 @@ Dialogues = {
         {
             text = "If you can get that key, I'll tell you where the haypile is. Sound good?",
             choices = {
-                { label = "Deal", next = "badBunnyYes", switchId = "EventSwitch" },
+                { label = "Deal", next = "badBunnyYes", switchId = "EventSwitch", npcDialogue = "badBunnyAfterDeal" },
                 { label = "No thanks", next = "badBunnyNo", npcDialogue = "badBunnyOffer" },
             },
         },
@@ -75,10 +75,14 @@ Dialogues = {
         {
             text = "Changed your mind? Get me that key and I'll tell you where the haypile is.",
             choices = {
-                { label = "Deal", next = "badBunnyYes", switchId = "EventSwitch" },
+                { label = "Deal", next = "badBunnyYes", switchId = "EventSwitch", npcDialogue = "badBunnyAfterDeal" },
                 { label = "No thanks", next = "badBunnyNo", npcDialogue = "badBunnyOffer" },
             },
         },
+    },
+    -- what he says every time you talk to him after taking the deal
+    badBunnyAfterDeal = {
+        "Go on, the key's right through there. I'll be here.",
     },
     badBunnyYes = {
         "Great! Knew you looked smart. Key's right behind me. Don't get spooked.",
