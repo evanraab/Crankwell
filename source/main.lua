@@ -23,6 +23,7 @@ import "scripts/libraries/AnimatedSprite"
 import "scripts/effects/deathParticles" -- before enemies: they reference its styles at load time
 import "scripts/effects/dustParticles"
 import "scripts/effects/snow"
+import "scripts/ui/outlinedText" -- before floatingText and checkpoint
 import "scripts/effects/floatingText"
 import "scripts/environment/slopes"
 import "scripts/player/playerCollision"

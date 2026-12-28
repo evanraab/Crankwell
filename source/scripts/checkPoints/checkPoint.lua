@@ -28,7 +28,7 @@ function Checkpoint:init(x, y, entity)
 
     self.prompt = gfx.sprite.new(Checkpoint.makePromptImage())
     self.prompt:setZIndex(Z_INDEXES.Player + 1)
-    self.prompt:moveTo(x + w / 2, y - 14)
+    self.prompt:moveTo(x + w / 2, y - 12)
     self.promptShown = false
 
     if Checkpoint.isSaved and Checkpoint.isSaved(self) then
@@ -37,21 +37,13 @@ function Checkpoint:init(x, y, entity)
     end
 end
 
--- Little bubble: down arrow + "Save", shown while the player stands at an unsaved checkpoint
+-- "Save" hint with a down arrow: white outlined text, no bubble (see ui/outlinedText)
 function Checkpoint.makePromptImage()
     if Checkpoint.promptImage then return Checkpoint.promptImage end
-    local img = gfx.image.new(46, 22)
-    gfx.pushContext(img)
-        gfx.setColor(gfx.kColorWhite)
-        gfx.fillRoundRect(0, 0, 46, 22, 4)
-        gfx.setColor(gfx.kColorBlack)
-        gfx.drawRoundRect(0, 0, 46, 22, 4)
-        gfx.fillTriangle(5, 7, 15, 7, 10, 15) -- down arrow
-        gfx.setImageDrawMode(gfx.kDrawModeFillBlack)
-        gfx.drawText("Save", 19, 3)
-    gfx.popContext()
-    Checkpoint.promptImage = img
-    return img
+    Checkpoint.promptImage = OutlinedTextImage("Save", function(ox, oy)
+        gfx.fillTriangle(ox, oy + 4, ox + 9, oy + 4, ox + 4.5, oy + 11) -- down arrow
+    end)
+    return Checkpoint.promptImage
 end
 
 function Checkpoint:setPromptVisible(visible)

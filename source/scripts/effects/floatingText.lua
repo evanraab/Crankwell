@@ -5,23 +5,6 @@ local RISE_PIXELS <const> = 16      -- how far it drifts up over its life
 local START_ABOVE <const> = 22      -- px above the player's centre where it appears
 local MERGE_WINDOW <const> = 20     -- a new amount within this many frames adds to the same popup
 
--- Text with a 1px black outline so it reads on both the black background and white tiles
-local function makeImage(text)
-    local w, h = gfx.getTextSize(text)
-    local image = gfx.image.new(w + 2, h + 2)
-    gfx.pushContext(image)
-    gfx.setImageDrawMode(gfx.kDrawModeFillBlack)
-    for dx = 0, 2 do
-        for dy = 0, 2 do
-            if dx ~= 1 or dy ~= 1 then gfx.drawText(text, dx, dy) end
-        end
-    end
-    gfx.setImageDrawMode(gfx.kDrawModeFillWhite)
-    gfx.drawText(text, 1, 1)
-    gfx.popContext()
-    return image
-end
-
 --- A short "+x" that rises above a target sprite (the player) and disappears.
 --- Amounts added in quick succession stack into one popup instead of overlapping.
 --- @class FloatingAmount : playdate.graphics.sprite
@@ -53,7 +36,7 @@ end
 
 function FloatingAmount:setAmount(amount)
     self.amount = amount
-    self:setImage(makeImage("+" .. amount))
+    self:setImage(OutlinedTextImage("+" .. amount))
 end
 
 function FloatingAmount:follow()
