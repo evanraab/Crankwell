@@ -14,6 +14,10 @@ local gfx <const> = playdate.graphics
 --                                          { label = "No",  next = "helpNo"  } } }
 -- The options show as stacked bubbles above the box on the right; Up/Down moves the arrow, A picks. `next` is another id in dialogues.lua
 -- that then plays (and can ask more questions); with no `next` the dialogue just closes.
+-- A choice can also open doors: switchId = "EventSwitch" opens the SwitchDoors in the current
+-- room whose LDtk switchId field matches (other rooms are not affected, so every room can use
+-- the same id). event = "someEvent"
+-- starts an EventScripts entry instead, for anything fancier (it runs after the box closes).
 -- An optional `id` on a choice is passed to onClosed(choiceId) of the dialogue, along with
 -- DialogueBox.lastChoice, so game code can react to what was picked.
 -- Pick one in dialogues.lua (helperImage = "crank" on the entry) or per trigger with the
@@ -159,6 +163,9 @@ function DialogueBox.update()
             local choice = choices[DialogueBox.cursor]
             DialogueBox.lastChoice = choice.id or choice.label
             DialogueBox.lastChoiceDef = choice
+            -- optional effects of picking this option
+            if choice.switchId then Switch.fireInCurrentRoom(choice.switchId) end -- opens this room's SwitchDoors with that id
+            if choice.event then Events.trigger(choice.event) end    -- EventScripts key; runs once the box closes
             local nextPages = choice.next and Dialogues[choice.next]
             if choice.next and not nextPages then
                 print("DialogueBox: no dialogue with id '" .. tostring(choice.next) .. "'")

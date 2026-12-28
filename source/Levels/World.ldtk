@@ -7050,7 +7050,8 @@
 			{ "id": "FireA", "tileRect": null, "color": 15389866 },
 			{ "id": "FireB", "tileRect": null, "color": 14984818 },
 			{ "id": "DoorA", "tileRect": null, "color": 7552569 },
-			{ "id": "DoorB", "tileRect": null, "color": 4073265 }
+			{ "id": "DoorB", "tileRect": null, "color": 4073265 },
+			{ "id": "EventSwitch", "tileRect": null, "color": 16690740 }
 		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "CameraPeek", "uid": 121, "values": [
 			{ "id": "None", "tileRect": null, "color": 15389866 },
@@ -28072,7 +28073,10 @@
 							"px": [380,420],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "EventSwitch", "__tile": null, "defUid": 86, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["EventSwitch"]
+								}] }
 							],
 							"__worldX": 1920,
 							"__worldY": 340
@@ -28091,28 +28095,12 @@
 							"px": [380,440],
 							"fieldInstances": [
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
+								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "EventSwitch", "__tile": null, "defUid": 86, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["EventSwitch"]
+								}] }
 							],
 							"__worldX": 1920,
-							"__worldY": 360
-						},
-						{
-							"__identifier": "Switch",
-							"__grid": [16,22],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#5D2E2A",
-							"iid": "4eb02530-e4f0-11f1-b239-a3db85dbdb38",
-							"width": 20,
-							"height": 20,
-							"defUid": 87,
-							"px": [320,440],
-							"fieldInstances": [
-								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 90, "realEditorValues": [] },
-								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
-							],
-							"__worldX": 1860,
 							"__worldY": 360
 						},
 						{
