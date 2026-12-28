@@ -1,5 +1,8 @@
 -- All dialogue text, keyed by id. A DialogueTrigger's `dialogueId` field in LDtk
 -- must match one of these keys. Each entry is a list of pages; A advances a page.
+-- A page can be a table to ask a question with choices, each branching to another id:
+--   { text = "Sound good?", choices = { { label = "Yes", next = "idA" }, { label = "No", next = "idB" } } }
+-- A choice with npcDialogue = "<id>" makes the NPC being talked to say that dialogue next time.
 -- Note: playdate's drawText treats *text* as bold and _text_ as italic.
 -- Optional helperImage = "<name>" shows a picture from images/helpers/ above the
 -- box ("crank" turns clockwise, "crank_ccw" counterclockwise). An LDtk helperImage field
@@ -59,6 +62,28 @@ Dialogues = {
         "Rumor is there's a whole flower field around here with haypiles taller than the mountains.",
         "Of course someone locked this door. Probably trying to keep people out of their haypile stash too. Can't say I blame them.",
         "Heard the key is behind me. Been a little too freaked out by how protective everyone is getting so I've been keeping this gate closed.",
-        "If you can get that key, I'll tell you where the haypile is. Sound good?",
+        {
+            text = "If you can get that key, I'll tell you where the haypile is. Sound good?",
+            choices = {
+                { label = "Deal", next = "badBunnyYes" },
+                { label = "No thanks", next = "badBunnyNo", npcDialogue = "badBunnyOffer" },
+            },
+        },
+    },
+    -- what he says if you talk to him again after declining: straight back to the question
+    badBunnyOffer = {
+        {
+            text = "Changed your mind? Get me that key and I'll tell you where the haypile is.",
+            choices = {
+                { label = "Deal", next = "badBunnyYes" },
+                { label = "No thanks", next = "badBunnyNo", npcDialogue = "badBunnyOffer" },
+            },
+        },
+    },
+    badBunnyYes = {
+        "Great! Knew you looked smart. Key's right behind me. Don't get spooked.",
+    },
+    badBunnyNo = {
+        "Suit yourself. The offer stands if you change your mind.",
     },
 }

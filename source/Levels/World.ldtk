@@ -20234,24 +20234,7 @@
 					"seed": 5599064,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugStart",
-							"__grid": [11,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "2f6bc590-e4f0-11f1-b7f3-bbac1311513a",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [220,200],
-							"fieldInstances": [],
-							"__worldX": 2160,
-							"__worldY": -360
-						}
-					]
+					"entityInstances": []
 				},
 				{
 					"__identifier": "Background",
@@ -28052,7 +28035,7 @@
 						},
 						{
 							"__identifier": "Npc",
-							"__grid": [15,22],
+							"__grid": [14,22],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
@@ -28061,7 +28044,7 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 296,
-							"px": [300,440],
+							"px": [280,440],
 							"fieldInstances": [
 								{ "__identifier": "kind", "__type": "String", "__value": "badBunny", "__tile": null, "defUid": 297, "realEditorValues": [{
 									"id": "V_String",
@@ -28072,7 +28055,7 @@
 									"params": ["badBunnyIntro"]
 								}] }
 							],
-							"__worldX": 1840,
+							"__worldX": 1820,
 							"__worldY": 360
 						},
 						{
@@ -28130,6 +28113,22 @@
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
 							],
 							"__worldX": 1860,
+							"__worldY": 360
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [9,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "2f6bc590-e4f0-11f1-b7f3-bbac1311513a",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [180,440],
+							"fieldInstances": [],
+							"__worldX": 1720,
 							"__worldY": 360
 						}
 					]

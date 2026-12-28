@@ -9,6 +9,8 @@ local gfx <const> = pd.graphics
 --   image          path of a still PNG (no extension)
 --   sheet          instead of image: a "-table-W-H" sprite sheet, looped as an idle animation
 --                  (path with the -table-W-H part, no extension, like the enemy sheets)
+--   collideRect    optional { x, y, w, h } inside the image, for art with empty margins (the
+--                  default is the whole image, which can snag on walls beside a narrow sprite)
 --   frameTicks     optional, with sheet: game frames each sheet frame shows (default 8)
 --   dialogueId     key into Dialogues (scripts/dialogue/dialogues.lua): what they say at first.
 --                  Events can change it later with npc:setDialogue(id).
@@ -23,6 +25,7 @@ NpcTypes = {
     },
     badBunny = {
         image = "images/characters/badBunny/bad-bunny",
+        collideRect = { 18, 4, 30, 60 }, -- the 64x64 image has empty space around the bunny
         dialogueId = "badBunnyIntro",
     },
 }
@@ -102,7 +105,8 @@ function Npc:init(kind, x, y, opts, record)
     self:setImage(image)
     self:setCenter(0.5, 1) -- position = feet, so it stands on whatever y it is given
     self:moveTo(x, y)
-    self:setCollideRect(0, 0, w, h)
+    local cr = def.collideRect
+    if cr then self:setCollideRect(cr[1], cr[2], cr[3], cr[4]) else self:setCollideRect(0, 0, w, h) end
     self:setZIndex(Z_INDEXES.Pickup) -- behind the player
     self:setTag(TAGS.Interactable)    -- the player walks through it
     self:add()
@@ -204,6 +208,9 @@ end
 function Npc:talk()
     local event = self.def.afterTalkEvent
     DialogueBox.show(self.dialogueId, function()
+        -- a choice can change what they say next time (e.g. declining an offer)
+        local picked = DialogueBox.lastChoiceDef
+        if picked and picked.npcDialogue then self:setDialogue(picked.npcDialogue) end
         if event then Events.trigger(event, { npc = self }) end
     end)
 end
