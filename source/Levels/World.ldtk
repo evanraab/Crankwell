@@ -18107,9 +18107,9 @@
 					"id": "V_Bool",
 					"params": [ true ]
 				}] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Light", "__tile": null, "defUid": 300, "realEditorValues": [{
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Medium", "__tile": null, "defUid": 300, "realEditorValues": [{
 					"id": "V_String",
-					"params": ["Light"]
+					"params": ["Medium"]
 				}] }
 			],
 			"layerInstances": [
@@ -18909,8 +18909,14 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
+				}] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Light", "__tile": null, "defUid": 300, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Light"]
+				}] }
 			],
 			"layerInstances": [
 				{
@@ -19498,8 +19504,14 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
+				}] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Light", "__tile": null, "defUid": 300, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Light"]
+				}] }
 			],
 			"layerInstances": [
 				{
@@ -20238,8 +20250,14 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
+				}] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Light", "__tile": null, "defUid": 300, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Light"]
+				}] }
 			],
 			"layerInstances": [
 				{
@@ -23982,8 +24000,14 @@
 			"externalRelPath": null,
 			"fieldInstances": [
 				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
+				{ "__identifier": "Snow", "__type": "Bool", "__value": true, "__tile": null, "defUid": 295, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
+				}] },
+				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "Light", "__tile": null, "defUid": 300, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["Light"]
+				}] }
 			],
 			"layerInstances": [
 				{
