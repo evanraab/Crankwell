@@ -22,8 +22,8 @@ local FRAMES_PER_SECOND <const> = 30
 local MELT_SPEED <const> = 3          -- px/frame the pile retreats upwards once it is stopped
 local BURY_MARGIN <const> = 4         -- the pile kills once it reaches this far above the player's centre
 local RUMBLE_INTERVAL <const> = 75    -- frames between small tremors while the snow is filling
-local COLUMN_WIDTH <const> = 4
-local FRINGE <const> = 6              -- dithered fuzz under the pile's edge
+local COLUMN_WIDTH <const> = 3
+local FRINGE <const> = 10             -- dithered fuzz under the pile's edge
 local Z_PILE <const> = 200            -- over the player (100): you see yourself get buried
 
 --- @class Avalanche
@@ -37,11 +37,15 @@ Avalanche = {
     sprite = nil,
 }
 
-local function bumpFor(column)
-    -- a lumpy but stable edge: a few sines of different lengths
-    return 3 + 2 * math.sin(column * 0.55) + 1.5 * math.sin(column * 1.31 + 1.7)
+-- Rugged, lumpy surface: several sines of different lengths, drifting as the pile grows so
+-- the drifts look like they are building up rather than sliding down as one sheet
+local function bumpFor(column, depth)
+    return 12
+        + 5 * math.sin(column * 0.23 + depth * 0.045)
+        + 4 * math.sin(column * 0.61 - depth * 0.07)
+        + 2.5 * math.sin(column * 1.7 + depth * 0.11)
+        + 1.5 * math.sin(column * 4.3)
 end
-local MAX_BUMP <const> = 6.5
 
 local function createSprite(rect)
     local sprite = gfx.sprite.new()
@@ -50,18 +54,21 @@ local function createSprite(rect)
     sprite:moveTo(rect.x, rect.y)
     sprite:setZIndex(Z_PILE)
     sprite:setUpdatesEnabled(false)
-    sprite.draw = function(_, x, y, w, h)
+    sprite.draw = function()
         local depth = Avalanche.depth
         if depth <= 0 then return end
-        local first = math.max(0, x // COLUMN_WIDTH)
-        local last = math.min((rect.width - 1) // COLUMN_WIDTH, (x + w) // COLUMN_WIDTH)
-        for column = first, last do
-            local bottom = math.floor(depth + bumpFor(column))
-            if bottom > y then
+        -- every column, every time: the engine clips to the screen, and not trusting the
+        -- dirty-rect arguments keeps the pile from vanishing if their space isn't what I think
+        for column = 0, (rect.width - 1) // COLUMN_WIDTH do
+            local bottom = math.floor(depth - 12 + bumpFor(column, depth))
+            if bottom > 0 then
                 gfx.setColor(gfx.kColorWhite)
                 gfx.fillRect(column * COLUMN_WIDTH, 0, COLUMN_WIDTH, bottom)
-                gfx.setDitherPattern(0.5, gfx.image.kDitherTypeBayer8x8)
-                gfx.fillRect(column * COLUMN_WIDTH, bottom, COLUMN_WIDTH, FRINGE)
+                -- loose, crumbly snow under the edge, thinning out downwards
+                gfx.setDitherPattern(0.75, gfx.image.kDitherTypeBayer8x8)
+                gfx.fillRect(column * COLUMN_WIDTH, bottom, COLUMN_WIDTH, FRINGE // 2)
+                gfx.setDitherPattern(0.4, gfx.image.kDitherTypeBayer8x8)
+                gfx.fillRect(column * COLUMN_WIDTH, bottom + FRINGE // 2, COLUMN_WIDTH, FRINGE // 2)
             end
         end
         gfx.setColor(gfx.kColorWhite) -- back to a solid colour
