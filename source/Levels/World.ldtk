@@ -11,7 +11,7 @@
 	"iid": "f591a1f0-6fc0-11f1-96f2-499613078d18",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 387,
+	"nextUid": 388,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -5600,12 +5600,12 @@
 			]
 		},
 		{
-			"identifier": "AvalancheTrigger",
+			"identifier": "EventTrigger",
 			"uid": 384,
 			"tags": [],
 			"exportToToc": false,
 			"allowOutOfBounds": false,
-			"doc": "Avalanche event: a start zone (player touches it, snow starts filling the room) and a stop zone (reaching it ends the avalanche)",
+			"doc": "Runs an event from eventScripts.lua when the player enters the area",
 			"width": 20,
 			"height": 20,
 			"resizableX": true,
@@ -5634,8 +5634,8 @@
 			"pivotY": 0,
 			"fieldDefs": [
 				{
-					"identifier": "action",
-					"doc": "start: running into it starts the avalanche. stop: reaching it ends it (default start)",
+					"identifier": "eventId",
+					"doc": "Event to run: a key in eventScripts.lua, e.g. avalanche",
 					"__type": "String",
 					"uid": 385,
 					"type": "F_String",
@@ -5660,9 +5660,46 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "once",
+					"doc": "true: only runs once per session. false: runs every time the player enters",
+					"__type": "Bool",
+					"uid": 387,
+					"type": "F_Bool",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "Hidden",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
 					"defaultOverride": {
-						"id": "V_String",
-						"params": ["start"]
+						"id": "V_Bool",
+						"params": [ true ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -5674,8 +5711,8 @@
 					"tilesetUid": null
 				},
 				{
-					"identifier": "fillSeconds",
-					"doc": "Start trigger only: seconds for the snow to fill the room from top to bottom (default 60)",
+					"identifier": "duration",
+					"doc": "Optional seconds, for events that use it. avalanche: time for the snow to fill the room (default 60)",
 					"__type": "Float",
 					"uid": 386,
 					"type": "F_Float",
@@ -24129,7 +24166,7 @@
 					"gridTiles": [],
 					"entityInstances": [
 						{
-							"__identifier": "AvalancheTrigger",
+							"__identifier": "EventTrigger",
 							"__grid": [17,55],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -24141,11 +24178,15 @@
 							"defUid": 384,
 							"px": [340,1100],
 							"fieldInstances": [
-								{ "__identifier": "action", "__type": "String", "__value": "stop", "__tile": null, "defUid": 385, "realEditorValues": [{
+								{ "__identifier": "eventId", "__type": "String", "__value": "avalancheStop", "__tile": null, "defUid": 385, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["stop"]
+									"params": [ "avalancheStop" ]
 								}] },
-								{ "__identifier": "fillSeconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 386, "realEditorValues": [] }
+								{ "__identifier": "once", "__type": "Bool", "__value": false, "__tile": null, "defUid": 387, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ false ]
+								}] },
+								{ "__identifier": "duration", "__type": "Float", "__value": null, "__tile": null, "defUid": 386, "realEditorValues": [] }
 							],
 							"__worldX": 1880,
 							"__worldY": 1740
@@ -24448,7 +24489,7 @@
 							"__worldY": 880
 						},
 						{
-							"__identifier": "AvalancheTrigger",
+							"__identifier": "EventTrigger",
 							"__grid": [14,2],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -24460,11 +24501,12 @@
 							"defUid": 384,
 							"px": [280,40],
 							"fieldInstances": [
-								{ "__identifier": "action", "__type": "String", "__value": "start", "__tile": null, "defUid": 385, "realEditorValues": [{
+								{ "__identifier": "eventId", "__type": "String", "__value": "avalanche", "__tile": null, "defUid": 385, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["start"]
+									"params": [ "avalanche" ]
 								}] },
-								{ "__identifier": "fillSeconds", "__type": "Float", "__value": 60, "__tile": null, "defUid": 386, "realEditorValues": [{ "id": "V_Float", "params": [60] }] }
+								{ "__identifier": "once", "__type": "Bool", "__value": true, "__tile": null, "defUid": 387, "realEditorValues": [] },
+								{ "__identifier": "duration", "__type": "Float", "__value": 60, "__tile": null, "defUid": 386, "realEditorValues": [{ "id": "V_Float", "params": [60] }] }
 							],
 							"__worldX": 1820,
 							"__worldY": 680

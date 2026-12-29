@@ -95,6 +95,7 @@ import "scripts/dialogue/dialogues"
 import "scripts/dialogue/dialogueBox"
 import "scripts/dialogue/dialogueTrigger"
 import "scripts/events/events"
+import "scripts/events/eventTrigger"
 import "scripts/events/avalanche"
 import "scripts/events/eventScripts"
 import "scripts/npcs/npc" -- after promptBubble: uses its "A" bubble image

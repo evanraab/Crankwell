@@ -10,14 +10,19 @@ EventScripts = EventScripts or {}
 
 -- The avalanche (see avalanche.lua): the player freezes as the room rumbles and the snow starts
 -- to come down, then they get control back and have to outrun the pile to the stop zone.
--- context: { level, rect, seconds } from the AvalancheTrigger that was touched.
+-- Started by an EventTrigger; its `duration` is how many seconds the room takes to fill.
 EventScripts.avalanche = function(ev, context)
     ev:lockPlayer()
     Avalanche.begin(context.level, context.rect)
     ev:shake(4, 90)
     ev:wait(90)
-    Avalanche.startFilling(context.seconds)
+    Avalanche.startFilling(context.duration)
     ev:unlockPlayer()
+end
+
+-- Reaching the safe spot ends the avalanche. Its EventTrigger has once = false.
+EventScripts.avalancheStop = function()
+    Avalanche.stop()
 end
 
 -- First boss beaten: it stumbles to the right side of the room and blows up, and the

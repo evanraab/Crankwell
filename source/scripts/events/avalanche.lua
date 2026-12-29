@@ -5,14 +5,14 @@ local gfx <const> = playdate.graphics
 -- the floor. If it reaches the player they are buried (death + respawn). Reaching the stop
 -- zone (bottom right of the room) ends it and the snow melts away.
 --
--- Place `AvalancheTrigger` entities in LDtk (resize them to set the area):
---   action        (String) "start" (default): touching it starts the avalanche.
---                          "stop": touching it, while it is running, ends it safely.
---   fillSeconds   (Float)  start only: seconds for the snow to fill the room from top to
---                          bottom. Default 60. Lower = harder.
+-- Set it up in LDtk with two `EventTrigger` entities (see eventTrigger.lua):
+--   start zone: eventId = "avalanche". `duration` = seconds for the snow to fill the room
+--               from top to bottom. Default 60. Lower = harder.
+--   stop zone:  eventId = "avalancheStop", once = false (so reaching it early or dying
+--               doesn't use it up). Does nothing unless the snow is filling the room.
 --
--- The scripted opening (freeze, rumble) is EventScripts.avalanche in eventScripts.lua. This
--- file owns what happens afterwards: the rising pile, the death check, the reset after death.
+-- Both scripts are in eventScripts.lua. This file owns what happens between them: the
+-- growing pile, the death check, the reset after death.
 -- Dying (or leaving the room) resets everything, so touching the start zone again re-runs it.
 
 local EVENT_ID <const> = "avalanche"
@@ -83,7 +83,6 @@ end
 
 -- Snow starts falling heavily, but the pile hasn't started to grow yet
 function Avalanche.begin(level, rect)
-    Avalanche.reset(true)
     Avalanche.phase = "intro"
     Avalanche.level = level
     Avalanche.rect = rect
@@ -111,9 +110,10 @@ function Avalanche.stop()
     Snow.setHeavy(false)
 end
 
--- Throws the avalanche away entirely and lets it be triggered again.
--- `keepEvent` is for Avalanche.begin, which has just claimed the event itself.
-function Avalanche.reset(keepEvent)
+-- Throws the avalanche away entirely. If the player hadn't beaten it yet, it can be triggered
+-- again; once beaten (melting, or long over) it stays gone for the session.
+function Avalanche.reset()
+    if Avalanche.wantsSnow() then Events.fired[EVENT_ID] = nil end
     if Avalanche.sprite then
         Avalanche.sprite:remove()
         Avalanche.sprite = nil
@@ -126,7 +126,6 @@ function Avalanche.reset(keepEvent)
     Avalanche.level = nil
     Avalanche.rect = nil
     Avalanche.depth = 0
-    if not keepEvent then Events.fired[EVENT_ID] = nil end
 end
 
 -- Whether the room should have snowfall right now (read by main.lua for Snow.update)
@@ -142,10 +141,6 @@ end
 -- Per frame
 --------------------------------------------------------------------------------
 
-local function finishMelt()
-    Avalanche.reset(true) -- the event stays "fired": it was beaten, it never comes back
-end
-
 function Avalanche.update()
     local phase = Avalanche.phase
     if not phase then return end
@@ -154,17 +149,16 @@ function Avalanche.update()
     local player = scene and scene.player
     if not player then return end
 
-    -- left the room: once the avalanche is beaten that's just the end of it. Before that
-    -- (walked back out, or moved elsewhere) it starts over next time.
+    -- left the room: the snow is gone (reset decides whether it can start over)
     if scene.level_name ~= Avalanche.level then
-        if phase == "melting" then finishMelt() else Avalanche.reset() end
+        Avalanche.reset()
         return
     end
 
     if phase == "melting" then
         Avalanche.depth -= MELT_SPEED
         if Avalanche.depth <= 0 then
-            finishMelt()
+            Avalanche.reset()
         else
             Avalanche.sprite:markDirty()
         end
@@ -186,54 +180,5 @@ function Avalanche.update()
     local pileBottom = Avalanche.rect.y + Avalanche.depth
     if pileBottom >= player.y - BURY_MARGIN then
         player:die()
-    end
-end
-
---------------------------------------------------------------------------------
--- The LDtk entity: start and stop zones
---------------------------------------------------------------------------------
-
---- @class AvalancheTrigger : playdate.graphics.sprite
---- @overload fun(...): AvalancheTrigger
-AvalancheTrigger = {}
-class("AvalancheTrigger").extends(gfx.sprite)
-
-function AvalancheTrigger:init(x, y, entity)
-    AvalancheTrigger.super.init(self)
-    local fields = entity.fields or {}
-    self.action = fields.action == "stop" and "stop" or "start"
-    self.fillSeconds = fields.fillSeconds
-
-    local w = (entity.size and entity.size.width) or 20
-    local h = (entity.size and entity.size.height) or 20
-    self.areaX, self.areaY, self.areaW, self.areaH = x, y, w, h
-
-    -- no image, collisions off: update() checks the area for the player instead
-    self:setCenter(0, 0)
-    self:setSize(w, h)
-    self:moveTo(x, y)
-    self:setCollisionsEnabled(false)
-    self:add()
-end
-
-function AvalancheTrigger:update()
-    for _, s in ipairs(gfx.sprite.querySpritesInRect(self.areaX, self.areaY, self.areaW, self.areaH)) do
-        if s:getTag() == TAGS.Player and not s.dead then
-            self:fire()
-            return
-        end
-    end
-end
-
-function AvalancheTrigger:fire()
-    local scene = Events.scene
-    if self.action == "stop" then
-        Avalanche.stop()
-    elseif not Avalanche.isActive() then
-        Events.trigger(EVENT_ID, {
-            level = scene.level_name,
-            rect = scene.levelRect,
-            seconds = self.fillSeconds,
-        })
     end
 end

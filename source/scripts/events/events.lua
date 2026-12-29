@@ -8,9 +8,11 @@ local gfx <const> = playdate.graphics
 -- Each event script is a plain function(ev, context) that runs as a coroutine: it can wait
 -- across frames with ev:wait(frames), ev:say(dialogueId), ev:walkEnemyTo(...) etc. and reads
 -- top to bottom like a little cutscene. Only one event runs at a time; any triggered while
--- one is running wait their turn. An event only ever fires once per play session.
+-- one is running wait their turn. An event only ever fires once per play session, unless it
+-- is triggered as repeatable.
 --
 -- Hooking an action up to an event:
+--   * Entering an area: place an EventTrigger in LDtk and set its `eventId` field.
 --   * Bosses: set the LDtk String field `defeatEvent` on the boss to an event id.
 --   * Anything else: call Events.trigger(id, context) from the code where it happens.
 Events = {
@@ -244,9 +246,23 @@ function Events.hasFired(id)
     return Events.fired[id] == true
 end
 
+local function isPending(id)
+    if Events.active and Events.active.id == id then return true end
+    for _, queued in ipairs(Events.queue) do
+        if queued.id == id then return true end
+    end
+    return false
+end
+
 -- Starts event `id` (a key in EventScripts). Returns false if it already fired or doesn't exist.
-function Events.trigger(id, context)
-    if not id or id == "" or Events.fired[id] then return false end
+-- `repeatable` (optional): run it even if it fired before, as long as it isn't still running.
+function Events.trigger(id, context, repeatable)
+    if not id or id == "" then return false end
+    if repeatable then
+        if isPending(id) then return false end
+    elseif Events.fired[id] then
+        return false
+    end
     local script = EventScripts[id]
     if not script then
         print("Events: no event script named '" .. tostring(id) .. "'")
