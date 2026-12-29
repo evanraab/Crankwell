@@ -8,6 +8,18 @@ local TILE_SIZE <const> = 20
 
 EventScripts = EventScripts or {}
 
+-- The avalanche (see avalanche.lua): the player freezes as the room rumbles and the snow starts
+-- to come down, then they get control back and have to outrun the pile to the stop zone.
+-- context: { level, rect, seconds } from the AvalancheTrigger that was touched.
+EventScripts.avalanche = function(ev, context)
+    ev:lockPlayer()
+    Avalanche.begin(context.level, context.rect)
+    ev:shake(4, 90)
+    ev:wait(90)
+    Avalanche.startFilling(context.seconds)
+    ev:unlockPlayer()
+end
+
 -- First boss beaten: it stumbles to the right side of the room and blows up, and the
 -- hub guide pops out of the explosion. The player can walk up and talk to them after.
 EventScripts.firstBossDefeated = function(ev, context)

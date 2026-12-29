@@ -95,6 +95,7 @@ import "scripts/dialogue/dialogues"
 import "scripts/dialogue/dialogueBox"
 import "scripts/dialogue/dialogueTrigger"
 import "scripts/events/events"
+import "scripts/events/avalanche"
 import "scripts/events/eventScripts"
 import "scripts/npcs/npc" -- after promptBubble: uses its "A" bubble image
 import "scripts/ui/mapScreen"
@@ -191,6 +192,7 @@ function playdate.update()
    gfx.sprite.update()
    GameScene:update()
    Events.update() -- runs the current scripted event, if any, one frame
+   Avalanche.update() -- the snow pile after the avalanche event has set it off
 
    playdate.timer.updateTimers()
 
@@ -202,7 +204,7 @@ function playdate.update()
       PatrolEnemy.drawDebug()
    end
 
-   Snow.update(Snow.isSnowy(GameScene.level_name)) -- reads the camera's draw offset for parallax
+   Snow.update(Snow.isSnowy(GameScene.level_name) or Avalanche.wantsSnow()) -- reads the camera's draw offset for parallax
 
    gfx.pushContext()
    gfx.setDrawOffset(0, 0)

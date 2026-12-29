@@ -74,6 +74,7 @@ local entitySpawners <const> = {
     ArmoredEnemy = function(x, y, e) ArmoredEnemy(x, y, e) end,
     FlyingEnemy = function(x, y, e) FlyingEnemy(x, y, e) end,
     AmbushTrigger = function(x, y, e) AmbushTrigger(x, y, e) end,
+    AvalancheTrigger = function(x, y, e) AvalancheTrigger(x, y, e) end,
     Ability = function(x, y, e) Ability(x, y, e) end,
     Key = function(x, y, e) Key(x, y, e) end,
     KeyDoor = function(x, y, e) KeyDoor(x, y, e) end,
@@ -626,6 +627,7 @@ function GameScene:getDoorArrivalPoint(level_name, entityIid)
 end
 
 function GameScene:resetPlayer()
+    Avalanche.reset() -- buried or otherwise gone: the snow is cleared and can be triggered again
     self:setActiveLevel(self:getRespawnLevel(), true)  -- may be a different room than the one the player died in
     local x, y = self:getRespawnPoint()           -- after the level loads: its PlayerStart is read on load
     TriggeredPlatform.resetAll()

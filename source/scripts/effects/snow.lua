@@ -11,6 +11,12 @@ Snow.MAX_FLAKES = 26        -- flakes on screen at full density
 Snow.SPAWN_CHANCE = 0.35    -- chance per frame to add a flake while below MAX_FLAKES
 Snow.COLOR = gfx.kColorWhite -- try gfx.kColorXOR to keep flakes visible over white tiles
 
+-- Heavy mode (see Snow.setHeavy): a blizzard for scripted moments like the avalanche
+Snow.HEAVY_MAX_FLAKES = 110
+Snow.HEAVY_SPAWN_PER_FRAME = 4
+Snow.HEAVY_SPEED = 2.4      -- fall speed multiplier
+Snow.HEAVY_WIND = 0.9       -- sideways push, px/frame
+
 local SCREEN_W <const> = 400
 local SCREEN_H <const> = 240
 local MARGIN <const> = 4
@@ -18,6 +24,8 @@ local CUT_DISTANCE <const> = 60 -- a bigger camera jump in one frame is a cut (d
 
 local flakes = {}
 local alive = 0
+local heavy = false
+local maxFlakes = Snow.MAX_FLAKES   -- current cap: MAX_FLAKES, or HEAVY_MAX_FLAKES in heavy mode
 local lastOx, lastOy
 
 local function spawn(f, anywhere)
@@ -28,14 +36,29 @@ local function spawn(f, anywhere)
     f.y = anywhere and math.random(-MARGIN, SCREEN_H) or -math.random(1, MARGIN)
     f.vy = (f.near and 0.6 or 0.3) + math.random() * 0.3
     f.drift = (math.random() - 0.5) * 0.15       -- slight steady sideways wind
+    if heavy then
+        f.vy *= Snow.HEAVY_SPEED
+        f.drift = f.drift + Snow.HEAVY_WIND * (0.5 + math.random() * 0.5)
+    end
     f.phase = math.random() * 6.283
     f.swaySpeed = 0.03 + math.random() * 0.04
     f.sway = f.near and 0.35 or 0.2
     alive += 1
 end
 
-for i = 1, Snow.MAX_FLAKES do
+for i = 1, Snow.HEAVY_MAX_FLAKES do
     flakes[i] = { alive = false }
+end
+
+--- Switches between normal snowfall and a heavy blizzard (more flakes, faster, blown sideways).
+--- Turning it off lets the extra flakes fall out of view.
+function Snow.setHeavy(on)
+    heavy = on and true or false
+    maxFlakes = heavy and Snow.HEAVY_MAX_FLAKES or Snow.MAX_FLAKES
+end
+
+function Snow.isHeavy()
+    return heavy
 end
 
 --- Whether the given level has snow ticked in LDtk.
@@ -62,8 +85,8 @@ function Snow.update(enabled)
             local out = f.y > SCREEN_H + MARGIN or f.y < -MARGIN * 4
                 or f.x < -MARGIN or f.x > SCREEN_W + MARGIN
             if out then
-                if not enabled then
-                    f.alive = false -- snow is stopping: let it leave
+                if not enabled or alive > maxFlakes then
+                    f.alive = false -- snow is stopping (or thinning out): let it leave
                     alive -= 1
                 elseif f.y > SCREEN_H + MARGIN then
                     f.y = -MARGIN
@@ -79,14 +102,19 @@ function Snow.update(enabled)
         end
     end
 
-    if enabled and alive < Snow.MAX_FLAKES then
+    if enabled and alive < maxFlakes then
         -- first flakes of a fresh snowfall scatter over the screen so it doesn't start empty
         local anywhere = alive == 0
+        local budget = heavy and Snow.HEAVY_SPAWN_PER_FRAME or 1
         for _, f in ipairs(flakes) do
-            if not f.alive and (anywhere or math.random() < Snow.SPAWN_CHANCE) then
+            if alive >= maxFlakes then break end
+            if not f.alive and (anywhere or heavy or math.random() < Snow.SPAWN_CHANCE) then
                 spawn(f, anywhere)
-                if not anywhere then break end
-                if alive >= Snow.MAX_FLAKES // 2 then break end -- seed half, the rest falls in
+                if not anywhere then
+                    budget -= 1
+                    if budget <= 0 then break end
+                end
+                if alive >= maxFlakes // 2 and anywhere then break end -- seed half, the rest falls in
             end
         end
     end
@@ -112,4 +140,5 @@ end
 function Snow.clear()
     for _, f in ipairs(flakes) do f.alive = false end
     alive = 0
+    Snow.setHeavy(false)
 end
