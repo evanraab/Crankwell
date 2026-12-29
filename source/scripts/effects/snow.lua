@@ -13,7 +13,7 @@ Snow.COLOR = gfx.kColorWhite -- try gfx.kColorXOR to keep flakes visible over wh
 
 -- Heavy mode (see Snow.setHeavy): a blizzard for scripted moments like the avalanche
 Snow.HEAVY_MAX_FLAKES = 110
-Snow.HEAVY_SPAWN_PER_FRAME = 4
+Snow.HEAVY_SPAWN_PER_FRAME = 1
 Snow.HEAVY_SPEED = 2.4      -- fall speed multiplier
 Snow.HEAVY_WIND = 0.9       -- sideways push, px/frame
 
@@ -103,8 +103,9 @@ function Snow.update(enabled)
     end
 
     if enabled and alive < maxFlakes then
-        -- first flakes of a fresh snowfall scatter over the screen so it doesn't start empty
-        local anywhere = alive == 0
+        -- first flakes of a fresh snowfall scatter over the screen so it doesn't start empty.
+        -- A blizzard is meant to be seen starting, so it always comes in from the top.
+        local anywhere = alive == 0 and not heavy
         local budget = heavy and Snow.HEAVY_SPAWN_PER_FRAME or 1
         for _, f in ipairs(flakes) do
             if alive >= maxFlakes then break end

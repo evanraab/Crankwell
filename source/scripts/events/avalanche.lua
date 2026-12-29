@@ -13,11 +13,14 @@ local gfx <const> = playdate.graphics
 --
 -- Both scripts are in eventScripts.lua. This file owns what happens between them: the
 -- growing pile, the death check, the reset after death.
--- Dying (or leaving the room) resets everything, so touching the start zone again re-runs it.
+--
+-- Dying once the snow is filling the room is a retry: GameScene puts the player back where they
+-- got control, respawns this room's enemies and calls Avalanche.restart(), which skips the
+-- opening. Leaving the room before the stop zone resets it all, so the start zone works again.
 
 local EVENT_ID <const> = "avalanche"
 
-local DEFAULT_FILL_SECONDS <const> = 60
+local DEFAULT_FILL_SECONDS <const> = 30
 local FRAMES_PER_SECOND <const> = 30
 local MELT_SPEED <const> = 3          -- px/frame the pile retreats upwards once it is stopped
 local BURY_MARGIN <const> = 4         -- the pile kills once it reaches this far above the player's centre
@@ -35,16 +38,55 @@ Avalanche = {
     speed = 0,       -- px per frame the pile grows while filling
     tremor = 0,
     sprite = nil,
+    retry = nil,     -- { level, x, y }: where dying puts the player, while the snow is filling
 }
 
--- Rugged, lumpy surface: several sines of different lengths, drifting as the pile grows so
--- the drifts look like they are building up rather than sliding down as one sheet
-local function bumpFor(column, depth)
-    return 12
-        + 5 * math.sin(column * 0.23 + depth * 0.045)
-        + 4 * math.sin(column * 0.61 - depth * 0.07)
-        + 2.5 * math.sin(column * 1.7 + depth * 0.11)
+-- The pile is a plain white block with a rugged strip along its lower edge. Drawing that strip
+-- column by column is slow on the device, so each shape is drawn into an image the first time
+-- it's needed and reused from then on. The pile steps through the shapes as it grows, so the
+-- drifts look like they are building up rather than sliding down as one sheet.
+local EDGE_SHAPES <const> = 20
+local EDGE_STEP <const> = 7           -- px of growth before moving on to the next shape
+local EDGE_MIDDLE <const> = 12        -- where the average edge sits within the strip
+local EDGE_HEIGHT <const> = 25 + FRINGE
+local edgeCache = { width = nil, images = {} }
+
+-- Lumps from several sines of different lengths. Whole multiples of `turn`, so the last shape
+-- leads smoothly back into the first.
+local function bumpFor(column, turn)
+    return EDGE_MIDDLE
+        + 5 * math.sin(column * 0.23 + turn)
+        + 4 * math.sin(column * 0.61 - turn * 2)
+        + 2.5 * math.sin(column * 1.7 + turn * 3)
         + 1.5 * math.sin(column * 4.3)
+end
+
+local function edgeImage(width, depth)
+    if edgeCache.width ~= width then
+        edgeCache.width = width
+        edgeCache.images = {}
+    end
+    local shape = math.floor(depth / EDGE_STEP) % EDGE_SHAPES
+    local image = edgeCache.images[shape]
+    if image then return image end
+
+    image = gfx.image.new(width, EDGE_HEIGHT)
+    gfx.pushContext(image)
+    local turn = shape / EDGE_SHAPES * 2 * math.pi
+    for column = 0, (width - 1) // COLUMN_WIDTH do
+        local x = column * COLUMN_WIDTH
+        local bottom = math.max(0, math.floor(bumpFor(column, turn)))
+        gfx.setColor(gfx.kColorWhite)
+        gfx.fillRect(x, 0, COLUMN_WIDTH, bottom)
+        -- loose, crumbly snow under the edge, thinning out downwards
+        gfx.setDitherPattern(0.75, gfx.image.kDitherTypeBayer8x8)
+        gfx.fillRect(x, bottom, COLUMN_WIDTH, FRINGE // 2)
+        gfx.setDitherPattern(0.4, gfx.image.kDitherTypeBayer8x8)
+        gfx.fillRect(x, bottom + FRINGE // 2, COLUMN_WIDTH, FRINGE // 2)
+    end
+    gfx.popContext()
+    edgeCache.images[shape] = image
+    return image
 end
 
 local function createSprite(rect)
@@ -57,21 +99,12 @@ local function createSprite(rect)
     sprite.draw = function()
         local depth = Avalanche.depth
         if depth <= 0 then return end
-        -- every column, every time: the engine clips to the screen, and not trusting the
-        -- dirty-rect arguments keeps the pile from vanishing if their space isn't what I think
-        for column = 0, (rect.width - 1) // COLUMN_WIDTH do
-            local bottom = math.floor(depth - 12 + bumpFor(column, depth))
-            if bottom > 0 then
-                gfx.setColor(gfx.kColorWhite)
-                gfx.fillRect(column * COLUMN_WIDTH, 0, COLUMN_WIDTH, bottom)
-                -- loose, crumbly snow under the edge, thinning out downwards
-                gfx.setDitherPattern(0.75, gfx.image.kDitherTypeBayer8x8)
-                gfx.fillRect(column * COLUMN_WIDTH, bottom, COLUMN_WIDTH, FRINGE // 2)
-                gfx.setDitherPattern(0.4, gfx.image.kDitherTypeBayer8x8)
-                gfx.fillRect(column * COLUMN_WIDTH, bottom + FRINGE // 2, COLUMN_WIDTH, FRINGE // 2)
-            end
+        local edgeTop = math.floor(depth) - EDGE_MIDDLE
+        if edgeTop > 0 then
+            gfx.setColor(gfx.kColorWhite)
+            gfx.fillRect(0, 0, rect.width, edgeTop)
         end
-        gfx.setColor(gfx.kColorWhite) -- back to a solid colour
+        edgeImage(rect.width, depth):draw(0, edgeTop)
     end
     sprite:add()
     return sprite
@@ -80,6 +113,20 @@ end
 --------------------------------------------------------------------------------
 -- State changes (called by the event script and the stop zone)
 --------------------------------------------------------------------------------
+
+-- Removes the pile and every flake; doesn't touch the retry point or the event's fired state
+local function clearSnow()
+    if Avalanche.sprite then
+        Avalanche.sprite:remove()
+        Avalanche.sprite = nil
+    end
+    if Avalanche.phase then
+        Snow.clear()
+        gfx.sprite.setAlwaysRedraw(false)
+    end
+    Avalanche.phase = nil
+    Avalanche.depth = 0
+end
 
 -- Snow starts falling heavily, but the pile hasn't started to grow yet
 function Avalanche.begin(level, rect)
@@ -95,11 +142,23 @@ function Avalanche.begin(level, rect)
     gfx.sprite.setAlwaysRedraw(true)
 end
 
--- The pile starts creeping down; it reaches the room's floor after `seconds`
+-- The pile starts creeping down; it reaches the room's floor after `seconds`. Where the player
+-- stands right now becomes the retry point.
 function Avalanche.startFilling(seconds)
     if Avalanche.phase ~= "intro" then return end
     seconds = (seconds and seconds > 0) and seconds or DEFAULT_FILL_SECONDS
     Avalanche.speed = Avalanche.rect.height / (seconds * FRAMES_PER_SECOND)
+    Avalanche.phase = "filling"
+    local player = Events.scene.player
+    Avalanche.retry = { level = Avalanche.level, x = player.x, y = player.y }
+end
+
+-- After a death: the old snow is gone and it starts over straight away, at the same speed and
+-- without the opening. The event stays "fired", so standing in the start zone can't replay it.
+function Avalanche.restart()
+    if not Avalanche.retry then return end
+    clearSnow()
+    Avalanche.begin(Avalanche.level, Avalanche.rect)
     Avalanche.phase = "filling"
 end
 
@@ -107,6 +166,7 @@ end
 function Avalanche.stop()
     if Avalanche.phase ~= "filling" then return end
     Avalanche.phase = "melting"
+    Avalanche.retry = nil -- beaten: dying uses the normal checkpoint again
     Snow.setHeavy(false)
 end
 
@@ -114,18 +174,10 @@ end
 -- again; once beaten (melting, or long over) it stays gone for the session.
 function Avalanche.reset()
     if Avalanche.wantsSnow() then Events.fired[EVENT_ID] = nil end
-    if Avalanche.sprite then
-        Avalanche.sprite:remove()
-        Avalanche.sprite = nil
-    end
-    if Avalanche.phase then
-        Snow.clear()
-        gfx.sprite.setAlwaysRedraw(false)
-    end
-    Avalanche.phase = nil
+    clearSnow()
     Avalanche.level = nil
     Avalanche.rect = nil
-    Avalanche.depth = 0
+    Avalanche.retry = nil
 end
 
 -- Whether the room should have snowfall right now (read by main.lua for Snow.update)
@@ -154,21 +206,17 @@ function Avalanche.update()
         Avalanche.reset()
         return
     end
+    if scene.camera.transition then return end -- player is frozen (leaving, or fading back in)
 
     if phase == "melting" then
         Avalanche.depth -= MELT_SPEED
-        if Avalanche.depth <= 0 then
-            Avalanche.reset()
-        else
-            Avalanche.sprite:markDirty()
-        end
+        if Avalanche.depth <= 0 then Avalanche.reset() end
         return
     end
 
     if phase ~= "filling" or player.dead then return end
 
     Avalanche.depth = math.min(Avalanche.depth + Avalanche.speed, Avalanche.rect.height)
-    Avalanche.sprite:markDirty()
 
     Avalanche.tremor += 1
     if Avalanche.tremor >= RUMBLE_INTERVAL then

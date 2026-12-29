@@ -536,13 +536,18 @@ function GameScene:getRespawnPoint()
     return rect.x + 2 * TILE_SIZE, rect.y + 10 * TILE_SIZE
 end
 
--- Fade out, put the player back at the respawn point, reset any living boss, fade in
+-- Fade out, put the player back at the respawn point, reset any living boss, fade in.
+-- Dying in an avalanche is a retry instead: same room, only its enemies come back, and the
+-- snow starts over.
 function GameScene:respawnPlayer()
     self.camera:startRespawnFade(function()
+        local retry = Avalanche.retry
         self.player:revive()
-        self:resetPlayer()
-        self:reviveEnemies() -- killed enemies come back only when the player dies (bosses excluded)
+        self:resetPlayer(retry)
+        -- killed enemies come back only when the player dies (bosses excluded)
+        self:reviveEnemies(retry and retry.level)
         self:resetBosses(self.level_name)
+        if retry then Avalanche.restart() end
     end)
 end
 
@@ -626,10 +631,17 @@ function GameScene:getDoorArrivalPoint(level_name, entityIid)
     error("door target entity " .. tostring(entityIid) .. " not found in " .. level_name)
 end
 
-function GameScene:resetPlayer()
-    Avalanche.reset() -- buried or otherwise gone: the snow is cleared and can be triggered again
-    self:setActiveLevel(self:getRespawnLevel(), true)  -- may be a different room than the one the player died in
-    local x, y = self:getRespawnPoint()           -- after the level loads: its PlayerStart is read on load
+-- `retry` (optional): { level, x, y } to use instead of the checkpoint
+function GameScene:resetPlayer(retry)
+    local x, y
+    if retry then
+        self:setActiveLevel(retry.level, true)
+        x, y = retry.x, retry.y
+    else
+        Avalanche.reset() -- clears any snow left over
+        self:setActiveLevel(self:getRespawnLevel(), true)  -- may be a different room than the one the player died in
+        x, y = self:getRespawnPoint()           -- after the level loads: its PlayerStart is read on load
+    end
     TriggeredPlatform.resetAll()
     TimedPlatform.resetAll() -- also restores Crumbling and Bounce platforms
     RetractingSpike.resetAll()
