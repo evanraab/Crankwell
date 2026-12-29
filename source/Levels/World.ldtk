@@ -13226,6 +13226,22 @@
 							"fieldInstances": [],
 							"__worldX": 3080,
 							"__worldY": 1800
+						},
+						{
+							"__identifier": "Checkpoint",
+							"__grid": [13,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FEAE34",
+							"iid": "77f56c00-e4f0-11f1-9dd3-3fe9293f19f6",
+							"width": 20,
+							"height": 20,
+							"defUid": 129,
+							"px": [260,200],
+							"fieldInstances": [],
+							"__worldX": 3000,
+							"__worldY": 1800
 						}
 					]
 				},
@@ -23941,6 +23957,22 @@
 							"px": [320,200],
 							"fieldInstances": [],
 							"__worldX": 2260,
+							"__worldY": 1800
+						},
+						{
+							"__identifier": "Checkpoint",
+							"__grid": [6,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FEAE34",
+							"iid": "70383880-e4f0-11f1-9dd3-2ff3b5202e2f",
+							"width": 20,
+							"height": 20,
+							"defUid": 129,
+							"px": [120,200],
+							"fieldInstances": [],
+							"__worldX": 2060,
 							"__worldY": 1800
 						}
 					]
