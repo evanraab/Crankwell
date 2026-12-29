@@ -137,6 +137,11 @@ function Snow.draw()
     end
 end
 
+--- Whether no flakes are left on screen.
+function Snow.isEmpty()
+    return alive == 0
+end
+
 --- Removes every flake at once (e.g. a hard scene change).
 function Snow.clear()
     for _, f in ipairs(flakes) do f.alive = false end

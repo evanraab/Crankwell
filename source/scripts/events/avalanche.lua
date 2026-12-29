@@ -3,13 +3,16 @@ local gfx <const> = playdate.graphics
 -- The avalanche set piece: the player touches a start zone, freezes while the room rumbles,
 -- then heavy snow starts piling up from the TOP of the room, a line that creeps down towards
 -- the floor. If it reaches the player they are buried (death + respawn). Reaching the stop
--- zone (bottom right of the room) ends it and the snow melts away.
+-- zone ends it: the snow pours in behind them and seals the way back (see snowSeal.lua).
 --
 -- Set it up in LDtk with two `EventTrigger` entities (see eventTrigger.lua):
 --   start zone: eventId = "avalanche". `duration` = seconds for the snow to fill the room
 --               from top to bottom. Default 60. Lower = harder.
 --   stop zone:  eventId = "avalancheStop", once = false (so reaching it early or dying
 --               doesn't use it up). Does nothing unless the snow is filling the room.
+--               Put its TOP edge where the snow should end, e.g. the bottom of a gap: every
+--               open tile above that line gets filled and becomes solid.
+--   later on:   eventId = "clearAvalancheSnow", anywhere in the game, removes it again.
 --
 -- Both scripts are in eventScripts.lua. This file owns what happens between them: the
 -- growing pile, the death check, the reset after death.
@@ -22,7 +25,8 @@ local EVENT_ID <const> = "avalanche"
 
 local DEFAULT_FILL_SECONDS <const> = 30
 local FRAMES_PER_SECOND <const> = 30
-local MELT_SPEED <const> = 3          -- px/frame the pile retreats upwards once it is stopped
+local POUR_FRAMES <const> = 5         -- how long the snow takes to rush in once the player is safe; much
+                                      -- longer and the gap has scrolled off screen as they fall
 local BURY_MARGIN <const> = 4         -- the pile kills once it reaches this far above the player's centre
 local RUMBLE_INTERVAL <const> = 75    -- frames between small tremors while the snow is filling
 local COLUMN_WIDTH <const> = 3
@@ -31,13 +35,14 @@ local Z_PILE <const> = 200            -- over the player (100): you see yourself
 
 --- @class Avalanche
 Avalanche = {
-    phase = nil,     -- nil (idle) | "intro" | "filling" | "melting"
+    phase = nil,     -- nil (idle) | "intro" | "filling" | "pouring" | "settling"
     level = nil,     -- level the avalanche is happening in
     rect = nil,      -- that level's world rect
     depth = 0,       -- px of snow stacked from the room's top edge
     speed = 0,       -- px per frame the pile grows while filling
     tremor = 0,
     sprite = nil,
+    seal = nil,      -- the SnowSeal room being filled while "pouring"
     retry = nil,     -- { level, x, y }: where dying puts the player, while the snow is filling
 }
 
@@ -89,6 +94,12 @@ local function edgeImage(width, depth)
     return image
 end
 
+-- The rugged edge for snow `depth` px deep in a room `width` px wide: its image, and the y
+-- (from the room's top) to draw it at. Everything above that y is plain white.
+function Avalanche.edge(width, depth)
+    return edgeImage(width, depth), math.floor(depth) - EDGE_MIDDLE
+end
+
 local function createSprite(rect)
     local sprite = gfx.sprite.new()
     sprite:setSize(rect.width, rect.height)
@@ -97,14 +108,13 @@ local function createSprite(rect)
     sprite:setZIndex(Z_PILE)
     sprite:setUpdatesEnabled(false)
     sprite.draw = function()
-        local depth = Avalanche.depth
-        if depth <= 0 then return end
-        local edgeTop = math.floor(depth) - EDGE_MIDDLE
+        if Avalanche.depth <= 0 then return end
+        local edge, edgeTop = Avalanche.edge(rect.width, Avalanche.depth)
         if edgeTop > 0 then
             gfx.setColor(gfx.kColorWhite)
             gfx.fillRect(0, 0, rect.width, edgeTop)
         end
-        edgeImage(rect.width, depth):draw(0, edgeTop)
+        edge:draw(0, edgeTop)
     end
     sprite:add()
     return sprite
@@ -125,6 +135,7 @@ local function clearSnow()
         gfx.sprite.setAlwaysRedraw(false)
     end
     Avalanche.phase = nil
+    Avalanche.seal = nil
     Avalanche.depth = 0
 end
 
@@ -162,16 +173,33 @@ function Avalanche.restart()
     Avalanche.phase = "filling"
 end
 
--- The player made it: the snow stops falling and the pile melts back up out of the room
-function Avalanche.stop()
+-- The player made it: the snow stops falling, and what's up there pours down to world height
+-- `bottomY`, into the open tiles only. See EventScripts.avalancheStop for the rest.
+function Avalanche.pour(bottomY)
     if Avalanche.phase ~= "filling" then return end
-    Avalanche.phase = "melting"
+    local bottom = bottomY - Avalanche.rect.y
+    -- start from the top of the screen if the pile is further up, so all of it is seen
+    local viewTop = Events.scene.camera.y - Avalanche.rect.y
+    local depth = math.min(math.max(Avalanche.depth, viewTop), bottom)
+    Avalanche.sprite:remove() -- the seal's own sprite takes over
+    Avalanche.sprite = nil
+    Avalanche.seal = SnowSeal.start(Avalanche.level, bottom, depth)
+    Avalanche.speed = (Avalanche.seal.bottom - depth) / POUR_FRAMES
+    Avalanche.phase = "pouring"
     Avalanche.retry = nil -- beaten: dying uses the normal checkpoint again
     Snow.setHeavy(false)
 end
 
+function Avalanche.isFilling()
+    return Avalanche.phase == "filling"
+end
+
+function Avalanche.isPouring()
+    return Avalanche.phase == "pouring"
+end
+
 -- Throws the avalanche away entirely. If the player hadn't beaten it yet, it can be triggered
--- again; once beaten (melting, or long over) it stays gone for the session.
+-- again; once beaten (pouring, or long over) it stays gone for the session.
 function Avalanche.reset()
     if Avalanche.wantsSnow() then Events.fired[EVENT_ID] = nil end
     clearSnow()
@@ -208,9 +236,13 @@ function Avalanche.update()
     end
     if scene.camera.transition then return end -- player is frozen (leaving, or fading back in)
 
-    if phase == "melting" then
-        Avalanche.depth -= MELT_SPEED
-        if Avalanche.depth <= 0 then Avalanche.reset() end
+    if phase == "pouring" then
+        local seal = Avalanche.seal
+        seal.depth = math.min(seal.depth + Avalanche.speed, seal.bottom)
+        if seal.depth >= seal.bottom then Avalanche.phase = "settling" end
+        return
+    elseif phase == "settling" then
+        if Snow.isEmpty() then Avalanche.reset() end -- the last flakes have left the screen
         return
     end
 

@@ -394,6 +394,7 @@ function GameScene:loadLevel(level_name)
     Slopes.addLevel(level_name)
     self:spawnEntities(level_name, rect, false)   -- non-enemies
     Events.spawnNpcsForLevel(level_name)          -- characters left here by events
+    SnowSeal.onLevelLoaded(level_name)            -- snow left here by the avalanche
 
     local sprites = {}
     local isRunning = self.runningLevels[level_name]
@@ -501,6 +502,14 @@ function GameScene:setCheckpoint(cp)
         y = cp.levelRespawnY,
         sprite = cp,
     }
+end
+
+-- Makes a spot the respawn point without a Checkpoint there, for events that cut off the way
+-- back to the last one. The next checkpoint touched replaces it as usual.
+function GameScene:setRespawnPoint(level_name, x, y)
+    local old = self.checkpoint
+    if old and old.sprite then old.sprite:deactivate() end
+    self.checkpoint = { level = level_name, x = x, y = y }
 end
 
 -- Called by a Checkpoint as it spawns: true if it's the saved one (its level was unloaded
@@ -658,7 +667,9 @@ function GameScene:spawnEntities(level_name, rect, enemies)
         if (ENEMY_ENTITIES[entity.name] == true) == enemies then
             local x = rect.x + entity.position.x
             local y = rect.y + entity.position.y
-            if entity.fields.killed then
+            if enemies and SnowSeal.isBuried(level_name, x, y) then
+                -- under packed snow: stays away until the snow is cleared
+            elseif entity.fields.killed then
                 local drop = entity.fields.drop
                 if drop and not drop.pickedUp then
                     Drops.spawn(drop, drop.x, drop.y)

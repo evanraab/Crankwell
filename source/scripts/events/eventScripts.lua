@@ -20,9 +20,42 @@ EventScripts.avalanche = function(ev, context)
     ev:unlockPlayer()
 end
 
--- Reaching the safe spot ends the avalanche. Its EventTrigger has once = false.
-EventScripts.avalancheStop = function()
-    Avalanche.stop()
+-- Reaching the safe spot ends the avalanche: the player drops clear with no control while the
+-- snow fills everything above the trigger's top edge, and it's solid from then on. They also
+-- respawn here from now on, since older checkpoints are on the other side of the snow.
+-- Its EventTrigger has once = false.
+EventScripts.avalancheStop = function(ev, context)
+    local player = ev:player()
+    if not Avalanche.isFilling() or player.dead then return end
+    local bottomY = context.area.y
+
+    ev:lockPlayer()
+    Avalanche.pour(bottomY)
+    ev:shake(5, 25)
+
+    -- never turn solid around the player: wait until they've fallen out of the way
+    local frames = 0
+    local function isClear()
+        local _, top = player:getCollideBounds()
+        local _, spriteTop = player:getBounds()
+        return spriteTop + top >= bottomY
+    end
+    ev:waitUntil(function()
+        frames += 1
+        return (isClear() and not Avalanche.isPouring()) or frames > 90
+    end)
+    if not isClear() then player:moveTo(player.x, bottomY + TILE_SIZE) end -- held up by something
+    SnowSeal.makeSolid(context.level)
+
+    ev:waitUntil(function() frames += 1; return player.grounded or frames > 180 end)
+    ev.scene:setRespawnPoint(context.level, player.x, player.y)
+    ev:unlockPlayer()
+end
+
+-- Opens the way back up: removes the snow and its collision, wherever the player is. Nothing
+-- is shown.
+EventScripts.clearAvalancheSnow = function()
+    SnowSeal.removeAll()
 end
 
 -- First boss beaten: it stumbles to the right side of the room and blows up, and the

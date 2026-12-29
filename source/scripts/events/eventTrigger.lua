@@ -11,7 +11,8 @@ local gfx <const> = playdate.graphics
 --   duration (Float)   optional seconds, for events that use it (e.g. "avalanche")
 --
 -- The event script receives this context:
---   { level = level name, rect = its world rect, duration = the field above or nil }
+--   { level = level name, rect = its world rect, duration = the field above or nil,
+--     area = the trigger's own world rect { x, y, width, height } }
 
 --- @class EventTrigger : playdate.graphics.sprite
 --- @overload fun(...): EventTrigger
@@ -54,6 +55,7 @@ function EventTrigger:update()
             level = scene.level_name,
             rect = scene.levelRect,
             duration = self.duration,
+            area = { x = self.areaX, y = self.areaY, width = self.areaW, height = self.areaH },
         }, not self.once)
     end
     self.playerInside = inside
