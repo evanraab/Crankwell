@@ -7359,8 +7359,8 @@
 			"identifier": "Level_0",
 			"iid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0",
 			"uid": 159,
-			"worldX": 5780,
-			"worldY": 1500,
+			"worldX": 5800,
+			"worldY": 2140,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -7593,8 +7593,8 @@
 									"params": ["firstBossDefeated"]
 								}] }
 							],
-							"__worldX": 6100,
-							"__worldY": 1680
+							"__worldX": 6120,
+							"__worldY": 2320
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -7609,8 +7609,8 @@
 							"defUid": 130,
 							"px": [360,120],
 							"fieldInstances": [],
-							"__worldX": 6140,
-							"__worldY": 1620
+							"__worldX": 6160,
+							"__worldY": 2260
 						}
 					]
 				},
@@ -7640,13 +7640,7 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "nw" },
-				{ "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "n" },
-				{ "levelIid": "fe6fb180-e4f0-11f1-925e-c38c26b4bfbe", "dir": "e" },
-				{ "levelIid": "00bbeb70-e4f0-11f1-925e-69ea5b75a242", "dir": "w" },
-				{ "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "s" }
-			]
+			"__neighbours": [ { "levelIid": "fe6fb180-e4f0-11f1-925e-c38c26b4bfbe", "dir": "e" }, { "levelIid": "00bbeb70-e4f0-11f1-925e-69ea5b75a242", "dir": "w" }, { "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "s" } ]
 		},
 		{
 			"identifier": "Level_1",
@@ -11788,8 +11782,8 @@
 			"identifier": "Level_12",
 			"iid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e",
 			"uid": 216,
-			"worldX": 3780,
-			"worldY": 1120,
+			"worldX": 4840,
+			"worldY": 2120,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -12022,8 +12016,8 @@
 							"defUid": 27,
 							"px": [60,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 3840,
-							"__worldY": 1340
+							"__worldX": 4900,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12038,8 +12032,8 @@
 							"defUid": 27,
 							"px": [80,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 3860,
-							"__worldY": 1340
+							"__worldX": 4920,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12054,8 +12048,8 @@
 							"defUid": 27,
 							"px": [120,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 3900,
-							"__worldY": 1340
+							"__worldX": 4960,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12070,8 +12064,8 @@
 							"defUid": 27,
 							"px": [100,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 3880,
-							"__worldY": 1340
+							"__worldX": 4940,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12086,8 +12080,8 @@
 							"defUid": 27,
 							"px": [140,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 3920,
-							"__worldY": 1340
+							"__worldX": 4980,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12102,8 +12096,8 @@
 							"defUid": 27,
 							"px": [160,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 3940,
-							"__worldY": 1340
+							"__worldX": 5000,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12118,8 +12112,8 @@
 							"defUid": 27,
 							"px": [200,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 3980,
-							"__worldY": 1340
+							"__worldX": 5040,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12134,8 +12128,8 @@
 							"defUid": 27,
 							"px": [220,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4000,
-							"__worldY": 1340
+							"__worldX": 5060,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12150,8 +12144,8 @@
 							"defUid": 27,
 							"px": [180,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 3960,
-							"__worldY": 1340
+							"__worldX": 5020,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12166,8 +12160,8 @@
 							"defUid": 27,
 							"px": [240,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4020,
-							"__worldY": 1340
+							"__worldX": 5080,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12182,8 +12176,8 @@
 							"defUid": 27,
 							"px": [260,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4040,
-							"__worldY": 1340
+							"__worldX": 5100,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12198,8 +12192,8 @@
 							"defUid": 27,
 							"px": [280,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4060,
-							"__worldY": 1340
+							"__worldX": 5120,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12214,8 +12208,8 @@
 							"defUid": 27,
 							"px": [300,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4080,
-							"__worldY": 1340
+							"__worldX": 5140,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12230,8 +12224,8 @@
 							"defUid": 27,
 							"px": [320,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4100,
-							"__worldY": 1340
+							"__worldX": 5160,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12246,8 +12240,8 @@
 							"defUid": 27,
 							"px": [340,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4120,
-							"__worldY": 1340
+							"__worldX": 5180,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12262,8 +12256,8 @@
 							"defUid": 27,
 							"px": [360,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4140,
-							"__worldY": 1340
+							"__worldX": 5200,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "Spike",
@@ -12278,8 +12272,8 @@
 							"defUid": 27,
 							"px": [380,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 4160,
-							"__worldY": 1340
+							"__worldX": 5220,
+							"__worldY": 2340
 						},
 						{
 							"__identifier": "FlyingEnemy",
@@ -12301,8 +12295,8 @@
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 371, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 372, "realEditorValues": [] }
 							],
-							"__worldX": 4160,
-							"__worldY": 1260
+							"__worldX": 5220,
+							"__worldY": 2260
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -12326,8 +12320,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 3880,
-							"__worldY": 1220
+							"__worldX": 4940,
+							"__worldY": 2220
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -12351,8 +12345,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 3900,
-							"__worldY": 1220
+							"__worldX": 4960,
+							"__worldY": 2220
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -12376,8 +12370,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 3920,
-							"__worldY": 1220
+							"__worldX": 4980,
+							"__worldY": 2220
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -12401,8 +12395,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 4020,
-							"__worldY": 1200
+							"__worldX": 5080,
+							"__worldY": 2200
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -12426,8 +12420,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 4040,
-							"__worldY": 1200
+							"__worldX": 5100,
+							"__worldY": 2200
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -12451,8 +12445,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 4060,
-							"__worldY": 1200
+							"__worldX": 5120,
+							"__worldY": 2200
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -12467,8 +12461,8 @@
 							"defUid": 130,
 							"px": [20,40],
 							"fieldInstances": [],
-							"__worldX": 3800,
-							"__worldY": 1160
+							"__worldX": 4860,
+							"__worldY": 2160
 						}
 					]
 				},
@@ -12498,14 +12492,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "n" }, { "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "e" }, { "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "se" }, { "levelIid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4", "dir": "n" } ]
+			"__neighbours": [{ "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "nw" }]
 		},
 		{
 			"identifier": "Level_13",
 			"iid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8",
 			"uid": 223,
 			"worldX": 3140,
-			"worldY": 880,
+			"worldY": 1600,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -12751,7 +12745,7 @@
 								}] }
 							],
 							"__worldX": 3520,
-							"__worldY": 1040
+							"__worldY": 1760
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -12773,7 +12767,7 @@
 								}] }
 							],
 							"__worldX": 3520,
-							"__worldY": 1060
+							"__worldY": 1780
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -12795,7 +12789,7 @@
 								}] }
 							],
 							"__worldX": 3520,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "Switch",
@@ -12817,7 +12811,7 @@
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
 							],
 							"__worldX": 3240,
-							"__worldY": 960
+							"__worldY": 1680
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -12833,7 +12827,7 @@
 							"px": [20,200],
 							"fieldInstances": [],
 							"__worldX": 3160,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "PatrolEnemy",
@@ -12860,7 +12854,7 @@
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 364, "realEditorValues": [] }
 							],
 							"__worldX": 3360,
-							"__worldY": 940
+							"__worldY": 1660
 						}
 					]
 				},
@@ -12894,7 +12888,7 @@
 				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "w" },
 				{ "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "e" },
 				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "n" },
-				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "nw" },
+				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "nw" },
 				{ "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "sw" },
 				{ "levelIid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2", "dir": "s" }
 			]
@@ -12904,7 +12898,7 @@
 			"iid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe",
 			"uid": 224,
 			"worldX": 2740,
-			"worldY": 880,
+			"worldY": 1600,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -13103,7 +13097,7 @@
 							"px": [160,220],
 							"fieldInstances": [],
 							"__worldX": 2900,
-							"__worldY": 1100
+							"__worldY": 1820
 						},
 						{
 							"__identifier": "Breakable",
@@ -13119,7 +13113,7 @@
 							"px": [180,220],
 							"fieldInstances": [],
 							"__worldX": 2920,
-							"__worldY": 1100
+							"__worldY": 1820
 						},
 						{
 							"__identifier": "Breakable",
@@ -13135,23 +13129,7 @@
 							"px": [200,220],
 							"fieldInstances": [],
 							"__worldX": 2940,
-							"__worldY": 1100
-						},
-						{
-							"__identifier": "PlayerStart",
-							"__grid": [0,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FEE761",
-							"iid": "1c4c2010-e4f0-11f1-a6b2-bb5822c20b1a",
-							"width": 20,
-							"height": 20,
-							"defUid": 130,
-							"px": [0,200],
-							"fieldInstances": [],
-							"__worldX": 2740,
-							"__worldY": 1080
+							"__worldY": 1820
 						},
 						{
 							"__identifier": "Breakable",
@@ -13167,7 +13145,7 @@
 							"px": [220,220],
 							"fieldInstances": [],
 							"__worldX": 2960,
-							"__worldY": 1100
+							"__worldY": 1820
 						},
 						{
 							"__identifier": "Haypile",
@@ -13183,7 +13161,7 @@
 							"px": [280,200],
 							"fieldInstances": [],
 							"__worldX": 3020,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "Haypile",
@@ -13199,7 +13177,7 @@
 							"px": [300,200],
 							"fieldInstances": [],
 							"__worldX": 3040,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "Haypile",
@@ -13215,7 +13193,7 @@
 							"px": [320,200],
 							"fieldInstances": [],
 							"__worldX": 3060,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "Haypile",
@@ -13231,7 +13209,7 @@
 							"px": [340,200],
 							"fieldInstances": [],
 							"__worldX": 3080,
-							"__worldY": 1080
+							"__worldY": 1800
 						}
 					]
 				},
@@ -13264,7 +13242,7 @@
 			"__neighbours": [
 				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "e" },
 				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "ne" },
-				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "n" },
+				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "n" },
 				{ "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "s" },
 				{ "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "nw" },
 				{ "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "w" },
@@ -13277,7 +13255,7 @@
 			"iid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b",
 			"uid": 225,
 			"worldX": 3540,
-			"worldY": 640,
+			"worldY": 1360,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 480,
@@ -13646,7 +13624,7 @@
 							"px": [20,440],
 							"fieldInstances": [],
 							"__worldX": 3560,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "KeyDoor",
@@ -13665,7 +13643,7 @@
 								{ "__identifier": "Keys", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 81, "realEditorValues": [] }
 							],
 							"__worldX": 3920,
-							"__worldY": 1060
+							"__worldY": 1780
 						}
 					]
 				},
@@ -13695,21 +13673,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "s" },
-				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "w" },
-				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "w" },
-				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "nw" },
-				{ "levelIid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4", "dir": "e" },
-				{ "levelIid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2", "dir": "sw" }
-			]
+			"__neighbours": [ { "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "w" }, { "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "w" }, { "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "e" }, { "levelIid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2", "dir": "sw" } ]
 		},
 		{
 			"identifier": "Level_16",
 			"iid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535",
 			"uid": 226,
 			"worldX": 3140,
-			"worldY": 640,
+			"worldY": 1360,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -13965,7 +13936,7 @@
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 232, "realEditorValues": [] }
 							],
 							"__worldX": 3240,
-							"__worldY": 820
+							"__worldY": 1540
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -13987,7 +13958,7 @@
 								}] }
 							],
 							"__worldX": 3140,
-							"__worldY": 800
+							"__worldY": 1520
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -14009,7 +13980,7 @@
 								}] }
 							],
 							"__worldX": 3140,
-							"__worldY": 820
+							"__worldY": 1540
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -14025,7 +13996,7 @@
 							"px": [360,180],
 							"fieldInstances": [],
 							"__worldX": 3500,
-							"__worldY": 820
+							"__worldY": 1540
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -14047,7 +14018,7 @@
 								}] }
 							],
 							"__worldX": 3140,
-							"__worldY": 780
+							"__worldY": 1500
 						}
 					]
 				},
@@ -14077,20 +14048,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "s" },
-				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "sw" },
-				{ "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "e" },
-				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "w" },
-				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "n" }
-			]
+			"__neighbours": [ { "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "s" }, { "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "sw" }, { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "e" }, { "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "w" } ]
 		},
 		{
 			"identifier": "Level_17",
 			"iid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86",
 			"uid": 227,
-			"worldX": 2740,
-			"worldY": 640,
+			"worldX": 2340,
+			"worldY": 980,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -14304,22 +14269,6 @@
 					"gridTiles": [],
 					"entityInstances": [
 						{
-							"__identifier": "PlayerStart",
-							"__grid": [18,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FEE761",
-							"iid": "2d436310-e4f0-11f1-a6b2-17d2cac606cd",
-							"width": 20,
-							"height": 20,
-							"defUid": 130,
-							"px": [360,200],
-							"fieldInstances": [],
-							"__worldX": 3100,
-							"__worldY": 840
-						},
-						{
 							"__identifier": "Spike",
 							"__grid": [8,11],
 							"__pivot": [0,0],
@@ -14332,8 +14281,8 @@
 							"defUid": 27,
 							"px": [160,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 2900,
-							"__worldY": 860
+							"__worldX": 2500,
+							"__worldY": 1200
 						},
 						{
 							"__identifier": "Spike",
@@ -14348,8 +14297,8 @@
 							"defUid": 27,
 							"px": [180,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 2920,
-							"__worldY": 860
+							"__worldX": 2520,
+							"__worldY": 1200
 						},
 						{
 							"__identifier": "Spike",
@@ -14364,8 +14313,8 @@
 							"defUid": 27,
 							"px": [200,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 2940,
-							"__worldY": 860
+							"__worldX": 2540,
+							"__worldY": 1200
 						},
 						{
 							"__identifier": "Spike",
@@ -14380,8 +14329,8 @@
 							"defUid": 27,
 							"px": [220,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
-							"__worldX": 2960,
-							"__worldY": 860
+							"__worldX": 2560,
+							"__worldY": 1200
 						}
 					]
 				},
@@ -14411,21 +14360,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "se" },
-				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "s" },
-				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "e" },
-				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "ne" },
-				{ "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "w" },
-				{ "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "sw" }
-			]
+			"__neighbours": []
 		},
 		{
 			"identifier": "Level_18",
 			"iid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04",
 			"uid": 228,
-			"worldX": 3140,
-			"worldY": 400,
+			"worldX": 2740,
+			"worldY": 1360,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -14677,8 +14619,8 @@
 								{ "__identifier": "item", "__type": "String", "__value": null, "__tile": null, "defUid": 260, "realEditorValues": [] },
 								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 261, "realEditorValues": [] }
 							],
-							"__worldX": 3500,
-							"__worldY": 600
+							"__worldX": 3100,
+							"__worldY": 1560
 						},
 						{
 							"__identifier": "Breakable",
@@ -14693,8 +14635,8 @@
 							"defUid": 72,
 							"px": [260,220],
 							"fieldInstances": [],
-							"__worldX": 3400,
-							"__worldY": 620
+							"__worldX": 3000,
+							"__worldY": 1580
 						},
 						{
 							"__identifier": "Breakable",
@@ -14709,8 +14651,8 @@
 							"defUid": 72,
 							"px": [300,220],
 							"fieldInstances": [],
-							"__worldX": 3440,
-							"__worldY": 620
+							"__worldX": 3040,
+							"__worldY": 1580
 						},
 						{
 							"__identifier": "Breakable",
@@ -14725,8 +14667,8 @@
 							"defUid": 72,
 							"px": [280,220],
 							"fieldInstances": [],
-							"__worldX": 3420,
-							"__worldY": 620
+							"__worldX": 3020,
+							"__worldY": 1580
 						},
 						{
 							"__identifier": "PlayerStart",
@@ -14741,8 +14683,8 @@
 							"defUid": 130,
 							"px": [40,200],
 							"fieldInstances": [],
-							"__worldX": 3180,
-							"__worldY": 600
+							"__worldX": 2780,
+							"__worldY": 1560
 						}
 					]
 				},
@@ -14773,12 +14715,11 @@
 				}
 			],
 			"__neighbours": [
-				{ "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "se" },
-				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "s" },
-				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "sw" },
-				{ "levelIid": "e7e929f0-e4f0-11f1-a6c6-8d128af6d8c9", "dir": "nw" },
-				{ "levelIid": "ce985d50-e4f0-11f1-a6c6-11a99a3b1e6d", "dir": "n" },
-				{ "levelIid": "a98e5490-e4f0-11f1-a6c6-c791625e7f38", "dir": "ne" }
+				{ "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "se" },
+				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "s" },
+				{ "levelIid": "8675e040-e4f0-11f1-a6b2-4d03d8e56535", "dir": "e" },
+				{ "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "w" },
+				{ "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "sw" }
 			]
 		},
 		{
@@ -14786,7 +14727,7 @@
 			"iid": "7d115370-e4f0-11f1-a6b2-3d554159a180",
 			"uid": 229,
 			"worldX": 2740,
-			"worldY": 1120,
+			"worldY": 1840,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -15036,402 +14977,10 @@
 		},
 		{
 			"identifier": "Level_20",
-			"iid": "dd304af0-e4f0-11f1-8678-dbffee7b903c",
-			"uid": 238,
-			"worldX": 4340,
-			"worldY": 880,
-			"worldDepth": 0,
-			"pxWid": 640,
-			"pxHei": 240,
-			"__bgColor": "#696A79",
-			"bgColor": null,
-			"useAutoIdentifier": true,
-			"bgRelPath": null,
-			"bgPos": null,
-			"bgPivotX": 0.5,
-			"bgPivotY": 0.5,
-			"__smartColor": "#ADADB5",
-			"__bgPos": null,
-			"externalRelPath": null,
-			"fieldInstances": [
-				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
-			],
-			"layerInstances": [
-				{
-					"__identifier": "Platforms",
-					"__type": "Tiles",
-					"__cWid": 32,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 332,
-					"__tilesetRelPath": "../images/platforms/jumpThroughPlatform/jump-through-platform-table-20-20.png",
-					"iid": "7d1728e3-e4f0-11f1-86d5-f91395c2f8aa",
-					"levelId": 238,
-					"layerDefUid": 333,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [],
-					"autoLayerTiles": [],
-					"seed": 7704813,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Ladders",
-					"__type": "Tiles",
-					"__cWid": 32,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 310,
-					"__tilesetRelPath": "../images/ladders/ladder-upscaled-table-20-20.png",
-					"iid": "fedcb713-e4f0-11f1-a0ae-b728696862e1",
-					"levelId": 238,
-					"layerDefUid": 311,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [],
-					"autoLayerTiles": [],
-					"seed": 680548,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Walls_2",
-					"__type": "IntGrid",
-					"__cWid": 32,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 135,
-					"__tilesetRelPath": "solid-table-20-20.png",
-					"iid": "dd304af1-e4f0-11f1-8678-1555e68a76b0",
-					"levelId": 238,
-					"layerDefUid": 136,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						1,1,1,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
-					],
-					"autoLayerTiles": [
-						{ "px": [620,80], "src": [40,40], "f": 0, "t": 14, "d": [153,159], "a": 1 },
-						{ "px": [620,100], "src": [40,40], "f": 0, "t": 14, "d": [153,191], "a": 1 },
-						{ "px": [620,120], "src": [40,40], "f": 0, "t": 14, "d": [153,223], "a": 1 },
-						{ "px": [620,140], "src": [40,40], "f": 0, "t": 14, "d": [153,255], "a": 1 },
-						{ "px": [620,160], "src": [40,40], "f": 0, "t": 14, "d": [153,287], "a": 1 },
-						{ "px": [620,180], "src": [40,40], "f": 0, "t": 14, "d": [153,319], "a": 1 },
-						{ "px": [620,200], "src": [40,40], "f": 0, "t": 14, "d": [153,351], "a": 1 },
-						{ "px": [620,220], "src": [40,40], "f": 0, "t": 14, "d": [153,383], "a": 1 },
-						{ "px": [600,80], "src": [0,40], "f": 0, "t": 12, "d": [152,158], "a": 1 },
-						{ "px": [600,100], "src": [0,40], "f": 0, "t": 12, "d": [152,190], "a": 1 },
-						{ "px": [600,120], "src": [0,40], "f": 0, "t": 12, "d": [152,222], "a": 1 },
-						{ "px": [600,140], "src": [0,40], "f": 0, "t": 12, "d": [152,254], "a": 1 },
-						{ "px": [600,160], "src": [0,40], "f": 0, "t": 12, "d": [152,286], "a": 1 },
-						{ "px": [600,180], "src": [0,40], "f": 0, "t": 12, "d": [152,318], "a": 1 },
-						{ "px": [600,200], "src": [0,40], "f": 0, "t": 12, "d": [152,350], "a": 1 },
-						{ "px": [600,220], "src": [0,40], "f": 0, "t": 12, "d": [152,382], "a": 1 },
-						{ "px": [0,0], "src": [40,80], "f": 0, "t": 26, "d": [151,0], "a": 1 },
-						{ "px": [20,0], "src": [40,80], "f": 0, "t": 26, "d": [151,1], "a": 1 },
-						{ "px": [40,0], "src": [40,80], "f": 0, "t": 26, "d": [151,2], "a": 1 },
-						{ "px": [60,0], "src": [40,80], "f": 0, "t": 26, "d": [151,3], "a": 1 },
-						{ "px": [80,0], "src": [40,80], "f": 0, "t": 26, "d": [151,4], "a": 1 },
-						{ "px": [100,0], "src": [40,80], "f": 0, "t": 26, "d": [151,5], "a": 1 },
-						{ "px": [120,0], "src": [40,80], "f": 0, "t": 26, "d": [151,6], "a": 1 },
-						{ "px": [140,0], "src": [40,80], "f": 0, "t": 26, "d": [151,7], "a": 1 },
-						{ "px": [160,0], "src": [40,80], "f": 0, "t": 26, "d": [151,8], "a": 1 },
-						{ "px": [180,0], "src": [40,80], "f": 0, "t": 26, "d": [151,9], "a": 1 },
-						{ "px": [200,0], "src": [40,80], "f": 0, "t": 26, "d": [151,10], "a": 1 },
-						{ "px": [220,0], "src": [40,80], "f": 0, "t": 26, "d": [151,11], "a": 1 },
-						{ "px": [240,0], "src": [40,80], "f": 0, "t": 26, "d": [151,12], "a": 1 },
-						{ "px": [260,0], "src": [40,80], "f": 0, "t": 26, "d": [151,13], "a": 1 },
-						{ "px": [280,0], "src": [40,80], "f": 0, "t": 26, "d": [151,14], "a": 1 },
-						{ "px": [300,0], "src": [40,80], "f": 0, "t": 26, "d": [151,15], "a": 1 },
-						{ "px": [320,0], "src": [40,80], "f": 0, "t": 26, "d": [151,16], "a": 1 },
-						{ "px": [340,0], "src": [40,80], "f": 0, "t": 26, "d": [151,17], "a": 1 },
-						{ "px": [360,0], "src": [40,80], "f": 0, "t": 26, "d": [151,18], "a": 1 },
-						{ "px": [380,0], "src": [40,80], "f": 0, "t": 26, "d": [151,19], "a": 1 },
-						{ "px": [400,0], "src": [40,80], "f": 0, "t": 26, "d": [151,20], "a": 1 },
-						{ "px": [420,0], "src": [40,80], "f": 0, "t": 26, "d": [151,21], "a": 1 },
-						{ "px": [440,0], "src": [40,80], "f": 0, "t": 26, "d": [151,22], "a": 1 },
-						{ "px": [460,0], "src": [40,80], "f": 0, "t": 26, "d": [151,23], "a": 1 },
-						{ "px": [480,0], "src": [40,80], "f": 0, "t": 26, "d": [151,24], "a": 1 },
-						{ "px": [500,0], "src": [40,80], "f": 0, "t": 26, "d": [151,25], "a": 1 },
-						{ "px": [520,0], "src": [40,80], "f": 0, "t": 26, "d": [151,26], "a": 1 },
-						{ "px": [540,0], "src": [40,80], "f": 0, "t": 26, "d": [151,27], "a": 1 },
-						{ "px": [560,0], "src": [40,80], "f": 0, "t": 26, "d": [151,28], "a": 1 },
-						{ "px": [580,0], "src": [40,80], "f": 0, "t": 26, "d": [151,29], "a": 1 },
-						{ "px": [600,0], "src": [40,80], "f": 0, "t": 26, "d": [151,30], "a": 1 },
-						{ "px": [620,0], "src": [40,80], "f": 0, "t": 26, "d": [151,31], "a": 1 },
-						{ "px": [620,60], "src": [20,0], "f": 0, "t": 1, "d": [149,127], "a": 1 },
-						{ "px": [0,220], "src": [20,0], "f": 0, "t": 1, "d": [149,352], "a": 1 },
-						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,353], "a": 1 },
-						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,361], "a": 1 },
-						{ "px": [40,220], "src": [80,0], "f": 0, "t": 4, "d": [146,354], "a": 1 },
-						{ "px": [200,220], "src": [80,0], "f": 0, "t": 4, "d": [146,362], "a": 1 },
-						{ "px": [600,60], "src": [0,0], "f": 0, "t": 0, "d": [145,126], "a": 1 },
-						{ "px": [160,220], "src": [0,0], "f": 0, "t": 0, "d": [145,360], "a": 1 },
-						{ "px": [380,80], "src": [20,100], "f": 0, "t": 31, "d": [141,147], "a": 1 },
-						{ "px": [400,80], "src": [80,100], "f": 0, "t": 34, "d": [140,148], "a": 1 },
-						{ "px": [360,80], "src": [0,100], "f": 0, "t": 30, "d": [139,146], "a": 1 }
-					],
-					"seed": 8328466,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Snow",
-					"__type": "IntGrid",
-					"__cWid": 32,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 264,
-					"__tilesetRelPath": "snow/snow-table-20-20.png",
-					"iid": "56d9fce2-e4f0-11f1-88d1-a79fa1c34050",
-					"levelId": 238,
-					"layerDefUid": 266,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-					],
-					"autoLayerTiles": [],
-					"seed": 6403769,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Entities",
-					"__type": "Entities",
-					"__cWid": 32,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"iid": "dd304af2-e4f0-11f1-8678-7bf2b3bd4932",
-					"levelId": 238,
-					"layerDefUid": 31,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [],
-					"autoLayerTiles": [],
-					"seed": 7728242,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "MovingPlatform",
-							"__grid": [4,8],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#3E8948",
-							"iid": "4085faf0-e4f0-11f1-8678-d9320277fefc",
-							"width": 60,
-							"height": 20,
-							"defUid": 160,
-							"px": [80,160],
-							"fieldInstances": [
-								{ "__identifier": "endPoint", "__type": "Point", "__value": { "cx": 5, "cy": 3 }, "__tile": null, "defUid": 161, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["5,3"]
-								}] },
-								{ "__identifier": "speed", "__type": "Float", "__value": 1, "__tile": null, "defUid": 162, "realEditorValues": [] },
-								{ "__identifier": "pauseFrames", "__type": "Int", "__value": 30, "__tile": null, "defUid": 163, "realEditorValues": [] }
-							],
-							"__worldX": 4420,
-							"__worldY": 1040
-						},
-						{
-							"__identifier": "MovingPlatform",
-							"__grid": [9,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#3E8948",
-							"iid": "56d4e320-e4f0-11f1-8678-113ce3fb3000",
-							"width": 60,
-							"height": 20,
-							"defUid": 160,
-							"px": [180,80],
-							"fieldInstances": [
-								{ "__identifier": "endPoint", "__type": "Point", "__value": { "cx": 16, "cy": 4 }, "__tile": null, "defUid": 161, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["16,4"]
-								}] },
-								{ "__identifier": "speed", "__type": "Float", "__value": 1, "__tile": null, "defUid": 162, "realEditorValues": [] },
-								{ "__identifier": "pauseFrames", "__type": "Int", "__value": 30, "__tile": null, "defUid": 163, "realEditorValues": [] }
-							],
-							"__worldX": 4520,
-							"__worldY": 960
-						},
-						{
-							"__identifier": "MovingPlatform",
-							"__grid": [24,7],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#3E8948",
-							"iid": "842e8970-e4f0-11f1-8678-897d2fd22d47",
-							"width": 60,
-							"height": 20,
-							"defUid": 160,
-							"px": [480,140],
-							"fieldInstances": [
-								{ "__identifier": "endPoint", "__type": "Point", "__value": { "cx": 25, "cy": 3 }, "__tile": null, "defUid": 161, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["25,3"]
-								}] },
-								{ "__identifier": "speed", "__type": "Float", "__value": 1, "__tile": null, "defUid": 162, "realEditorValues": [] },
-								{ "__identifier": "pauseFrames", "__type": "Int", "__value": 30, "__tile": null, "defUid": 163, "realEditorValues": [] }
-							],
-							"__worldX": 4820,
-							"__worldY": 1020
-						},
-						{
-							"__identifier": "Spikeball",
-							"__grid": [22,6],
-							"__pivot": [0,0],
-							"__tags": ["Hazzard"],
-							"__tile": null,
-							"__smartColor": "#D77643",
-							"iid": "f91cc580-e4f0-11f1-8678-d9d2816f0706",
-							"width": 20,
-							"height": 20,
-							"defUid": 28,
-							"px": [440,120],
-							"fieldInstances": [
-								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 29, "realEditorValues": [{ "id": "V_Float", "params": [0] }] },
-								{ "__identifier": "yVelocity", "__type": "Float", "__value": 1.5, "__tile": null, "defUid": 30, "realEditorValues": [{ "id": "V_Float", "params": [1.5] }] }
-							],
-							"__worldX": 4780,
-							"__worldY": 1000
-						},
-						{
-							"__identifier": "Spikeball",
-							"__grid": [28,6],
-							"__pivot": [0,0],
-							"__tags": ["Hazzard"],
-							"__tile": null,
-							"__smartColor": "#D77643",
-							"iid": "fa28b740-e4f0-11f1-8678-83611449d35b",
-							"width": 20,
-							"height": 20,
-							"defUid": 28,
-							"px": [560,120],
-							"fieldInstances": [
-								{ "__identifier": "xVelocity", "__type": "Float", "__value": 0, "__tile": null, "defUid": 29, "realEditorValues": [{ "id": "V_Float", "params": [0] }] },
-								{ "__identifier": "yVelocity", "__type": "Float", "__value": -1.5, "__tile": null, "defUid": 30, "realEditorValues": [{ "id": "V_Float", "params": [-1.5] }] }
-							],
-							"__worldX": 4900,
-							"__worldY": 1000
-						},
-						{
-							"__identifier": "PlayerStart",
-							"__grid": [1,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FEE761",
-							"iid": "f9205990-e4f0-11f1-96b2-937568940f75",
-							"width": 20,
-							"height": 20,
-							"defUid": 130,
-							"px": [20,200],
-							"fieldInstances": [],
-							"__worldX": 4360,
-							"__worldY": 1080
-						}
-					]
-				},
-				{
-					"__identifier": "Background",
-					"__type": "Tiles",
-					"__cWid": 32,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 239,
-					"__tilesetRelPath": "bg-texture-1-table-20-20.png",
-					"iid": "e082de8e-ef2f-11f1-bb9e-d4f32dc79a15",
-					"levelId": 238,
-					"layerDefUid": 240,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [],
-					"autoLayerTiles": [],
-					"seed": 0,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				}
-			],
-			"__neighbours": [
-				{ "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "s" },
-				{ "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "s" },
-				{ "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "se" },
-				{ "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "e" },
-				{ "levelIid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4", "dir": "w" }
-			]
-		},
-		{
-			"identifier": "Level_21",
 			"iid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6",
 			"uid": 244,
-			"worldX": 4180,
-			"worldY": 1120,
+			"worldX": 5560,
+			"worldY": 1560,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -15674,8 +15223,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 4240,
-							"__worldY": 1340
+							"__worldX": 5620,
+							"__worldY": 1780
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -15693,8 +15242,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 4260,
-							"__worldY": 1340
+							"__worldX": 5640,
+							"__worldY": 1780
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -15712,8 +15261,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 4280,
-							"__worldY": 1340
+							"__worldX": 5660,
+							"__worldY": 1780
 						},
 						{
 							"__identifier": "Breakable",
@@ -15728,8 +15277,8 @@
 							"defUid": 72,
 							"px": [320,220],
 							"fieldInstances": [],
-							"__worldX": 4500,
-							"__worldY": 1340
+							"__worldX": 5880,
+							"__worldY": 1780
 						},
 						{
 							"__identifier": "Breakable",
@@ -15744,8 +15293,8 @@
 							"defUid": 72,
 							"px": [340,220],
 							"fieldInstances": [],
-							"__worldX": 4520,
-							"__worldY": 1340
+							"__worldX": 5900,
+							"__worldY": 1780
 						},
 						{
 							"__identifier": "Breakable",
@@ -15760,8 +15309,8 @@
 							"defUid": 72,
 							"px": [360,220],
 							"fieldInstances": [],
-							"__worldX": 4540,
-							"__worldY": 1340
+							"__worldX": 5920,
+							"__worldY": 1780
 						},
 						{
 							"__identifier": "KeyDoor",
@@ -15779,8 +15328,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 80, "realEditorValues": [] },
 								{ "__identifier": "Keys", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 81, "realEditorValues": [] }
 							],
-							"__worldX": 4560,
-							"__worldY": 1300
+							"__worldX": 5940,
+							"__worldY": 1740
 						}
 					]
 				},
@@ -15810,20 +15359,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "w" },
-				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "n" },
-				{ "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "s" },
-				{ "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "e" },
-				{ "levelIid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4", "dir": "n" }
-			]
+			"__neighbours": []
 		},
 		{
-			"identifier": "Level_22",
+			"identifier": "Level_21",
 			"iid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2",
 			"uid": 245,
-			"worldX": 4180,
-			"worldY": 1360,
+			"worldX": 4440,
+			"worldY": 1880,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -16055,8 +15598,8 @@
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 231, "realEditorValues": [] },
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 232, "realEditorValues": [] }
 							],
-							"__worldX": 4200,
-							"__worldY": 1560
+							"__worldX": 4460,
+							"__worldY": 2080
 						},
 						{
 							"__identifier": "ArmoredEnemy",
@@ -16083,8 +15626,8 @@
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 367, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 368, "realEditorValues": [] }
 							],
-							"__worldX": 4380,
-							"__worldY": 1560
+							"__worldX": 4640,
+							"__worldY": 2080
 						}
 					]
 				},
@@ -16114,14 +15657,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "nw" }, { "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "n" }, { "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "ne" } ]
+			"__neighbours": [{ "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "se" }]
 		},
 		{
-			"identifier": "Level_23",
+			"identifier": "Level_22",
 			"iid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c",
 			"uid": 248,
-			"worldX": 4580,
-			"worldY": 1120,
+			"worldX": 3940,
+			"worldY": 1600,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -16370,8 +15913,8 @@
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 367, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 368, "realEditorValues": [] }
 							],
-							"__worldX": 4820,
-							"__worldY": 1320
+							"__worldX": 4180,
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "PatrolEnemy",
@@ -16394,8 +15937,8 @@
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 363, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 364, "realEditorValues": [] }
 							],
-							"__worldX": 4740,
-							"__worldY": 1320
+							"__worldX": 4100,
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -16416,8 +15959,8 @@
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
-							"__worldX": 4880,
-							"__worldY": 1280
+							"__worldX": 4240,
+							"__worldY": 1760
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -16438,8 +15981,8 @@
 								{ "__identifier": "startOffset", "__type": "Int", "__value": 0, "__tile": null, "defUid": 213, "realEditorValues": [] },
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
-							"__worldX": 4900,
-							"__worldY": 1280
+							"__worldX": 4260,
+							"__worldY": 1760
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -16463,8 +16006,8 @@
 									"params": [ true ]
 								}] }
 							],
-							"__worldX": 4920,
-							"__worldY": 1280
+							"__worldX": 4280,
+							"__worldY": 1760
 						},
 						{
 							"__identifier": "FlyingEnemy",
@@ -16486,8 +16029,8 @@
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 371, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 372, "realEditorValues": [] }
 							],
-							"__worldX": 4960,
-							"__worldY": 1240
+							"__worldX": 4320,
+							"__worldY": 1720
 						}
 					]
 				},
@@ -16517,20 +16060,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "n" },
-				{ "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "w" },
-				{ "levelIid": "5a2c78a0-e4f0-11f1-96b2-d7f5261ff8f2", "dir": "sw" },
-				{ "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "e" },
-				{ "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "ne" }
-			]
+			"__neighbours": [ { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "w" }, { "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "e" } ]
 		},
 		{
-			"identifier": "Level_24",
+			"identifier": "Level_23",
 			"iid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072",
 			"uid": 249,
-			"worldX": 4980,
-			"worldY": 1120,
+			"worldX": 4340,
+			"worldY": 1600,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -16770,8 +16307,8 @@
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 90, "realEditorValues": [] },
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
 							],
-							"__worldX": 5020,
-							"__worldY": 1180
+							"__worldX": 4380,
+							"__worldY": 1660
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -16789,8 +16326,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 5360,
-							"__worldY": 1320
+							"__worldX": 4720,
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -16808,8 +16345,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 5360,
-							"__worldY": 1300
+							"__worldX": 4720,
+							"__worldY": 1780
 						},
 						{
 							"__identifier": "Breakable",
@@ -16824,8 +16361,8 @@
 							"defUid": 72,
 							"px": [160,0],
 							"fieldInstances": [],
-							"__worldX": 5140,
-							"__worldY": 1120
+							"__worldX": 4500,
+							"__worldY": 1600
 						},
 						{
 							"__identifier": "Breakable",
@@ -16840,8 +16377,8 @@
 							"defUid": 72,
 							"px": [180,0],
 							"fieldInstances": [],
-							"__worldX": 5160,
-							"__worldY": 1120
+							"__worldX": 4520,
+							"__worldY": 1600
 						},
 						{
 							"__identifier": "Breakable",
@@ -16856,8 +16393,8 @@
 							"defUid": 72,
 							"px": [200,0],
 							"fieldInstances": [],
-							"__worldX": 5180,
-							"__worldY": 1120
+							"__worldX": 4540,
+							"__worldY": 1600
 						},
 						{
 							"__identifier": "Breakable",
@@ -16872,8 +16409,8 @@
 							"defUid": 72,
 							"px": [220,0],
 							"fieldInstances": [],
-							"__worldX": 5200,
-							"__worldY": 1120
+							"__worldX": 4560,
+							"__worldY": 1600
 						}
 					]
 				},
@@ -16903,20 +16440,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "nw" },
-				{ "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "w" },
-				{ "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "e" },
-				{ "levelIid": "059726f0-e4f0-11f1-925e-3f261a052b0d", "dir": "e" },
-				{ "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "n" }
-			]
+			"__neighbours": [{ "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "w" }]
 		},
 		{
-			"identifier": "Level_25",
+			"identifier": "Level_24",
 			"iid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290",
 			"uid": 250,
-			"worldX": 5380,
-			"worldY": 1260,
+			"worldX": 4480,
+			"worldY": 1120,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -17193,8 +16724,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 80, "realEditorValues": [] },
 								{ "__identifier": "Keys", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 81, "realEditorValues": [] }
 							],
-							"__worldX": 5760,
-							"__worldY": 1440
+							"__worldX": 4860,
+							"__worldY": 1300
 						}
 					]
 				},
@@ -17224,20 +16755,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "se" },
-				{ "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "w" },
-				{ "levelIid": "059726f0-e4f0-11f1-925e-3f261a052b0d", "dir": "n" },
-				{ "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "e" },
-				{ "levelIid": "00bbeb70-e4f0-11f1-925e-69ea5b75a242", "dir": "s" }
-			]
+			"__neighbours": []
 		},
 		{
-			"identifier": "Level_26",
+			"identifier": "Level_25",
 			"iid": "059726f0-e4f0-11f1-925e-3f261a052b0d",
 			"uid": 251,
-			"worldX": 5380,
-			"worldY": 820,
+			"worldX": 5540,
+			"worldY": 980,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 440,
@@ -17623,8 +17148,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 5380,
-							"__worldY": 840
+							"__worldX": 5540,
+							"__worldY": 1000
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -17642,8 +17167,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 5380,
-							"__worldY": 860
+							"__worldX": 5540,
+							"__worldY": 1020
 						},
 						{
 							"__identifier": "SwitchDoor",
@@ -17661,8 +17186,8 @@
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 83, "realEditorValues": [] },
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 86, "realEditorValues": [] }
 							],
-							"__worldX": 5380,
-							"__worldY": 880
+							"__worldX": 5540,
+							"__worldY": 1040
 						},
 						{
 							"__identifier": "Switch",
@@ -17680,8 +17205,8 @@
 								{ "__identifier": "switchId", "__type": "LocalEnum.Switches", "__value": "DoorSwitch", "__tile": null, "defUid": 90, "realEditorValues": [] },
 								{ "__identifier": "activated", "__type": "Bool", "__value": false, "__tile": null, "defUid": 91, "realEditorValues": [] }
 							],
-							"__worldX": 5740,
-							"__worldY": 880
+							"__worldX": 5900,
+							"__worldY": 1040
 						},
 						{
 							"__identifier": "FlyingEnemy",
@@ -17703,8 +17228,8 @@
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 371, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 372, "realEditorValues": [] }
 							],
-							"__worldX": 5680,
-							"__worldY": 1020
+							"__worldX": 5840,
+							"__worldY": 1180
 						},
 						{
 							"__identifier": "FlyingEnemy",
@@ -17726,8 +17251,8 @@
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 371, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 372, "realEditorValues": [] }
 							],
-							"__worldX": 5420,
-							"__worldY": 980
+							"__worldX": 5580,
+							"__worldY": 1140
 						},
 						{
 							"__identifier": "PatrolEnemy",
@@ -17753,8 +17278,8 @@
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 363, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 364, "realEditorValues": [] }
 							],
-							"__worldX": 5560,
-							"__worldY": 1020
+							"__worldX": 5720,
+							"__worldY": 1180
 						},
 						{
 							"__identifier": "Key",
@@ -17772,8 +17297,8 @@
 								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": "DoorKey", "__tile": null, "defUid": 76, "realEditorValues": [] },
 								{ "__identifier": "pickedUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 77, "realEditorValues": [] }
 							],
-							"__worldX": 5720,
-							"__worldY": 880
+							"__worldX": 5880,
+							"__worldY": 1040
 						}
 					]
 				},
@@ -17803,10 +17328,10 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "w" }, { "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "s" }, { "levelIid": "b36356f0-e4f0-11f1-925e-39f620b77a7b", "dir": "w" }, { "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "se" } ]
+			"__neighbours": []
 		},
 		{
-			"identifier": "Level_27",
+			"identifier": "Level_26",
 			"iid": "b36356f0-e4f0-11f1-925e-39f620b77a7b",
 			"uid": 252,
 			"worldX": 4980,
@@ -18050,14 +17575,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "w" }, { "levelIid": "60bc76a0-e4f0-11f1-968d-b93068e2e51c", "dir": "sw" }, { "levelIid": "33cfa670-e4f0-11f1-925e-b54e8a5f6072", "dir": "s" }, { "levelIid": "059726f0-e4f0-11f1-925e-3f261a052b0d", "dir": "e" } ]
+			"__neighbours": []
 		},
 		{
-			"identifier": "Level_28",
+			"identifier": "Level_27",
 			"iid": "f826cb50-e4f0-11f1-925e-7f74074995d0",
 			"uid": 253,
-			"worldX": 5780,
-			"worldY": 1260,
+			"worldX": 5140,
+			"worldY": 1600,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -18299,20 +17824,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "s" },
-				{ "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "w" },
-				{ "levelIid": "059726f0-e4f0-11f1-925e-3f261a052b0d", "dir": "nw" },
-				{ "levelIid": "fe6fb180-e4f0-11f1-925e-c38c26b4bfbe", "dir": "se" },
-				{ "levelIid": "00bbeb70-e4f0-11f1-925e-69ea5b75a242", "dir": "sw" }
-			]
+			"__neighbours": []
 		},
 		{
-			"identifier": "Level_29",
+			"identifier": "Level_28",
 			"iid": "fe6fb180-e4f0-11f1-925e-c38c26b4bfbe",
 			"uid": 254,
-			"worldX": 6180,
-			"worldY": 1500,
+			"worldX": 6200,
+			"worldY": 2140,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -18740,14 +18259,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "w" }, { "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "nw" }, { "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "sw" } ]
+			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "w" }, { "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "sw" } ]
 		},
 		{
-			"identifier": "Level_30",
+			"identifier": "Level_29",
 			"iid": "00bbeb70-e4f0-11f1-925e-69ea5b75a242",
 			"uid": 255,
-			"worldX": 5380,
-			"worldY": 1500,
+			"worldX": 5400,
+			"worldY": 2140,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -19175,14 +18694,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "e" }, { "levelIid": "b6e76a10-e4f0-11f1-925e-153bb4c2f290", "dir": "n" }, { "levelIid": "f826cb50-e4f0-11f1-925e-7f74074995d0", "dir": "ne" }, { "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "se" } ]
+			"__neighbours": [ { "levelIid": "9512ecf0-bde0-11f1-91a7-f3282327d6b0", "dir": "e" }, { "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "se" } ]
 		},
 		{
-			"identifier": "Level_31",
+			"identifier": "Level_30",
 			"iid": "d7c33490-e4f0-11f1-aca1-3d216493726e",
 			"uid": 258,
-			"worldX": 5780,
-			"worldY": 1740,
+			"worldX": 5800,
+			"worldY": 2380,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 480,
@@ -19449,8 +18968,8 @@
 								}] },
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 206, "realEditorValues": [] }
 							],
-							"__worldX": 6100,
-							"__worldY": 2020
+							"__worldX": 6120,
+							"__worldY": 2660
 						},
 						{
 							"__identifier": "WarpDoor",
@@ -19468,8 +18987,8 @@
 								{ "__identifier": "target", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 205, "realEditorValues": [] },
 								{ "__identifier": "unlocked", "__type": "Bool", "__value": false, "__tile": null, "defUid": 206, "realEditorValues": [] }
 							],
-							"__worldX": 5840,
-							"__worldY": 2020
+							"__worldX": 5860,
+							"__worldY": 2660
 						}
 					]
 				},
@@ -19508,7 +19027,7 @@
 			]
 		},
 		{
-			"identifier": "Level_32",
+			"identifier": "Level_31",
 			"iid": "4abc5760-e4f0-11f1-aca1-05dfd544e2f5",
 			"uid": 259,
 			"worldX": 7880,
@@ -19768,11 +19287,11 @@
 			"__neighbours": []
 		},
 		{
-			"identifier": "Level_33",
+			"identifier": "Level_32",
 			"iid": "c07fc110-e4f0-11f1-96df-c9567088f104",
 			"uid": 262,
-			"worldX": 6180,
-			"worldY": 1980,
+			"worldX": 6200,
+			"worldY": 2620,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -19962,11 +19481,11 @@
 			"__neighbours": [{ "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "w" }]
 		},
 		{
-			"identifier": "Level_34",
+			"identifier": "Level_33",
 			"iid": "9cc84570-e4f0-11f1-96df-cdccd36eacd0",
 			"uid": 263,
-			"worldX": 5380,
-			"worldY": 1980,
+			"worldX": 5400,
+			"worldY": 2620,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -20156,7 +19675,7 @@
 			"__neighbours": [{ "levelIid": "d7c33490-e4f0-11f1-aca1-3d216493726e", "dir": "e" }]
 		},
 		{
-			"identifier": "Level_35",
+			"identifier": "Level_34",
 			"iid": "befc3b00-e4f0-11f1-88d1-411ee9de9c5c",
 			"uid": 265,
 			"worldX": 1940,
@@ -20416,7 +19935,7 @@
 			"__neighbours": [ { "levelIid": "6456ee40-e4f0-11f1-bdb5-112bc654a779", "dir": "e" }, { "levelIid": "d339c580-e4f0-11f1-bdb5-218eeb8e1efc", "dir": "s" }, { "levelIid": "95012710-e4f0-11f1-bbce-9759d0ee1cc7", "dir": "se" }, { "levelIid": "99998760-e4f0-11f1-aa48-0daaac28b498", "dir": "sw" } ]
 		},
 		{
-			"identifier": "Level_36",
+			"identifier": "Level_35",
 			"iid": "6456ee40-e4f0-11f1-bdb5-112bc654a779",
 			"uid": 291,
 			"worldX": 2340,
@@ -20903,7 +20422,7 @@
 			"__neighbours": [ { "levelIid": "befc3b00-e4f0-11f1-88d1-411ee9de9c5c", "dir": "w" }, { "levelIid": "d339c580-e4f0-11f1-bdb5-218eeb8e1efc", "dir": "sw" }, { "levelIid": "95012710-e4f0-11f1-bbce-9759d0ee1cc7", "dir": "s" } ]
 		},
 		{
-			"identifier": "Level_37",
+			"identifier": "Level_36",
 			"iid": "d339c580-e4f0-11f1-bdb5-218eeb8e1efc",
 			"uid": 292,
 			"worldX": 1940,
@@ -21222,7 +20741,7 @@
 			]
 		},
 		{
-			"identifier": "Level_38",
+			"identifier": "Level_37",
 			"iid": "95012710-e4f0-11f1-bbce-9759d0ee1cc7",
 			"uid": 301,
 			"worldX": 2340,
@@ -21811,7 +21330,7 @@
 			"__neighbours": [ { "levelIid": "befc3b00-e4f0-11f1-88d1-411ee9de9c5c", "dir": "nw" }, { "levelIid": "6456ee40-e4f0-11f1-bdb5-112bc654a779", "dir": "n" }, { "levelIid": "d339c580-e4f0-11f1-bdb5-218eeb8e1efc", "dir": "w" }, { "levelIid": "b788c060-e4f0-11f1-a6c6-99c548ac5b87", "dir": "s" } ]
 		},
 		{
-			"identifier": "Level_39",
+			"identifier": "Level_38",
 			"iid": "99998760-e4f0-11f1-aa48-0daaac28b498",
 			"uid": 302,
 			"worldX": 1540,
@@ -22145,7 +21664,7 @@
 			]
 		},
 		{
-			"identifier": "Level_40",
+			"identifier": "Level_39",
 			"iid": "d022e780-e4f0-11f1-aa48-0d4a8f1f2308",
 			"uid": 303,
 			"worldX": 1140,
@@ -22551,7 +22070,7 @@
 			]
 		},
 		{
-			"identifier": "Level_41",
+			"identifier": "Level_40",
 			"iid": "c5b9b160-e4f0-11f1-aa48-6fcd16ae5144",
 			"uid": 304,
 			"worldX": 200,
@@ -23165,7 +22684,7 @@
 			"__neighbours": [ { "levelIid": "c409c630-e4f0-11f1-8549-9717d52486d6", "dir": "e" }, { "levelIid": "1da11b80-e4f0-11f1-8549-63115936ebd2", "dir": "e" } ]
 		},
 		{
-			"identifier": "Level_42",
+			"identifier": "Level_41",
 			"iid": "718fb6b0-e4f0-11f1-aa48-33f8b0bfc655",
 			"uid": 305,
 			"worldX": 1140,
@@ -23465,7 +22984,7 @@
 			]
 		},
 		{
-			"identifier": "Level_43",
+			"identifier": "Level_42",
 			"iid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9",
 			"uid": 306,
 			"worldX": 1540,
@@ -23628,23 +23147,23 @@
 						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,
 						0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,
 						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,
+						0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
+						1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,
 						1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
 						1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,
-						1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,
+						1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,
+						1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,
+						1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,1,1,1,0,0,0,1,1,1,0,
+						0,0,0,0,1,1,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,0,0,1,1,0,1,1,1,1,1,1,0,0,
+						0,1,1,1,0,0,0,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,
+						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,
 						0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,3,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,3,0,0,0,0,0,0,0,
@@ -23697,11 +23216,6 @@
 						{ "px": [100,360], "src": [40,40], "f": 0, "t": 14, "d": [286,365], "a": 1 },
 						{ "px": [0,540], "src": [40,40], "f": 0, "t": 14, "d": [286,540], "a": 1 },
 						{ "px": [20,540], "src": [40,40], "f": 0, "t": 14, "d": [286,541], "a": 1 },
-						{ "px": [40,540], "src": [40,40], "f": 0, "t": 14, "d": [286,542], "a": 1 },
-						{ "px": [60,540], "src": [40,40], "f": 0, "t": 14, "d": [286,543], "a": 1 },
-						{ "px": [80,540], "src": [40,40], "f": 0, "t": 14, "d": [286,544], "a": 1 },
-						{ "px": [100,540], "src": [40,40], "f": 0, "t": 14, "d": [286,545], "a": 1 },
-						{ "px": [120,540], "src": [40,40], "f": 0, "t": 14, "d": [286,546], "a": 1 },
 						{ "px": [0,560], "src": [40,40], "f": 0, "t": 14, "d": [286,560], "a": 1 },
 						{ "px": [20,560], "src": [40,40], "f": 0, "t": 14, "d": [286,561], "a": 1 },
 						{ "px": [0,580], "src": [40,40], "f": 0, "t": 14, "d": [286,580], "a": 1 },
@@ -23712,40 +23226,21 @@
 						{ "px": [20,620], "src": [40,40], "f": 0, "t": 14, "d": [286,621], "a": 1 },
 						{ "px": [0,640], "src": [40,40], "f": 0, "t": 14, "d": [286,640], "a": 1 },
 						{ "px": [20,640], "src": [40,40], "f": 0, "t": 14, "d": [286,641], "a": 1 },
-						{ "px": [0,660], "src": [40,40], "f": 0, "t": 14, "d": [286,660], "a": 1 },
-						{ "px": [20,660], "src": [40,40], "f": 0, "t": 14, "d": [286,661], "a": 1 },
-						{ "px": [0,680], "src": [40,40], "f": 0, "t": 14, "d": [286,680], "a": 1 },
-						{ "px": [20,680], "src": [40,40], "f": 0, "t": 14, "d": [286,681], "a": 1 },
-						{ "px": [40,680], "src": [40,40], "f": 0, "t": 14, "d": [286,682], "a": 1 },
-						{ "px": [60,680], "src": [40,40], "f": 0, "t": 14, "d": [286,683], "a": 1 },
-						{ "px": [80,680], "src": [40,40], "f": 0, "t": 14, "d": [286,684], "a": 1 },
-						{ "px": [100,680], "src": [40,40], "f": 0, "t": 14, "d": [286,685], "a": 1 },
-						{ "px": [120,680], "src": [40,40], "f": 0, "t": 14, "d": [286,686], "a": 1 },
-						{ "px": [140,680], "src": [40,40], "f": 0, "t": 14, "d": [286,687], "a": 1 },
-						{ "px": [160,680], "src": [40,40], "f": 0, "t": 14, "d": [286,688], "a": 1 },
-						{ "px": [180,680], "src": [40,40], "f": 0, "t": 14, "d": [286,689], "a": 1 },
-						{ "px": [200,680], "src": [40,40], "f": 0, "t": 14, "d": [286,690], "a": 1 },
-						{ "px": [220,680], "src": [40,40], "f": 0, "t": 14, "d": [286,691], "a": 1 },
-						{ "px": [240,680], "src": [40,40], "f": 0, "t": 14, "d": [286,692], "a": 1 },
-						{ "px": [260,680], "src": [40,40], "f": 0, "t": 14, "d": [286,693], "a": 1 },
-						{ "px": [280,680], "src": [40,40], "f": 0, "t": 14, "d": [286,694], "a": 1 },
-						{ "px": [300,680], "src": [40,40], "f": 0, "t": 14, "d": [286,695], "a": 1 },
-						{ "px": [320,680], "src": [40,40], "f": 0, "t": 14, "d": [286,696], "a": 1 },
-						{ "px": [0,880], "src": [40,40], "f": 0, "t": 14, "d": [286,880], "a": 1 },
-						{ "px": [20,880], "src": [40,40], "f": 0, "t": 14, "d": [286,881], "a": 1 },
-						{ "px": [40,880], "src": [40,40], "f": 0, "t": 14, "d": [286,882], "a": 1 },
-						{ "px": [60,880], "src": [40,40], "f": 0, "t": 14, "d": [286,883], "a": 1 },
-						{ "px": [80,880], "src": [40,40], "f": 0, "t": 14, "d": [286,884], "a": 1 },
-						{ "px": [100,880], "src": [40,40], "f": 0, "t": 14, "d": [286,885], "a": 1 },
-						{ "px": [120,880], "src": [40,40], "f": 0, "t": 14, "d": [286,886], "a": 1 },
-						{ "px": [240,880], "src": [40,40], "f": 0, "t": 14, "d": [286,892], "a": 1 },
-						{ "px": [260,880], "src": [40,40], "f": 0, "t": 14, "d": [286,893], "a": 1 },
-						{ "px": [280,880], "src": [40,40], "f": 0, "t": 14, "d": [286,894], "a": 1 },
-						{ "px": [300,880], "src": [40,40], "f": 0, "t": 14, "d": [286,895], "a": 1 },
-						{ "px": [320,880], "src": [40,40], "f": 0, "t": 14, "d": [286,896], "a": 1 },
-						{ "px": [340,880], "src": [40,40], "f": 0, "t": 14, "d": [286,897], "a": 1 },
-						{ "px": [360,880], "src": [40,40], "f": 0, "t": 14, "d": [286,898], "a": 1 },
-						{ "px": [380,880], "src": [40,40], "f": 0, "t": 14, "d": [286,899], "a": 1 },
+						{ "px": [60,740], "src": [40,40], "f": 0, "t": 14, "d": [286,743], "a": 1 },
+						{ "px": [80,740], "src": [40,40], "f": 0, "t": 14, "d": [286,744], "a": 1 },
+						{ "px": [100,740], "src": [40,40], "f": 0, "t": 14, "d": [286,745], "a": 1 },
+						{ "px": [120,740], "src": [40,40], "f": 0, "t": 14, "d": [286,746], "a": 1 },
+						{ "px": [240,740], "src": [40,40], "f": 0, "t": 14, "d": [286,752], "a": 1 },
+						{ "px": [60,760], "src": [40,40], "f": 0, "t": 14, "d": [286,763], "a": 1 },
+						{ "px": [80,760], "src": [40,40], "f": 0, "t": 14, "d": [286,764], "a": 1 },
+						{ "px": [100,760], "src": [40,40], "f": 0, "t": 14, "d": [286,765], "a": 1 },
+						{ "px": [120,760], "src": [40,40], "f": 0, "t": 14, "d": [286,766], "a": 1 },
+						{ "px": [240,760], "src": [40,40], "f": 0, "t": 14, "d": [286,772], "a": 1 },
+						{ "px": [60,780], "src": [40,40], "f": 0, "t": 14, "d": [286,783], "a": 1 },
+						{ "px": [80,780], "src": [40,40], "f": 0, "t": 14, "d": [286,784], "a": 1 },
+						{ "px": [100,780], "src": [40,40], "f": 0, "t": 14, "d": [286,785], "a": 1 },
+						{ "px": [120,780], "src": [40,40], "f": 0, "t": 14, "d": [286,786], "a": 1 },
+						{ "px": [240,780], "src": [40,40], "f": 0, "t": 14, "d": [286,792], "a": 1 },
 						{ "px": [0,900], "src": [40,40], "f": 0, "t": 14, "d": [286,900], "a": 1 },
 						{ "px": [20,900], "src": [40,40], "f": 0, "t": 14, "d": [286,901], "a": 1 },
 						{ "px": [40,900], "src": [40,40], "f": 0, "t": 14, "d": [286,902], "a": 1 },
@@ -23900,16 +23395,17 @@
 						{ "px": [20,0], "src": [100,120], "f": 0, "t": 41, "d": [290,1], "a": 1 },
 						{ "px": [0,160], "src": [100,120], "f": 0, "t": 41, "d": [290,160], "a": 1 },
 						{ "px": [120,340], "src": [100,120], "f": 0, "t": 41, "d": [290,346], "a": 1 },
-						{ "px": [40,560], "src": [100,120], "f": 0, "t": 41, "d": [290,562], "a": 1 },
-						{ "px": [0,700], "src": [100,120], "f": 0, "t": 41, "d": [290,700], "a": 1 },
+						{ "px": [40,540], "src": [100,120], "f": 0, "t": 41, "d": [290,542], "a": 1 },
+						{ "px": [0,660], "src": [100,120], "f": 0, "t": 41, "d": [290,660], "a": 1 },
 						{ "px": [100,960], "src": [100,120], "f": 0, "t": 41, "d": [290,965], "a": 1 },
 						{ "px": [120,960], "src": [100,120], "f": 0, "t": 41, "d": [290,966], "a": 1 },
 						{ "px": [20,140], "src": [40,120], "f": 0, "t": 38, "d": [288,141], "a": 1 },
 						{ "px": [0,320], "src": [40,120], "f": 0, "t": 38, "d": [288,320], "a": 1 },
 						{ "px": [0,520], "src": [40,120], "f": 0, "t": 38, "d": [288,520], "a": 1 },
-						{ "px": [140,540], "src": [40,120], "f": 0, "t": 38, "d": [288,547], "a": 1 },
-						{ "px": [40,660], "src": [40,120], "f": 0, "t": 38, "d": [288,662], "a": 1 },
-						{ "px": [0,860], "src": [40,120], "f": 0, "t": 38, "d": [288,860], "a": 1 },
+						{ "px": [40,640], "src": [40,120], "f": 0, "t": 38, "d": [288,642], "a": 1 },
+						{ "px": [140,780], "src": [40,120], "f": 0, "t": 38, "d": [288,787], "a": 1 },
+						{ "px": [260,780], "src": [40,120], "f": 0, "t": 38, "d": [288,793], "a": 1 },
+						{ "px": [0,880], "src": [40,120], "f": 0, "t": 38, "d": [288,880], "a": 1 },
 						{ "px": [100,1000], "src": [40,120], "f": 0, "t": 38, "d": [288,1005], "a": 1 },
 						{ "px": [120,1000], "src": [40,120], "f": 0, "t": 38, "d": [288,1006], "a": 1 },
 						{ "px": [120,1020], "src": [40,120], "f": 0, "t": 38, "d": [288,1026], "a": 1 },
@@ -23934,12 +23430,15 @@
 						{ "px": [380,20], "src": [80,120], "f": 0, "t": 40, "d": [289,39], "a": 1 },
 						{ "px": [380,260], "src": [80,120], "f": 0, "t": 40, "d": [289,279], "a": 1 },
 						{ "px": [380,440], "src": [80,120], "f": 0, "t": 40, "d": [289,459], "a": 1 },
-						{ "px": [380,620], "src": [80,120], "f": 0, "t": 40, "d": [289,639], "a": 1 },
+						{ "px": [380,600], "src": [80,120], "f": 0, "t": 40, "d": [289,619], "a": 1 },
+						{ "px": [380,800], "src": [80,120], "f": 0, "t": 40, "d": [289,819], "a": 1 },
 						{ "px": [380,960], "src": [80,120], "f": 0, "t": 40, "d": [289,979], "a": 1 },
 						{ "px": [380,220], "src": [60,120], "f": 0, "t": 39, "d": [287,239], "a": 1 },
 						{ "px": [380,420], "src": [60,120], "f": 0, "t": 39, "d": [287,439], "a": 1 },
-						{ "px": [380,600], "src": [60,120], "f": 0, "t": 39, "d": [287,619], "a": 1 },
-						{ "px": [380,860], "src": [60,120], "f": 0, "t": 39, "d": [287,879], "a": 1 },
+						{ "px": [380,580], "src": [60,120], "f": 0, "t": 39, "d": [287,599], "a": 1 },
+						{ "px": [220,780], "src": [60,120], "f": 0, "t": 39, "d": [287,791], "a": 1 },
+						{ "px": [380,780], "src": [60,120], "f": 0, "t": 39, "d": [287,799], "a": 1 },
+						{ "px": [380,880], "src": [60,120], "f": 0, "t": 39, "d": [287,899], "a": 1 },
 						{ "px": [380,40], "src": [0,40], "f": 0, "t": 12, "d": [285,59], "a": 1 },
 						{ "px": [380,60], "src": [0,40], "f": 0, "t": 12, "d": [285,79], "a": 1 },
 						{ "px": [380,80], "src": [0,40], "f": 0, "t": 12, "d": [285,99], "a": 1 },
@@ -23963,19 +23462,22 @@
 						{ "px": [380,520], "src": [0,40], "f": 0, "t": 12, "d": [285,539], "a": 1 },
 						{ "px": [380,540], "src": [0,40], "f": 0, "t": 12, "d": [285,559], "a": 1 },
 						{ "px": [380,560], "src": [0,40], "f": 0, "t": 12, "d": [285,579], "a": 1 },
-						{ "px": [380,580], "src": [0,40], "f": 0, "t": 12, "d": [285,599], "a": 1 },
+						{ "px": [380,620], "src": [0,40], "f": 0, "t": 12, "d": [285,639], "a": 1 },
 						{ "px": [380,640], "src": [0,40], "f": 0, "t": 12, "d": [285,659], "a": 1 },
 						{ "px": [380,660], "src": [0,40], "f": 0, "t": 12, "d": [285,679], "a": 1 },
 						{ "px": [380,680], "src": [0,40], "f": 0, "t": 12, "d": [285,699], "a": 1 },
 						{ "px": [380,700], "src": [0,40], "f": 0, "t": 12, "d": [285,719], "a": 1 },
 						{ "px": [380,720], "src": [0,40], "f": 0, "t": 12, "d": [285,739], "a": 1 },
+						{ "px": [40,740], "src": [0,40], "f": 0, "t": 12, "d": [285,742], "a": 1 },
+						{ "px": [220,740], "src": [0,40], "f": 0, "t": 12, "d": [285,751], "a": 1 },
 						{ "px": [380,740], "src": [0,40], "f": 0, "t": 12, "d": [285,759], "a": 1 },
+						{ "px": [40,760], "src": [0,40], "f": 0, "t": 12, "d": [285,762], "a": 1 },
+						{ "px": [220,760], "src": [0,40], "f": 0, "t": 12, "d": [285,771], "a": 1 },
 						{ "px": [380,760], "src": [0,40], "f": 0, "t": 12, "d": [285,779], "a": 1 },
-						{ "px": [380,780], "src": [0,40], "f": 0, "t": 12, "d": [285,799], "a": 1 },
-						{ "px": [380,800], "src": [0,40], "f": 0, "t": 12, "d": [285,819], "a": 1 },
+						{ "px": [40,780], "src": [0,40], "f": 0, "t": 12, "d": [285,782], "a": 1 },
 						{ "px": [380,820], "src": [0,40], "f": 0, "t": 12, "d": [285,839], "a": 1 },
 						{ "px": [380,840], "src": [0,40], "f": 0, "t": 12, "d": [285,859], "a": 1 },
-						{ "px": [220,880], "src": [0,40], "f": 0, "t": 12, "d": [285,891], "a": 1 },
+						{ "px": [380,860], "src": [0,40], "f": 0, "t": 12, "d": [285,879], "a": 1 },
 						{ "px": [220,900], "src": [0,40], "f": 0, "t": 12, "d": [285,911], "a": 1 },
 						{ "px": [220,920], "src": [0,40], "f": 0, "t": 12, "d": [285,931], "a": 1 },
 						{ "px": [220,940], "src": [0,40], "f": 0, "t": 12, "d": [285,951], "a": 1 },
@@ -24025,8 +23527,6 @@
 						{ "px": [200,340], "src": [40,80], "f": 0, "t": 26, "d": [284,350], "a": 1 },
 						{ "px": [220,340], "src": [40,80], "f": 0, "t": 26, "d": [284,351], "a": 1 },
 						{ "px": [240,340], "src": [40,80], "f": 0, "t": 26, "d": [284,352], "a": 1 },
-						{ "px": [260,340], "src": [40,80], "f": 0, "t": 26, "d": [284,353], "a": 1 },
-						{ "px": [280,340], "src": [40,80], "f": 0, "t": 26, "d": [284,354], "a": 1 },
 						{ "px": [0,380], "src": [40,80], "f": 0, "t": 26, "d": [284,380], "a": 1 },
 						{ "px": [20,380], "src": [40,80], "f": 0, "t": 26, "d": [284,381], "a": 1 },
 						{ "px": [40,380], "src": [40,80], "f": 0, "t": 26, "d": [284,382], "a": 1 },
@@ -24044,50 +23544,66 @@
 						{ "px": [320,440], "src": [40,80], "f": 0, "t": 26, "d": [284,456], "a": 1 },
 						{ "px": [340,440], "src": [40,80], "f": 0, "t": 26, "d": [284,457], "a": 1 },
 						{ "px": [360,440], "src": [40,80], "f": 0, "t": 26, "d": [284,458], "a": 1 },
-						{ "px": [60,560], "src": [40,80], "f": 0, "t": 26, "d": [284,563], "a": 1 },
-						{ "px": [80,560], "src": [40,80], "f": 0, "t": 26, "d": [284,564], "a": 1 },
-						{ "px": [100,560], "src": [40,80], "f": 0, "t": 26, "d": [284,565], "a": 1 },
-						{ "px": [120,560], "src": [40,80], "f": 0, "t": 26, "d": [284,566], "a": 1 },
-						{ "px": [140,560], "src": [40,80], "f": 0, "t": 26, "d": [284,567], "a": 1 },
-						{ "px": [160,560], "src": [40,80], "f": 0, "t": 26, "d": [284,568], "a": 1 },
-						{ "px": [180,560], "src": [40,80], "f": 0, "t": 26, "d": [284,569], "a": 1 },
-						{ "px": [200,560], "src": [40,80], "f": 0, "t": 26, "d": [284,570], "a": 1 },
-						{ "px": [220,560], "src": [40,80], "f": 0, "t": 26, "d": [284,571], "a": 1 },
-						{ "px": [240,560], "src": [40,80], "f": 0, "t": 26, "d": [284,572], "a": 1 },
-						{ "px": [260,560], "src": [40,80], "f": 0, "t": 26, "d": [284,573], "a": 1 },
-						{ "px": [280,560], "src": [40,80], "f": 0, "t": 26, "d": [284,574], "a": 1 },
-						{ "px": [300,560], "src": [40,80], "f": 0, "t": 26, "d": [284,575], "a": 1 },
-						{ "px": [320,560], "src": [40,80], "f": 0, "t": 26, "d": [284,576], "a": 1 },
-						{ "px": [100,620], "src": [40,80], "f": 0, "t": 26, "d": [284,625], "a": 1 },
-						{ "px": [120,620], "src": [40,80], "f": 0, "t": 26, "d": [284,626], "a": 1 },
-						{ "px": [140,620], "src": [40,80], "f": 0, "t": 26, "d": [284,627], "a": 1 },
-						{ "px": [160,620], "src": [40,80], "f": 0, "t": 26, "d": [284,628], "a": 1 },
-						{ "px": [180,620], "src": [40,80], "f": 0, "t": 26, "d": [284,629], "a": 1 },
-						{ "px": [200,620], "src": [40,80], "f": 0, "t": 26, "d": [284,630], "a": 1 },
-						{ "px": [220,620], "src": [40,80], "f": 0, "t": 26, "d": [284,631], "a": 1 },
-						{ "px": [240,620], "src": [40,80], "f": 0, "t": 26, "d": [284,632], "a": 1 },
-						{ "px": [260,620], "src": [40,80], "f": 0, "t": 26, "d": [284,633], "a": 1 },
-						{ "px": [280,620], "src": [40,80], "f": 0, "t": 26, "d": [284,634], "a": 1 },
-						{ "px": [300,620], "src": [40,80], "f": 0, "t": 26, "d": [284,635], "a": 1 },
-						{ "px": [320,620], "src": [40,80], "f": 0, "t": 26, "d": [284,636], "a": 1 },
-						{ "px": [340,620], "src": [40,80], "f": 0, "t": 26, "d": [284,637], "a": 1 },
-						{ "px": [360,620], "src": [40,80], "f": 0, "t": 26, "d": [284,638], "a": 1 },
-						{ "px": [20,700], "src": [40,80], "f": 0, "t": 26, "d": [284,701], "a": 1 },
-						{ "px": [40,700], "src": [40,80], "f": 0, "t": 26, "d": [284,702], "a": 1 },
-						{ "px": [60,700], "src": [40,80], "f": 0, "t": 26, "d": [284,703], "a": 1 },
-						{ "px": [80,700], "src": [40,80], "f": 0, "t": 26, "d": [284,704], "a": 1 },
-						{ "px": [100,700], "src": [40,80], "f": 0, "t": 26, "d": [284,705], "a": 1 },
-						{ "px": [120,700], "src": [40,80], "f": 0, "t": 26, "d": [284,706], "a": 1 },
-						{ "px": [140,700], "src": [40,80], "f": 0, "t": 26, "d": [284,707], "a": 1 },
-						{ "px": [160,700], "src": [40,80], "f": 0, "t": 26, "d": [284,708], "a": 1 },
-						{ "px": [180,700], "src": [40,80], "f": 0, "t": 26, "d": [284,709], "a": 1 },
-						{ "px": [200,700], "src": [40,80], "f": 0, "t": 26, "d": [284,710], "a": 1 },
-						{ "px": [220,700], "src": [40,80], "f": 0, "t": 26, "d": [284,711], "a": 1 },
-						{ "px": [240,700], "src": [40,80], "f": 0, "t": 26, "d": [284,712], "a": 1 },
-						{ "px": [260,700], "src": [40,80], "f": 0, "t": 26, "d": [284,713], "a": 1 },
-						{ "px": [280,700], "src": [40,80], "f": 0, "t": 26, "d": [284,714], "a": 1 },
-						{ "px": [300,700], "src": [40,80], "f": 0, "t": 26, "d": [284,715], "a": 1 },
-						{ "px": [320,700], "src": [40,80], "f": 0, "t": 26, "d": [284,716], "a": 1 },
+						{ "px": [60,540], "src": [40,80], "f": 0, "t": 26, "d": [284,543], "a": 1 },
+						{ "px": [80,540], "src": [40,80], "f": 0, "t": 26, "d": [284,544], "a": 1 },
+						{ "px": [100,540], "src": [40,80], "f": 0, "t": 26, "d": [284,545], "a": 1 },
+						{ "px": [120,540], "src": [40,80], "f": 0, "t": 26, "d": [284,546], "a": 1 },
+						{ "px": [140,540], "src": [40,80], "f": 0, "t": 26, "d": [284,547], "a": 1 },
+						{ "px": [160,540], "src": [40,80], "f": 0, "t": 26, "d": [284,548], "a": 1 },
+						{ "px": [180,540], "src": [40,80], "f": 0, "t": 26, "d": [284,549], "a": 1 },
+						{ "px": [200,540], "src": [40,80], "f": 0, "t": 26, "d": [284,550], "a": 1 },
+						{ "px": [220,540], "src": [40,80], "f": 0, "t": 26, "d": [284,551], "a": 1 },
+						{ "px": [240,540], "src": [40,80], "f": 0, "t": 26, "d": [284,552], "a": 1 },
+						{ "px": [260,540], "src": [40,80], "f": 0, "t": 26, "d": [284,553], "a": 1 },
+						{ "px": [280,540], "src": [40,80], "f": 0, "t": 26, "d": [284,554], "a": 1 },
+						{ "px": [300,540], "src": [40,80], "f": 0, "t": 26, "d": [284,555], "a": 1 },
+						{ "px": [320,540], "src": [40,80], "f": 0, "t": 26, "d": [284,556], "a": 1 },
+						{ "px": [100,600], "src": [40,80], "f": 0, "t": 26, "d": [284,605], "a": 1 },
+						{ "px": [120,600], "src": [40,80], "f": 0, "t": 26, "d": [284,606], "a": 1 },
+						{ "px": [140,600], "src": [40,80], "f": 0, "t": 26, "d": [284,607], "a": 1 },
+						{ "px": [160,600], "src": [40,80], "f": 0, "t": 26, "d": [284,608], "a": 1 },
+						{ "px": [180,600], "src": [40,80], "f": 0, "t": 26, "d": [284,609], "a": 1 },
+						{ "px": [200,600], "src": [40,80], "f": 0, "t": 26, "d": [284,610], "a": 1 },
+						{ "px": [220,600], "src": [40,80], "f": 0, "t": 26, "d": [284,611], "a": 1 },
+						{ "px": [240,600], "src": [40,80], "f": 0, "t": 26, "d": [284,612], "a": 1 },
+						{ "px": [260,600], "src": [40,80], "f": 0, "t": 26, "d": [284,613], "a": 1 },
+						{ "px": [280,600], "src": [40,80], "f": 0, "t": 26, "d": [284,614], "a": 1 },
+						{ "px": [300,600], "src": [40,80], "f": 0, "t": 26, "d": [284,615], "a": 1 },
+						{ "px": [320,600], "src": [40,80], "f": 0, "t": 26, "d": [284,616], "a": 1 },
+						{ "px": [340,600], "src": [40,80], "f": 0, "t": 26, "d": [284,617], "a": 1 },
+						{ "px": [360,600], "src": [40,80], "f": 0, "t": 26, "d": [284,618], "a": 1 },
+						{ "px": [20,660], "src": [40,80], "f": 0, "t": 26, "d": [284,661], "a": 1 },
+						{ "px": [40,660], "src": [40,80], "f": 0, "t": 26, "d": [284,662], "a": 1 },
+						{ "px": [60,660], "src": [40,80], "f": 0, "t": 26, "d": [284,663], "a": 1 },
+						{ "px": [80,660], "src": [40,80], "f": 0, "t": 26, "d": [284,664], "a": 1 },
+						{ "px": [100,660], "src": [40,80], "f": 0, "t": 26, "d": [284,665], "a": 1 },
+						{ "px": [120,660], "src": [40,80], "f": 0, "t": 26, "d": [284,666], "a": 1 },
+						{ "px": [140,660], "src": [40,80], "f": 0, "t": 26, "d": [284,667], "a": 1 },
+						{ "px": [160,660], "src": [40,80], "f": 0, "t": 26, "d": [284,668], "a": 1 },
+						{ "px": [180,660], "src": [40,80], "f": 0, "t": 26, "d": [284,669], "a": 1 },
+						{ "px": [200,660], "src": [40,80], "f": 0, "t": 26, "d": [284,670], "a": 1 },
+						{ "px": [220,660], "src": [40,80], "f": 0, "t": 26, "d": [284,671], "a": 1 },
+						{ "px": [240,660], "src": [40,80], "f": 0, "t": 26, "d": [284,672], "a": 1 },
+						{ "px": [260,660], "src": [40,80], "f": 0, "t": 26, "d": [284,673], "a": 1 },
+						{ "px": [280,660], "src": [40,80], "f": 0, "t": 26, "d": [284,674], "a": 1 },
+						{ "px": [300,660], "src": [40,80], "f": 0, "t": 26, "d": [284,675], "a": 1 },
+						{ "px": [320,660], "src": [40,80], "f": 0, "t": 26, "d": [284,676], "a": 1 },
+						{ "px": [60,800], "src": [40,80], "f": 0, "t": 26, "d": [284,803], "a": 1 },
+						{ "px": [80,800], "src": [40,80], "f": 0, "t": 26, "d": [284,804], "a": 1 },
+						{ "px": [100,800], "src": [40,80], "f": 0, "t": 26, "d": [284,805], "a": 1 },
+						{ "px": [120,800], "src": [40,80], "f": 0, "t": 26, "d": [284,806], "a": 1 },
+						{ "px": [140,800], "src": [40,80], "f": 0, "t": 26, "d": [284,807], "a": 1 },
+						{ "px": [160,800], "src": [40,80], "f": 0, "t": 26, "d": [284,808], "a": 1 },
+						{ "px": [180,800], "src": [40,80], "f": 0, "t": 26, "d": [284,809], "a": 1 },
+						{ "px": [200,800], "src": [40,80], "f": 0, "t": 26, "d": [284,810], "a": 1 },
+						{ "px": [220,800], "src": [40,80], "f": 0, "t": 26, "d": [284,811], "a": 1 },
+						{ "px": [240,800], "src": [40,80], "f": 0, "t": 26, "d": [284,812], "a": 1 },
+						{ "px": [260,800], "src": [40,80], "f": 0, "t": 26, "d": [284,813], "a": 1 },
+						{ "px": [280,800], "src": [40,80], "f": 0, "t": 26, "d": [284,814], "a": 1 },
+						{ "px": [300,800], "src": [40,80], "f": 0, "t": 26, "d": [284,815], "a": 1 },
+						{ "px": [320,800], "src": [40,80], "f": 0, "t": 26, "d": [284,816], "a": 1 },
+						{ "px": [340,800], "src": [40,80], "f": 0, "t": 26, "d": [284,817], "a": 1 },
+						{ "px": [360,800], "src": [40,80], "f": 0, "t": 26, "d": [284,818], "a": 1 },
 						{ "px": [240,960], "src": [40,80], "f": 0, "t": 26, "d": [284,972], "a": 1 },
 						{ "px": [260,960], "src": [40,80], "f": 0, "t": 26, "d": [284,973], "a": 1 },
 						{ "px": [280,960], "src": [40,80], "f": 0, "t": 26, "d": [284,974], "a": 1 },
@@ -24113,19 +23629,24 @@
 						{ "px": [0,460], "src": [80,40], "f": 0, "t": 16, "d": [283,460], "a": 1 },
 						{ "px": [0,480], "src": [80,40], "f": 0, "t": 16, "d": [283,480], "a": 1 },
 						{ "px": [0,500], "src": [80,40], "f": 0, "t": 16, "d": [283,500], "a": 1 },
+						{ "px": [40,560], "src": [80,40], "f": 0, "t": 16, "d": [283,562], "a": 1 },
 						{ "px": [40,580], "src": [80,40], "f": 0, "t": 16, "d": [283,582], "a": 1 },
 						{ "px": [40,600], "src": [80,40], "f": 0, "t": 16, "d": [283,602], "a": 1 },
 						{ "px": [40,620], "src": [80,40], "f": 0, "t": 16, "d": [283,622], "a": 1 },
-						{ "px": [40,640], "src": [80,40], "f": 0, "t": 16, "d": [283,642], "a": 1 },
-						{ "px": [340,680], "src": [80,40], "f": 0, "t": 16, "d": [283,697], "a": 1 },
+						{ "px": [0,680], "src": [80,40], "f": 0, "t": 16, "d": [283,680], "a": 1 },
+						{ "px": [0,700], "src": [80,40], "f": 0, "t": 16, "d": [283,700], "a": 1 },
 						{ "px": [0,720], "src": [80,40], "f": 0, "t": 16, "d": [283,720], "a": 1 },
 						{ "px": [0,740], "src": [80,40], "f": 0, "t": 16, "d": [283,740], "a": 1 },
+						{ "px": [140,740], "src": [80,40], "f": 0, "t": 16, "d": [283,747], "a": 1 },
+						{ "px": [260,740], "src": [80,40], "f": 0, "t": 16, "d": [283,753], "a": 1 },
 						{ "px": [0,760], "src": [80,40], "f": 0, "t": 16, "d": [283,760], "a": 1 },
+						{ "px": [140,760], "src": [80,40], "f": 0, "t": 16, "d": [283,767], "a": 1 },
+						{ "px": [260,760], "src": [80,40], "f": 0, "t": 16, "d": [283,773], "a": 1 },
 						{ "px": [0,780], "src": [80,40], "f": 0, "t": 16, "d": [283,780], "a": 1 },
 						{ "px": [0,800], "src": [80,40], "f": 0, "t": 16, "d": [283,800], "a": 1 },
 						{ "px": [0,820], "src": [80,40], "f": 0, "t": 16, "d": [283,820], "a": 1 },
 						{ "px": [0,840], "src": [80,40], "f": 0, "t": 16, "d": [283,840], "a": 1 },
-						{ "px": [140,880], "src": [80,40], "f": 0, "t": 16, "d": [283,887], "a": 1 },
+						{ "px": [0,860], "src": [80,40], "f": 0, "t": 16, "d": [283,860], "a": 1 },
 						{ "px": [140,900], "src": [80,40], "f": 0, "t": 16, "d": [283,907], "a": 1 },
 						{ "px": [140,920], "src": [80,40], "f": 0, "t": 16, "d": [283,927], "a": 1 },
 						{ "px": [140,940], "src": [80,40], "f": 0, "t": 16, "d": [283,947], "a": 1 },
@@ -24161,8 +23682,6 @@
 						{ "px": [200,320], "src": [20,0], "f": 0, "t": 1, "d": [282,330], "a": 1 },
 						{ "px": [220,320], "src": [20,0], "f": 0, "t": 1, "d": [282,331], "a": 1 },
 						{ "px": [240,320], "src": [20,0], "f": 0, "t": 1, "d": [282,332], "a": 1 },
-						{ "px": [260,320], "src": [20,0], "f": 0, "t": 1, "d": [282,333], "a": 1 },
-						{ "px": [280,320], "src": [20,0], "f": 0, "t": 1, "d": [282,334], "a": 1 },
 						{ "px": [160,420], "src": [20,0], "f": 0, "t": 1, "d": [282,428], "a": 1 },
 						{ "px": [180,420], "src": [20,0], "f": 0, "t": 1, "d": [282,429], "a": 1 },
 						{ "px": [200,420], "src": [20,0], "f": 0, "t": 1, "d": [282,430], "a": 1 },
@@ -24180,56 +23699,70 @@
 						{ "px": [80,520], "src": [20,0], "f": 0, "t": 1, "d": [282,524], "a": 1 },
 						{ "px": [100,520], "src": [20,0], "f": 0, "t": 1, "d": [282,525], "a": 1 },
 						{ "px": [120,520], "src": [20,0], "f": 0, "t": 1, "d": [282,526], "a": 1 },
-						{ "px": [160,540], "src": [20,0], "f": 0, "t": 1, "d": [282,548], "a": 1 },
-						{ "px": [180,540], "src": [20,0], "f": 0, "t": 1, "d": [282,549], "a": 1 },
-						{ "px": [200,540], "src": [20,0], "f": 0, "t": 1, "d": [282,550], "a": 1 },
-						{ "px": [220,540], "src": [20,0], "f": 0, "t": 1, "d": [282,551], "a": 1 },
-						{ "px": [240,540], "src": [20,0], "f": 0, "t": 1, "d": [282,552], "a": 1 },
-						{ "px": [260,540], "src": [20,0], "f": 0, "t": 1, "d": [282,553], "a": 1 },
-						{ "px": [280,540], "src": [20,0], "f": 0, "t": 1, "d": [282,554], "a": 1 },
-						{ "px": [300,540], "src": [20,0], "f": 0, "t": 1, "d": [282,555], "a": 1 },
-						{ "px": [320,540], "src": [20,0], "f": 0, "t": 1, "d": [282,556], "a": 1 },
-						{ "px": [100,600], "src": [20,0], "f": 0, "t": 1, "d": [282,605], "a": 1 },
-						{ "px": [120,600], "src": [20,0], "f": 0, "t": 1, "d": [282,606], "a": 1 },
-						{ "px": [140,600], "src": [20,0], "f": 0, "t": 1, "d": [282,607], "a": 1 },
-						{ "px": [160,600], "src": [20,0], "f": 0, "t": 1, "d": [282,608], "a": 1 },
-						{ "px": [180,600], "src": [20,0], "f": 0, "t": 1, "d": [282,609], "a": 1 },
-						{ "px": [200,600], "src": [20,0], "f": 0, "t": 1, "d": [282,610], "a": 1 },
-						{ "px": [220,600], "src": [20,0], "f": 0, "t": 1, "d": [282,611], "a": 1 },
-						{ "px": [240,600], "src": [20,0], "f": 0, "t": 1, "d": [282,612], "a": 1 },
-						{ "px": [260,600], "src": [20,0], "f": 0, "t": 1, "d": [282,613], "a": 1 },
-						{ "px": [280,600], "src": [20,0], "f": 0, "t": 1, "d": [282,614], "a": 1 },
-						{ "px": [300,600], "src": [20,0], "f": 0, "t": 1, "d": [282,615], "a": 1 },
-						{ "px": [320,600], "src": [20,0], "f": 0, "t": 1, "d": [282,616], "a": 1 },
-						{ "px": [340,600], "src": [20,0], "f": 0, "t": 1, "d": [282,617], "a": 1 },
-						{ "px": [360,600], "src": [20,0], "f": 0, "t": 1, "d": [282,618], "a": 1 },
-						{ "px": [60,660], "src": [20,0], "f": 0, "t": 1, "d": [282,663], "a": 1 },
-						{ "px": [80,660], "src": [20,0], "f": 0, "t": 1, "d": [282,664], "a": 1 },
-						{ "px": [100,660], "src": [20,0], "f": 0, "t": 1, "d": [282,665], "a": 1 },
-						{ "px": [120,660], "src": [20,0], "f": 0, "t": 1, "d": [282,666], "a": 1 },
-						{ "px": [140,660], "src": [20,0], "f": 0, "t": 1, "d": [282,667], "a": 1 },
-						{ "px": [160,660], "src": [20,0], "f": 0, "t": 1, "d": [282,668], "a": 1 },
-						{ "px": [180,660], "src": [20,0], "f": 0, "t": 1, "d": [282,669], "a": 1 },
-						{ "px": [200,660], "src": [20,0], "f": 0, "t": 1, "d": [282,670], "a": 1 },
-						{ "px": [220,660], "src": [20,0], "f": 0, "t": 1, "d": [282,671], "a": 1 },
-						{ "px": [240,660], "src": [20,0], "f": 0, "t": 1, "d": [282,672], "a": 1 },
-						{ "px": [260,660], "src": [20,0], "f": 0, "t": 1, "d": [282,673], "a": 1 },
-						{ "px": [280,660], "src": [20,0], "f": 0, "t": 1, "d": [282,674], "a": 1 },
-						{ "px": [300,660], "src": [20,0], "f": 0, "t": 1, "d": [282,675], "a": 1 },
-						{ "px": [320,660], "src": [20,0], "f": 0, "t": 1, "d": [282,676], "a": 1 },
-						{ "px": [20,860], "src": [20,0], "f": 0, "t": 1, "d": [282,861], "a": 1 },
-						{ "px": [40,860], "src": [20,0], "f": 0, "t": 1, "d": [282,862], "a": 1 },
-						{ "px": [60,860], "src": [20,0], "f": 0, "t": 1, "d": [282,863], "a": 1 },
-						{ "px": [80,860], "src": [20,0], "f": 0, "t": 1, "d": [282,864], "a": 1 },
-						{ "px": [100,860], "src": [20,0], "f": 0, "t": 1, "d": [282,865], "a": 1 },
-						{ "px": [120,860], "src": [20,0], "f": 0, "t": 1, "d": [282,866], "a": 1 },
-						{ "px": [240,860], "src": [20,0], "f": 0, "t": 1, "d": [282,872], "a": 1 },
-						{ "px": [260,860], "src": [20,0], "f": 0, "t": 1, "d": [282,873], "a": 1 },
-						{ "px": [280,860], "src": [20,0], "f": 0, "t": 1, "d": [282,874], "a": 1 },
-						{ "px": [300,860], "src": [20,0], "f": 0, "t": 1, "d": [282,875], "a": 1 },
-						{ "px": [320,860], "src": [20,0], "f": 0, "t": 1, "d": [282,876], "a": 1 },
-						{ "px": [340,860], "src": [20,0], "f": 0, "t": 1, "d": [282,877], "a": 1 },
-						{ "px": [360,860], "src": [20,0], "f": 0, "t": 1, "d": [282,878], "a": 1 },
+						{ "px": [140,520], "src": [20,0], "f": 0, "t": 1, "d": [282,527], "a": 1 },
+						{ "px": [160,520], "src": [20,0], "f": 0, "t": 1, "d": [282,528], "a": 1 },
+						{ "px": [180,520], "src": [20,0], "f": 0, "t": 1, "d": [282,529], "a": 1 },
+						{ "px": [200,520], "src": [20,0], "f": 0, "t": 1, "d": [282,530], "a": 1 },
+						{ "px": [220,520], "src": [20,0], "f": 0, "t": 1, "d": [282,531], "a": 1 },
+						{ "px": [240,520], "src": [20,0], "f": 0, "t": 1, "d": [282,532], "a": 1 },
+						{ "px": [260,520], "src": [20,0], "f": 0, "t": 1, "d": [282,533], "a": 1 },
+						{ "px": [280,520], "src": [20,0], "f": 0, "t": 1, "d": [282,534], "a": 1 },
+						{ "px": [300,520], "src": [20,0], "f": 0, "t": 1, "d": [282,535], "a": 1 },
+						{ "px": [320,520], "src": [20,0], "f": 0, "t": 1, "d": [282,536], "a": 1 },
+						{ "px": [100,580], "src": [20,0], "f": 0, "t": 1, "d": [282,585], "a": 1 },
+						{ "px": [120,580], "src": [20,0], "f": 0, "t": 1, "d": [282,586], "a": 1 },
+						{ "px": [140,580], "src": [20,0], "f": 0, "t": 1, "d": [282,587], "a": 1 },
+						{ "px": [160,580], "src": [20,0], "f": 0, "t": 1, "d": [282,588], "a": 1 },
+						{ "px": [180,580], "src": [20,0], "f": 0, "t": 1, "d": [282,589], "a": 1 },
+						{ "px": [200,580], "src": [20,0], "f": 0, "t": 1, "d": [282,590], "a": 1 },
+						{ "px": [220,580], "src": [20,0], "f": 0, "t": 1, "d": [282,591], "a": 1 },
+						{ "px": [240,580], "src": [20,0], "f": 0, "t": 1, "d": [282,592], "a": 1 },
+						{ "px": [260,580], "src": [20,0], "f": 0, "t": 1, "d": [282,593], "a": 1 },
+						{ "px": [280,580], "src": [20,0], "f": 0, "t": 1, "d": [282,594], "a": 1 },
+						{ "px": [300,580], "src": [20,0], "f": 0, "t": 1, "d": [282,595], "a": 1 },
+						{ "px": [320,580], "src": [20,0], "f": 0, "t": 1, "d": [282,596], "a": 1 },
+						{ "px": [340,580], "src": [20,0], "f": 0, "t": 1, "d": [282,597], "a": 1 },
+						{ "px": [360,580], "src": [20,0], "f": 0, "t": 1, "d": [282,598], "a": 1 },
+						{ "px": [60,640], "src": [20,0], "f": 0, "t": 1, "d": [282,643], "a": 1 },
+						{ "px": [80,640], "src": [20,0], "f": 0, "t": 1, "d": [282,644], "a": 1 },
+						{ "px": [100,640], "src": [20,0], "f": 0, "t": 1, "d": [282,645], "a": 1 },
+						{ "px": [120,640], "src": [20,0], "f": 0, "t": 1, "d": [282,646], "a": 1 },
+						{ "px": [140,640], "src": [20,0], "f": 0, "t": 1, "d": [282,647], "a": 1 },
+						{ "px": [160,640], "src": [20,0], "f": 0, "t": 1, "d": [282,648], "a": 1 },
+						{ "px": [180,640], "src": [20,0], "f": 0, "t": 1, "d": [282,649], "a": 1 },
+						{ "px": [200,640], "src": [20,0], "f": 0, "t": 1, "d": [282,650], "a": 1 },
+						{ "px": [220,640], "src": [20,0], "f": 0, "t": 1, "d": [282,651], "a": 1 },
+						{ "px": [240,640], "src": [20,0], "f": 0, "t": 1, "d": [282,652], "a": 1 },
+						{ "px": [260,640], "src": [20,0], "f": 0, "t": 1, "d": [282,653], "a": 1 },
+						{ "px": [280,640], "src": [20,0], "f": 0, "t": 1, "d": [282,654], "a": 1 },
+						{ "px": [300,640], "src": [20,0], "f": 0, "t": 1, "d": [282,655], "a": 1 },
+						{ "px": [320,640], "src": [20,0], "f": 0, "t": 1, "d": [282,656], "a": 1 },
+						{ "px": [60,720], "src": [20,0], "f": 0, "t": 1, "d": [282,723], "a": 1 },
+						{ "px": [80,720], "src": [20,0], "f": 0, "t": 1, "d": [282,724], "a": 1 },
+						{ "px": [100,720], "src": [20,0], "f": 0, "t": 1, "d": [282,725], "a": 1 },
+						{ "px": [120,720], "src": [20,0], "f": 0, "t": 1, "d": [282,726], "a": 1 },
+						{ "px": [240,720], "src": [20,0], "f": 0, "t": 1, "d": [282,732], "a": 1 },
+						{ "px": [160,780], "src": [20,0], "f": 0, "t": 1, "d": [282,788], "a": 1 },
+						{ "px": [180,780], "src": [20,0], "f": 0, "t": 1, "d": [282,789], "a": 1 },
+						{ "px": [200,780], "src": [20,0], "f": 0, "t": 1, "d": [282,790], "a": 1 },
+						{ "px": [280,780], "src": [20,0], "f": 0, "t": 1, "d": [282,794], "a": 1 },
+						{ "px": [300,780], "src": [20,0], "f": 0, "t": 1, "d": [282,795], "a": 1 },
+						{ "px": [320,780], "src": [20,0], "f": 0, "t": 1, "d": [282,796], "a": 1 },
+						{ "px": [340,780], "src": [20,0], "f": 0, "t": 1, "d": [282,797], "a": 1 },
+						{ "px": [360,780], "src": [20,0], "f": 0, "t": 1, "d": [282,798], "a": 1 },
+						{ "px": [20,880], "src": [20,0], "f": 0, "t": 1, "d": [282,881], "a": 1 },
+						{ "px": [40,880], "src": [20,0], "f": 0, "t": 1, "d": [282,882], "a": 1 },
+						{ "px": [60,880], "src": [20,0], "f": 0, "t": 1, "d": [282,883], "a": 1 },
+						{ "px": [80,880], "src": [20,0], "f": 0, "t": 1, "d": [282,884], "a": 1 },
+						{ "px": [100,880], "src": [20,0], "f": 0, "t": 1, "d": [282,885], "a": 1 },
+						{ "px": [120,880], "src": [20,0], "f": 0, "t": 1, "d": [282,886], "a": 1 },
+						{ "px": [240,880], "src": [20,0], "f": 0, "t": 1, "d": [282,892], "a": 1 },
+						{ "px": [260,880], "src": [20,0], "f": 0, "t": 1, "d": [282,893], "a": 1 },
+						{ "px": [280,880], "src": [20,0], "f": 0, "t": 1, "d": [282,894], "a": 1 },
+						{ "px": [300,880], "src": [20,0], "f": 0, "t": 1, "d": [282,895], "a": 1 },
+						{ "px": [320,880], "src": [20,0], "f": 0, "t": 1, "d": [282,896], "a": 1 },
+						{ "px": [340,880], "src": [20,0], "f": 0, "t": 1, "d": [282,897], "a": 1 },
+						{ "px": [360,880], "src": [20,0], "f": 0, "t": 1, "d": [282,898], "a": 1 },
 						{ "px": [320,1180], "src": [20,0], "f": 0, "t": 1, "d": [282,1196], "a": 1 },
 						{ "px": [340,1180], "src": [20,0], "f": 0, "t": 1, "d": [282,1197], "a": 1 },
 						{ "px": [360,1180], "src": [20,0], "f": 0, "t": 1, "d": [282,1198], "a": 1 },
@@ -24238,27 +23771,31 @@
 						{ "px": [120,20], "src": [0,80], "f": 0, "t": 24, "d": [281,26], "a": 1 },
 						{ "px": [260,260], "src": [0,80], "f": 0, "t": 24, "d": [281,273], "a": 1 },
 						{ "px": [140,440], "src": [0,80], "f": 0, "t": 24, "d": [281,447], "a": 1 },
-						{ "px": [80,620], "src": [0,80], "f": 0, "t": 24, "d": [281,624], "a": 1 },
+						{ "px": [80,600], "src": [0,80], "f": 0, "t": 24, "d": [281,604], "a": 1 },
+						{ "px": [40,800], "src": [0,80], "f": 0, "t": 24, "d": [281,802], "a": 1 },
 						{ "px": [220,960], "src": [0,80], "f": 0, "t": 24, "d": [281,971], "a": 1 },
 						{ "px": [380,1120], "src": [0,80], "f": 0, "t": 24, "d": [281,1139], "a": 1 },
 						{ "px": [40,0], "src": [80,80], "f": 0, "t": 28, "d": [280,2], "a": 1 },
 						{ "px": [340,160], "src": [80,80], "f": 0, "t": 28, "d": [280,177], "a": 1 },
-						{ "px": [300,340], "src": [80,80], "f": 0, "t": 28, "d": [280,355], "a": 1 },
+						{ "px": [260,340], "src": [80,80], "f": 0, "t": 28, "d": [280,353], "a": 1 },
 						{ "px": [120,380], "src": [80,80], "f": 0, "t": 28, "d": [280,386], "a": 1 },
-						{ "px": [340,560], "src": [80,80], "f": 0, "t": 28, "d": [280,577], "a": 1 },
-						{ "px": [340,700], "src": [80,80], "f": 0, "t": 28, "d": [280,717], "a": 1 },
+						{ "px": [340,540], "src": [80,80], "f": 0, "t": 28, "d": [280,557], "a": 1 },
+						{ "px": [340,660], "src": [80,80], "f": 0, "t": 28, "d": [280,677], "a": 1 },
 						{ "px": [140,960], "src": [80,80], "f": 0, "t": 28, "d": [280,967], "a": 1 },
 						{ "px": [340,140], "src": [80,0], "f": 0, "t": 4, "d": [279,157], "a": 1 },
-						{ "px": [300,320], "src": [80,0], "f": 0, "t": 4, "d": [279,335], "a": 1 },
+						{ "px": [260,320], "src": [80,0], "f": 0, "t": 4, "d": [279,333], "a": 1 },
 						{ "px": [0,420], "src": [80,0], "f": 0, "t": 4, "d": [279,420], "a": 1 },
-						{ "px": [140,520], "src": [80,0], "f": 0, "t": 4, "d": [279,527], "a": 1 },
-						{ "px": [340,540], "src": [80,0], "f": 0, "t": 4, "d": [279,557], "a": 1 },
-						{ "px": [340,660], "src": [80,0], "f": 0, "t": 4, "d": [279,677], "a": 1 },
-						{ "px": [140,860], "src": [80,0], "f": 0, "t": 4, "d": [279,867], "a": 1 },
+						{ "px": [340,520], "src": [80,0], "f": 0, "t": 4, "d": [279,537], "a": 1 },
+						{ "px": [340,640], "src": [80,0], "f": 0, "t": 4, "d": [279,657], "a": 1 },
+						{ "px": [140,720], "src": [80,0], "f": 0, "t": 4, "d": [279,727], "a": 1 },
+						{ "px": [260,720], "src": [80,0], "f": 0, "t": 4, "d": [279,733], "a": 1 },
+						{ "px": [140,880], "src": [80,0], "f": 0, "t": 4, "d": [279,887], "a": 1 },
 						{ "px": [260,220], "src": [0,0], "f": 0, "t": 0, "d": [278,233], "a": 1 },
 						{ "px": [140,420], "src": [0,0], "f": 0, "t": 0, "d": [278,427], "a": 1 },
-						{ "px": [80,600], "src": [0,0], "f": 0, "t": 0, "d": [278,604], "a": 1 },
-						{ "px": [220,860], "src": [0,0], "f": 0, "t": 0, "d": [278,871], "a": 1 },
+						{ "px": [80,580], "src": [0,0], "f": 0, "t": 0, "d": [278,584], "a": 1 },
+						{ "px": [40,720], "src": [0,0], "f": 0, "t": 0, "d": [278,722], "a": 1 },
+						{ "px": [220,720], "src": [0,0], "f": 0, "t": 0, "d": [278,731], "a": 1 },
+						{ "px": [220,880], "src": [0,0], "f": 0, "t": 0, "d": [278,891], "a": 1 },
 						{ "px": [120,980], "src": [20,120], "f": 0, "t": 37, "d": [268,986], "a": 1 },
 						{ "px": [140,1000], "src": [20,120], "f": 0, "t": 37, "d": [268,1007], "a": 1 },
 						{ "px": [160,1020], "src": [20,120], "f": 0, "t": 37, "d": [268,1028], "a": 1 },
@@ -24354,7 +23891,7 @@
 						},
 						{
 							"__identifier": "PatrolEnemy",
-							"__grid": [5,25],
+							"__grid": [3,25],
 							"__pivot": [0,0],
 							"__tags": ["Enemy"],
 							"__tile": null,
@@ -24363,20 +23900,20 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 43,
-							"px": [100,500],
+							"px": [60,500],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1.5, "__tile": null, "defUid": 44, "realEditorValues": [] },
-								{ "__identifier": "maxDistance", "__type": "Float", "__value": 0, "__tile": null, "defUid": 73, "realEditorValues": [] },
-								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": true, "__tile": null, "defUid": 107, "realEditorValues": [{
+								{ "__identifier": "maxDistance", "__type": "Float", "__value": 2, "__tile": null, "defUid": 73, "realEditorValues": [{ "id": "V_Float", "params": [2] }] },
+								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [{
 									"id": "V_Bool",
-									"params": [ true ]
+									"params": [ false ]
 								}] },
 								{ "__identifier": "hidden", "__type": "Bool", "__value": false, "__tile": null, "defUid": 361, "realEditorValues": [] },
 								{ "__identifier": "triggerId", "__type": "String", "__value": null, "__tile": null, "defUid": 362, "realEditorValues": [] },
 								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 363, "realEditorValues": [] },
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 364, "realEditorValues": [] }
 							],
-							"__worldX": 1640,
+							"__worldX": 1600,
 							"__worldY": 1140
 						},
 						{
@@ -24519,7 +24056,7 @@
 						},
 						{
 							"__identifier": "Haypile50",
-							"__grid": [1,42],
+							"__grid": [18,43],
 							"__pivot": [0,0],
 							"__tags": ["Pickup"],
 							"__tile": null,
@@ -24528,30 +24065,14 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 339,
-							"px": [20,840],
+							"px": [360,860],
 							"fieldInstances": [],
-							"__worldX": 1560,
-							"__worldY": 1480
+							"__worldX": 1900,
+							"__worldY": 1500
 						},
 						{
 							"__identifier": "Haypile",
-							"__grid": [2,42],
-							"__pivot": [0,0],
-							"__tags": ["Pickup"],
-							"__tile": null,
-							"__smartColor": "#FEE761",
-							"iid": "0d6e9ab0-e4f0-11f1-8589-071c6a4967e5",
-							"width": 20,
-							"height": 20,
-							"defUid": 338,
-							"px": [40,840],
-							"fieldInstances": [],
-							"__worldX": 1580,
-							"__worldY": 1480
-						},
-						{
-							"__identifier": "Haypile",
-							"__grid": [3,42],
+							"__grid": [13,43],
 							"__pivot": [0,0],
 							"__tags": ["Pickup"],
 							"__tile": null,
@@ -24560,14 +24081,14 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 338,
-							"px": [60,840],
+							"px": [260,860],
 							"fieldInstances": [],
-							"__worldX": 1600,
-							"__worldY": 1480
+							"__worldX": 1800,
+							"__worldY": 1500
 						},
 						{
 							"__identifier": "Haypile",
-							"__grid": [4,42],
+							"__grid": [15,43],
 							"__pivot": [0,0],
 							"__tags": ["Pickup"],
 							"__tile": null,
@@ -24576,14 +24097,14 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 338,
-							"px": [80,840],
+							"px": [300,860],
 							"fieldInstances": [],
-							"__worldX": 1620,
-							"__worldY": 1480
+							"__worldX": 1840,
+							"__worldY": 1500
 						},
 						{
 							"__identifier": "Haypile",
-							"__grid": [5,42],
+							"__grid": [16,43],
 							"__pivot": [0,0],
 							"__tags": ["Pickup"],
 							"__tile": null,
@@ -24592,14 +24113,14 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 338,
-							"px": [100,840],
+							"px": [320,860],
 							"fieldInstances": [],
-							"__worldX": 1640,
-							"__worldY": 1480
+							"__worldX": 1860,
+							"__worldY": 1500
 						},
 						{
 							"__identifier": "Haypile",
-							"__grid": [6,42],
+							"__grid": [17,43],
 							"__pivot": [0,0],
 							"__tags": ["Pickup"],
 							"__tile": null,
@@ -24608,14 +24129,14 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 338,
-							"px": [120,840],
+							"px": [340,860],
 							"fieldInstances": [],
-							"__worldX": 1660,
-							"__worldY": 1480
+							"__worldX": 1880,
+							"__worldY": 1500
 						},
 						{
 							"__identifier": "Haypile",
-							"__grid": [7,42],
+							"__grid": [14,43],
 							"__pivot": [0,0],
 							"__tags": ["Pickup"],
 							"__tile": null,
@@ -24624,14 +24145,14 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 338,
-							"px": [140,840],
+							"px": [280,860],
 							"fieldInstances": [],
-							"__worldX": 1680,
-							"__worldY": 1480
+							"__worldX": 1820,
+							"__worldY": 1500
 						},
 						{
 							"__identifier": "Spike",
-							"__grid": [12,26],
+							"__grid": [12,25],
 							"__pivot": [0,0],
 							"__tags": ["Hazzard"],
 							"__tile": null,
@@ -24640,14 +24161,14 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 27,
-							"px": [240,520],
+							"px": [240,500],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 1780,
-							"__worldY": 1160
+							"__worldY": 1140
 						},
 						{
 							"__identifier": "Spike",
-							"__grid": [13,26],
+							"__grid": [13,25],
 							"__pivot": [0,0],
 							"__tags": ["Hazzard"],
 							"__tile": null,
@@ -24656,14 +24177,14 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 27,
-							"px": [260,520],
+							"px": [260,500],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 1800,
-							"__worldY": 1160
+							"__worldY": 1140
 						},
 						{
 							"__identifier": "Spike",
-							"__grid": [14,26],
+							"__grid": [14,25],
 							"__pivot": [0,0],
 							"__tags": ["Hazzard"],
 							"__tile": null,
@@ -24672,10 +24193,10 @@
 							"width": 20,
 							"height": 20,
 							"defUid": 27,
-							"px": [280,520],
+							"px": [280,500],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 1820,
-							"__worldY": 1160
+							"__worldY": 1140
 						}
 					]
 				},
@@ -24715,11 +24236,11 @@
 			]
 		},
 		{
-			"identifier": "Level_44",
+			"identifier": "Level_43",
 			"iid": "54220ed0-e4f0-11f1-aa48-39ebf2d20ca8",
 			"uid": 307,
 			"worldX": 1940,
-			"worldY": 640,
+			"worldY": 1360,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -24942,7 +24463,7 @@
 							"px": [220,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 2160,
-							"__worldY": 860
+							"__worldY": 1580
 						},
 						{
 							"__identifier": "Spike",
@@ -24958,7 +24479,7 @@
 							"px": [240,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 2180,
-							"__worldY": 860
+							"__worldY": 1580
 						},
 						{
 							"__identifier": "Spike",
@@ -24974,7 +24495,7 @@
 							"px": [260,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 2200,
-							"__worldY": 860
+							"__worldY": 1580
 						},
 						{
 							"__identifier": "Spike",
@@ -24990,7 +24511,7 @@
 							"px": [280,220],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 2220,
-							"__worldY": 860
+							"__worldY": 1580
 						}
 					]
 				},
@@ -25020,20 +24541,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9", "dir": "w" },
-				{ "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "e" },
-				{ "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "se" },
-				{ "levelIid": "e7c8fd70-e4f0-11f1-86d5-1b29b957652d", "dir": "n" },
-				{ "levelIid": "c6417de0-e4f0-11f1-a4f9-ebaa9481896b", "dir": "nw" }
-			]
+			"__neighbours": [ { "levelIid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9", "dir": "w" }, { "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "e" }, { "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "se" }, { "levelIid": "50919640-e4f0-11f1-a0ae-6708e5c82f9e", "dir": "s" } ]
 		},
 		{
-			"identifier": "Level_45",
+			"identifier": "Level_44",
 			"iid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1",
 			"uid": 308,
 			"worldX": 2340,
-			"worldY": 640,
+			"worldY": 1360,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -25271,7 +24786,7 @@
 								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 368, "realEditorValues": [] }
 							],
 							"__worldX": 2500,
-							"__worldY": 840
+							"__worldY": 1560
 						}
 					]
 				},
@@ -25303,18 +24818,18 @@
 			],
 			"__neighbours": [
 				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "se" },
-				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "e" },
+				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "e" },
 				{ "levelIid": "54220ed0-e4f0-11f1-aa48-39ebf2d20ca8", "dir": "w" },
 				{ "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "s" },
-				{ "levelIid": "e7c8fd70-e4f0-11f1-86d5-1b29b957652d", "dir": "nw" }
+				{ "levelIid": "50919640-e4f0-11f1-a0ae-6708e5c82f9e", "dir": "sw" }
 			]
 		},
 		{
-			"identifier": "Level_46",
+			"identifier": "Level_45",
 			"iid": "de09e6d0-e4f0-11f1-aa48-890505546c69",
 			"uid": 309,
 			"worldX": 2340,
-			"worldY": 880,
+			"worldY": 1600,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -25597,7 +25112,7 @@
 							"px": [100,220],
 							"fieldInstances": [],
 							"__worldX": 2440,
-							"__worldY": 1100
+							"__worldY": 1820
 						},
 						{
 							"__identifier": "Breakable",
@@ -25613,7 +25128,7 @@
 							"px": [120,220],
 							"fieldInstances": [],
 							"__worldX": 2460,
-							"__worldY": 1100
+							"__worldY": 1820
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -25635,7 +25150,7 @@
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
 							"__worldX": 2580,
-							"__worldY": 980
+							"__worldY": 1700
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -25657,7 +25172,7 @@
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
 							"__worldX": 2560,
-							"__worldY": 980
+							"__worldY": 1700
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -25679,7 +25194,7 @@
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
 							"__worldX": 2540,
-							"__worldY": 980
+							"__worldY": 1700
 						},
 						{
 							"__identifier": "RetractingSpike",
@@ -25701,7 +25216,7 @@
 								{ "__identifier": "startUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 214, "realEditorValues": [] }
 							],
 							"__worldX": 2520,
-							"__worldY": 980
+							"__worldY": 1700
 						},
 						{
 							"__identifier": "Spike",
@@ -25717,7 +25232,7 @@
 							"px": [240,20],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 2580,
-							"__worldY": 900
+							"__worldY": 1620
 						},
 						{
 							"__identifier": "Spike",
@@ -25733,7 +25248,7 @@
 							"px": [220,20],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 2560,
-							"__worldY": 900
+							"__worldY": 1620
 						},
 						{
 							"__identifier": "Spike",
@@ -25749,7 +25264,7 @@
 							"px": [200,20],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 2540,
-							"__worldY": 900
+							"__worldY": 1620
 						},
 						{
 							"__identifier": "Spike",
@@ -25765,7 +25280,7 @@
 							"px": [180,20],
 							"fieldInstances": [{ "__identifier": "direction", "__type": "LocalEnum.SpikeDirection", "__value": null, "__tile": null, "defUid": 328, "realEditorValues": [] }],
 							"__worldX": 2520,
-							"__worldY": 900
+							"__worldY": 1620
 						},
 						{
 							"__identifier": "Haypile",
@@ -25781,7 +25296,7 @@
 							"px": [20,120],
 							"fieldInstances": [],
 							"__worldX": 2360,
-							"__worldY": 1000
+							"__worldY": 1720
 						},
 						{
 							"__identifier": "Haypile",
@@ -25797,7 +25312,7 @@
 							"px": [40,120],
 							"fieldInstances": [],
 							"__worldX": 2380,
-							"__worldY": 1000
+							"__worldY": 1720
 						},
 						{
 							"__identifier": "Haypile",
@@ -25813,7 +25328,7 @@
 							"px": [60,120],
 							"fieldInstances": [],
 							"__worldX": 2400,
-							"__worldY": 1000
+							"__worldY": 1720
 						},
 						{
 							"__identifier": "Haypile",
@@ -25829,7 +25344,7 @@
 							"px": [300,200],
 							"fieldInstances": [],
 							"__worldX": 2640,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "Haypile",
@@ -25845,7 +25360,7 @@
 							"px": [320,200],
 							"fieldInstances": [],
 							"__worldX": 2660,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "Haypile",
@@ -25861,7 +25376,7 @@
 							"px": [340,200],
 							"fieldInstances": [],
 							"__worldX": 2680,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "Haypile",
@@ -25877,7 +25392,7 @@
 							"px": [360,200],
 							"fieldInstances": [],
 							"__worldX": 2700,
-							"__worldY": 1080
+							"__worldY": 1800
 						},
 						{
 							"__identifier": "Haypile",
@@ -25893,7 +25408,7 @@
 							"px": [280,200],
 							"fieldInstances": [],
 							"__worldX": 2620,
-							"__worldY": 1080
+							"__worldY": 1800
 						}
 					]
 				},
@@ -25925,15 +25440,16 @@
 			],
 			"__neighbours": [
 				{ "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "e" },
-				{ "levelIid": "acec1bd0-e4f0-11f1-a6b2-5b6cedc10c86", "dir": "ne" },
+				{ "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "ne" },
 				{ "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "se" },
 				{ "levelIid": "54220ed0-e4f0-11f1-aa48-39ebf2d20ca8", "dir": "nw" },
 				{ "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "n" },
+				{ "levelIid": "50919640-e4f0-11f1-a0ae-6708e5c82f9e", "dir": "w" },
 				{ "levelIid": "fc248be0-e4f0-11f1-a4f9-a18f649011d7", "dir": "s" }
 			]
 		},
 		{
-			"identifier": "Level_47",
+			"identifier": "Level_46",
 			"iid": "50919640-e4f0-11f1-a0ae-6708e5c82f9e",
 			"uid": 312,
 			"worldX": 1940,
@@ -26187,7 +25703,88 @@
 					"seed": 7979628,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "Heart",
+							"__grid": [12,10],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": null,
+							"__smartColor": "#3E8948",
+							"iid": "77f5c9e0-e4f0-11f1-a3e2-cff458e95876",
+							"width": 20,
+							"height": 20,
+							"defUid": 247,
+							"px": [240,200],
+							"fieldInstances": [],
+							"__worldX": 2180,
+							"__worldY": 1800
+						},
+						{
+							"__identifier": "Haypile",
+							"__grid": [13,10],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": null,
+							"__smartColor": "#FEE761",
+							"iid": "7cac9b30-e4f0-11f1-a3e2-17f3758514f0",
+							"width": 20,
+							"height": 20,
+							"defUid": 338,
+							"px": [260,200],
+							"fieldInstances": [],
+							"__worldX": 2200,
+							"__worldY": 1800
+						},
+						{
+							"__identifier": "Haypile",
+							"__grid": [14,10],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": null,
+							"__smartColor": "#FEE761",
+							"iid": "7cdd4820-e4f0-11f1-a3e2-6396da890f72",
+							"width": 20,
+							"height": 20,
+							"defUid": 338,
+							"px": [280,200],
+							"fieldInstances": [],
+							"__worldX": 2220,
+							"__worldY": 1800
+						},
+						{
+							"__identifier": "Haypile",
+							"__grid": [15,10],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": null,
+							"__smartColor": "#FEE761",
+							"iid": "7d1dfaa0-e4f0-11f1-a3e2-ed9ba6a2ffbc",
+							"width": 20,
+							"height": 20,
+							"defUid": 338,
+							"px": [300,200],
+							"fieldInstances": [],
+							"__worldX": 2240,
+							"__worldY": 1800
+						},
+						{
+							"__identifier": "Haypile",
+							"__grid": [16,10],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": null,
+							"__smartColor": "#FEE761",
+							"iid": "7df93f70-e4f0-11f1-a3e2-cf5796274918",
+							"width": 20,
+							"height": 20,
+							"defUid": 338,
+							"px": [320,200],
+							"fieldInstances": [],
+							"__worldX": 2260,
+							"__worldY": 1800
+						}
+					]
 				},
 				{
 					"__identifier": "Background",
@@ -26215,10 +25812,16 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [{ "levelIid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9", "dir": "w" }]
+			"__neighbours": [
+				{ "levelIid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9", "dir": "w" },
+				{ "levelIid": "54220ed0-e4f0-11f1-aa48-39ebf2d20ca8", "dir": "n" },
+				{ "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "ne" },
+				{ "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "e" },
+				{ "levelIid": "fc248be0-e4f0-11f1-a4f9-a18f649011d7", "dir": "se" }
+			]
 		},
 		{
-			"identifier": "Level_48",
+			"identifier": "Level_47",
 			"iid": "c409c630-e4f0-11f1-8549-9717d52486d6",
 			"uid": 329,
 			"worldX": 740,
@@ -26570,7 +26173,7 @@
 			"__neighbours": [ { "levelIid": "d022e780-e4f0-11f1-aa48-0d4a8f1f2308", "dir": "e" }, { "levelIid": "c5b9b160-e4f0-11f1-aa48-6fcd16ae5144", "dir": "w" }, { "levelIid": "718fb6b0-e4f0-11f1-aa48-33f8b0bfc655", "dir": "se" }, { "levelIid": "1da11b80-e4f0-11f1-8549-63115936ebd2", "dir": "s" } ]
 		},
 		{
-			"identifier": "Level_49",
+			"identifier": "Level_48",
 			"iid": "1da11b80-e4f0-11f1-8549-63115936ebd2",
 			"uid": 330,
 			"worldX": 740,
@@ -27074,7 +26677,7 @@
 			]
 		},
 		{
-			"identifier": "Level_50",
+			"identifier": "Level_49",
 			"iid": "e7c8fd70-e4f0-11f1-86d5-1b29b957652d",
 			"uid": 331,
 			"worldX": 1940,
@@ -27479,17 +27082,10 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [
-				{ "levelIid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9", "dir": "sw" },
-				{ "levelIid": "54220ed0-e4f0-11f1-aa48-39ebf2d20ca8", "dir": "s" },
-				{ "levelIid": "488ae000-e4f0-11f1-aa48-f5ae7f7c79e1", "dir": "se" },
-				{ "levelIid": "eea8e280-e4f0-11f1-9324-e5c7913e5b03", "dir": "nw" },
-				{ "levelIid": "ca827870-e4f0-11f1-9324-0763676ce835", "dir": "n" },
-				{ "levelIid": "c6417de0-e4f0-11f1-a4f9-ebaa9481896b", "dir": "w" }
-			]
+			"__neighbours": [ { "levelIid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9", "dir": "sw" }, { "levelIid": "eea8e280-e4f0-11f1-9324-e5c7913e5b03", "dir": "nw" }, { "levelIid": "ca827870-e4f0-11f1-9324-0763676ce835", "dir": "n" }, { "levelIid": "c6417de0-e4f0-11f1-a4f9-ebaa9481896b", "dir": "w" } ]
 		},
 		{
-			"identifier": "Level_51",
+			"identifier": "Level_50",
 			"iid": "e6dfe680-e4f0-11f1-94a4-a7018c27d388",
 			"uid": 340,
 			"worldX": 120,
@@ -27829,7 +27425,7 @@
 			"__neighbours": [ { "levelIid": "bf6c45e0-e4f0-11f1-94a4-b3ef64f0c43a", "dir": "w" }, { "levelIid": "c16d9420-e4f0-11f1-94a4-a59b05252e36", "dir": "e" } ]
 		},
 		{
-			"identifier": "Level_52",
+			"identifier": "Level_51",
 			"iid": "bf6c45e0-e4f0-11f1-94a4-b3ef64f0c43a",
 			"uid": 342,
 			"worldX": -280,
@@ -28044,7 +27640,7 @@
 			"__neighbours": [{ "levelIid": "e6dfe680-e4f0-11f1-94a4-a7018c27d388", "dir": "e" }]
 		},
 		{
-			"identifier": "Level_53",
+			"identifier": "Level_52",
 			"iid": "c16d9420-e4f0-11f1-94a4-a59b05252e36",
 			"uid": 343,
 			"worldX": 520,
@@ -28259,7 +27855,7 @@
 			"__neighbours": [{ "levelIid": "e6dfe680-e4f0-11f1-94a4-a7018c27d388", "dir": "w" }]
 		},
 		{
-			"identifier": "Level_54",
+			"identifier": "Level_53",
 			"iid": "eea8e280-e4f0-11f1-9324-e5c7913e5b03",
 			"uid": 349,
 			"worldX": 1540,
@@ -28817,7 +28413,7 @@
 			]
 		},
 		{
-			"identifier": "Level_55",
+			"identifier": "Level_54",
 			"iid": "ca827870-e4f0-11f1-9324-0763676ce835",
 			"uid": 350,
 			"worldX": 1940,
@@ -29384,7 +28980,7 @@
 			]
 		},
 		{
-			"identifier": "Level_56",
+			"identifier": "Level_55",
 			"iid": "e7e929f0-e4f0-11f1-a6c6-8d128af6d8c9",
 			"uid": 351,
 			"worldX": 2740,
@@ -29627,10 +29223,10 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "se" }, { "levelIid": "ca827870-e4f0-11f1-9324-0763676ce835", "dir": "w" }, { "levelIid": "ce985d50-e4f0-11f1-a6c6-11a99a3b1e6d", "dir": "e" }, { "levelIid": "b788c060-e4f0-11f1-a6c6-99c548ac5b87", "dir": "n" } ]
+			"__neighbours": [ { "levelIid": "ca827870-e4f0-11f1-9324-0763676ce835", "dir": "w" }, { "levelIid": "ce985d50-e4f0-11f1-a6c6-11a99a3b1e6d", "dir": "e" }, { "levelIid": "b788c060-e4f0-11f1-a6c6-99c548ac5b87", "dir": "n" } ]
 		},
 		{
-			"identifier": "Level_57",
+			"identifier": "Level_56",
 			"iid": "ce985d50-e4f0-11f1-a6c6-11a99a3b1e6d",
 			"uid": 352,
 			"worldX": 3140,
@@ -29972,10 +29568,10 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "s" }, { "levelIid": "e7e929f0-e4f0-11f1-a6c6-8d128af6d8c9", "dir": "w" }, { "levelIid": "a98e5490-e4f0-11f1-a6c6-c791625e7f38", "dir": "e" }, { "levelIid": "b788c060-e4f0-11f1-a6c6-99c548ac5b87", "dir": "nw" } ]
+			"__neighbours": [ { "levelIid": "e7e929f0-e4f0-11f1-a6c6-8d128af6d8c9", "dir": "w" }, { "levelIid": "a98e5490-e4f0-11f1-a6c6-c791625e7f38", "dir": "e" }, { "levelIid": "b788c060-e4f0-11f1-a6c6-99c548ac5b87", "dir": "nw" } ]
 		},
 		{
-			"identifier": "Level_58",
+			"identifier": "Level_57",
 			"iid": "a98e5490-e4f0-11f1-a6c6-c791625e7f38",
 			"uid": 353,
 			"worldX": 3540,
@@ -30331,10 +29927,10 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "dd5720d0-e4f0-11f1-a6b2-819531ac3b04", "dir": "sw" }, { "levelIid": "ce985d50-e4f0-11f1-a6c6-11a99a3b1e6d", "dir": "w" } ]
+			"__neighbours": [{ "levelIid": "ce985d50-e4f0-11f1-a6c6-11a99a3b1e6d", "dir": "w" }]
 		},
 		{
-			"identifier": "Level_59",
+			"identifier": "Level_58",
 			"iid": "b788c060-e4f0-11f1-a6c6-99c548ac5b87",
 			"uid": 354,
 			"worldX": 2740,
@@ -30782,7 +30378,7 @@
 			"__neighbours": [ { "levelIid": "95012710-e4f0-11f1-bbce-9759d0ee1cc7", "dir": "n" }, { "levelIid": "ca827870-e4f0-11f1-9324-0763676ce835", "dir": "sw" }, { "levelIid": "e7e929f0-e4f0-11f1-a6c6-8d128af6d8c9", "dir": "s" }, { "levelIid": "ce985d50-e4f0-11f1-a6c6-11a99a3b1e6d", "dir": "se" } ]
 		},
 		{
-			"identifier": "Level_60",
+			"identifier": "Level_59",
 			"iid": "6f9f25a0-e4f0-11f1-a4f9-33887fb49327",
 			"uid": 355,
 			"worldX": 1140,
@@ -31137,7 +30733,7 @@
 			"__neighbours": [ { "levelIid": "718fb6b0-e4f0-11f1-aa48-33f8b0bfc655", "dir": "n" }, { "levelIid": "1da11b80-e4f0-11f1-8549-63115936ebd2", "dir": "nw" }, { "levelIid": "eea8e280-e4f0-11f1-9324-e5c7913e5b03", "dir": "e" }, { "levelIid": "c6417de0-e4f0-11f1-a4f9-ebaa9481896b", "dir": "s" } ]
 		},
 		{
-			"identifier": "Level_61",
+			"identifier": "Level_60",
 			"iid": "c6417de0-e4f0-11f1-a4f9-ebaa9481896b",
 			"uid": 356,
 			"worldX": 1140,
@@ -31701,7 +31297,6 @@
 			],
 			"__neighbours": [
 				{ "levelIid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9", "dir": "s" },
-				{ "levelIid": "54220ed0-e4f0-11f1-aa48-39ebf2d20ca8", "dir": "se" },
 				{ "levelIid": "e7c8fd70-e4f0-11f1-86d5-1b29b957652d", "dir": "e" },
 				{ "levelIid": "eea8e280-e4f0-11f1-9324-e5c7913e5b03", "dir": "n" },
 				{ "levelIid": "ca827870-e4f0-11f1-9324-0763676ce835", "dir": "ne" },
@@ -31709,11 +31304,11 @@
 			]
 		},
 		{
-			"identifier": "Level_62",
+			"identifier": "Level_61",
 			"iid": "fc248be0-e4f0-11f1-a4f9-a18f649011d7",
 			"uid": 357,
 			"worldX": 2340,
-			"worldY": 1120,
+			"worldY": 1840,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -31947,7 +31542,7 @@
 								{ "__identifier": "keyId", "__type": "LocalEnum.Keys", "__value": null, "__tile": null, "defUid": 261, "realEditorValues": [] }
 							],
 							"__worldX": 2640,
-							"__worldY": 1320
+							"__worldY": 2040
 						},
 						{
 							"__identifier": "Heart",
@@ -31963,7 +31558,7 @@
 							"px": [60,200],
 							"fieldInstances": [],
 							"__worldX": 2400,
-							"__worldY": 1320
+							"__worldY": 2040
 						},
 						{
 							"__identifier": "Heart",
@@ -31979,7 +31574,7 @@
 							"px": [80,200],
 							"fieldInstances": [],
 							"__worldX": 2420,
-							"__worldY": 1320
+							"__worldY": 2040
 						},
 						{
 							"__identifier": "Haypile",
@@ -31995,7 +31590,7 @@
 							"px": [280,200],
 							"fieldInstances": [],
 							"__worldX": 2620,
-							"__worldY": 1320
+							"__worldY": 2040
 						},
 						{
 							"__identifier": "Haypile",
@@ -32011,7 +31606,7 @@
 							"px": [260,200],
 							"fieldInstances": [],
 							"__worldX": 2600,
-							"__worldY": 1320
+							"__worldY": 2040
 						},
 						{
 							"__identifier": "Haypile",
@@ -32027,7 +31622,7 @@
 							"px": [240,200],
 							"fieldInstances": [],
 							"__worldX": 2580,
-							"__worldY": 1320
+							"__worldY": 2040
 						},
 						{
 							"__identifier": "Haypile",
@@ -32043,7 +31638,7 @@
 							"px": [320,200],
 							"fieldInstances": [],
 							"__worldX": 2660,
-							"__worldY": 1320
+							"__worldY": 2040
 						},
 						{
 							"__identifier": "Haypile",
@@ -32059,7 +31654,7 @@
 							"px": [340,200],
 							"fieldInstances": [],
 							"__worldX": 2680,
-							"__worldY": 1320
+							"__worldY": 2040
 						},
 						{
 							"__identifier": "Haypile",
@@ -32075,7 +31670,7 @@
 							"px": [360,200],
 							"fieldInstances": [],
 							"__worldX": 2700,
-							"__worldY": 1320
+							"__worldY": 2040
 						}
 					]
 				},
@@ -32105,257 +31700,14 @@
 					"entityInstances": []
 				}
 			],
-			"__neighbours": [ { "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "ne" }, { "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "e" }, { "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "n" } ]
+			"__neighbours": [ { "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "ne" }, { "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "e" }, { "levelIid": "de09e6d0-e4f0-11f1-aa48-890505546c69", "dir": "n" }, { "levelIid": "50919640-e4f0-11f1-a0ae-6708e5c82f9e", "dir": "nw" } ]
 		},
 		{
-			"identifier": "Level_63",
-			"iid": "d92e3930-e4f0-11f1-a4f9-19c76b4392c4",
-			"uid": 358,
-			"worldX": 3940,
-			"worldY": 880,
-			"worldDepth": 0,
-			"pxWid": 400,
-			"pxHei": 240,
-			"__bgColor": "#696A79",
-			"bgColor": null,
-			"useAutoIdentifier": true,
-			"bgRelPath": null,
-			"bgPos": null,
-			"bgPivotX": 0.5,
-			"bgPivotY": 0.5,
-			"__smartColor": "#ADADB5",
-			"__bgPos": null,
-			"externalRelPath": null,
-			"fieldInstances": [
-				{ "__identifier": "CameraPeek", "__type": "LocalEnum.CameraPeek", "__value": "None", "__tile": null, "defUid": 123, "realEditorValues": [] },
-				{ "__identifier": "Snow", "__type": "Bool", "__value": false, "__tile": null, "defUid": 295, "realEditorValues": [] },
-				{ "__identifier": "SnowAmount", "__type": "LocalEnum.SnowAmount", "__value": "None", "__tile": null, "defUid": 300, "realEditorValues": [] }
-			],
-			"layerInstances": [
-				{
-					"__identifier": "Platforms",
-					"__type": "Tiles",
-					"__cWid": 20,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 332,
-					"__tilesetRelPath": "../images/platforms/jumpThroughPlatform/jump-through-platform-table-20-20.png",
-					"iid": "d92e3931-e4f0-11f1-a4f9-a38aab088c82",
-					"levelId": 358,
-					"layerDefUid": 333,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [],
-					"autoLayerTiles": [],
-					"seed": 1267376,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Ladders",
-					"__type": "Tiles",
-					"__cWid": 20,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 310,
-					"__tilesetRelPath": "../images/ladders/ladder-upscaled-table-20-20.png",
-					"iid": "d92e3932-e4f0-11f1-a4f9-fdb0d4bb6506",
-					"levelId": 358,
-					"layerDefUid": 311,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [],
-					"autoLayerTiles": [],
-					"seed": 3175019,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Walls_2",
-					"__type": "IntGrid",
-					"__cWid": 20,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 135,
-					"__tilesetRelPath": "solid-table-20-20.png",
-					"iid": "d92e3933-e4f0-11f1-a4f9-9d6b1e91660a",
-					"levelId": 358,
-					"layerDefUid": 136,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
-					],
-					"autoLayerTiles": [
-						{ "px": [0,0], "src": [40,40], "f": 0, "t": 14, "d": [153,0], "a": 1 },
-						{ "px": [20,0], "src": [40,80], "f": 0, "t": 26, "d": [151,1], "a": 1 },
-						{ "px": [40,0], "src": [40,80], "f": 0, "t": 26, "d": [151,2], "a": 1 },
-						{ "px": [60,0], "src": [40,80], "f": 0, "t": 26, "d": [151,3], "a": 1 },
-						{ "px": [80,0], "src": [40,80], "f": 0, "t": 26, "d": [151,4], "a": 1 },
-						{ "px": [100,0], "src": [40,80], "f": 0, "t": 26, "d": [151,5], "a": 1 },
-						{ "px": [120,0], "src": [40,80], "f": 0, "t": 26, "d": [151,6], "a": 1 },
-						{ "px": [140,0], "src": [40,80], "f": 0, "t": 26, "d": [151,7], "a": 1 },
-						{ "px": [160,0], "src": [40,80], "f": 0, "t": 26, "d": [151,8], "a": 1 },
-						{ "px": [180,0], "src": [40,80], "f": 0, "t": 26, "d": [151,9], "a": 1 },
-						{ "px": [200,0], "src": [40,80], "f": 0, "t": 26, "d": [151,10], "a": 1 },
-						{ "px": [220,0], "src": [40,80], "f": 0, "t": 26, "d": [151,11], "a": 1 },
-						{ "px": [240,0], "src": [40,80], "f": 0, "t": 26, "d": [151,12], "a": 1 },
-						{ "px": [260,0], "src": [40,80], "f": 0, "t": 26, "d": [151,13], "a": 1 },
-						{ "px": [280,0], "src": [40,80], "f": 0, "t": 26, "d": [151,14], "a": 1 },
-						{ "px": [300,0], "src": [40,80], "f": 0, "t": 26, "d": [151,15], "a": 1 },
-						{ "px": [320,0], "src": [40,80], "f": 0, "t": 26, "d": [151,16], "a": 1 },
-						{ "px": [340,0], "src": [40,80], "f": 0, "t": 26, "d": [151,17], "a": 1 },
-						{ "px": [360,0], "src": [40,80], "f": 0, "t": 26, "d": [151,18], "a": 1 },
-						{ "px": [380,0], "src": [40,80], "f": 0, "t": 26, "d": [151,19], "a": 1 },
-						{ "px": [0,20], "src": [80,40], "f": 0, "t": 16, "d": [150,20], "a": 1 },
-						{ "px": [0,40], "src": [80,40], "f": 0, "t": 16, "d": [150,40], "a": 1 },
-						{ "px": [0,60], "src": [80,40], "f": 0, "t": 16, "d": [150,60], "a": 1 },
-						{ "px": [0,80], "src": [80,40], "f": 0, "t": 16, "d": [150,80], "a": 1 },
-						{ "px": [0,100], "src": [80,40], "f": 0, "t": 16, "d": [150,100], "a": 1 },
-						{ "px": [0,120], "src": [80,40], "f": 0, "t": 16, "d": [150,120], "a": 1 },
-						{ "px": [0,140], "src": [80,40], "f": 0, "t": 16, "d": [150,140], "a": 1 },
-						{ "px": [0,220], "src": [20,0], "f": 0, "t": 1, "d": [149,220], "a": 1 },
-						{ "px": [20,220], "src": [20,0], "f": 0, "t": 1, "d": [149,221], "a": 1 },
-						{ "px": [40,220], "src": [20,0], "f": 0, "t": 1, "d": [149,222], "a": 1 },
-						{ "px": [60,220], "src": [20,0], "f": 0, "t": 1, "d": [149,223], "a": 1 },
-						{ "px": [80,220], "src": [20,0], "f": 0, "t": 1, "d": [149,224], "a": 1 },
-						{ "px": [100,220], "src": [20,0], "f": 0, "t": 1, "d": [149,225], "a": 1 },
-						{ "px": [120,220], "src": [20,0], "f": 0, "t": 1, "d": [149,226], "a": 1 },
-						{ "px": [140,220], "src": [20,0], "f": 0, "t": 1, "d": [149,227], "a": 1 },
-						{ "px": [160,220], "src": [20,0], "f": 0, "t": 1, "d": [149,228], "a": 1 },
-						{ "px": [180,220], "src": [20,0], "f": 0, "t": 1, "d": [149,229], "a": 1 },
-						{ "px": [200,220], "src": [20,0], "f": 0, "t": 1, "d": [149,230], "a": 1 },
-						{ "px": [220,220], "src": [20,0], "f": 0, "t": 1, "d": [149,231], "a": 1 },
-						{ "px": [240,220], "src": [20,0], "f": 0, "t": 1, "d": [149,232], "a": 1 },
-						{ "px": [260,220], "src": [20,0], "f": 0, "t": 1, "d": [149,233], "a": 1 },
-						{ "px": [280,220], "src": [20,0], "f": 0, "t": 1, "d": [149,234], "a": 1 },
-						{ "px": [300,220], "src": [20,0], "f": 0, "t": 1, "d": [149,235], "a": 1 },
-						{ "px": [320,220], "src": [20,0], "f": 0, "t": 1, "d": [149,236], "a": 1 },
-						{ "px": [340,220], "src": [20,0], "f": 0, "t": 1, "d": [149,237], "a": 1 },
-						{ "px": [360,220], "src": [20,0], "f": 0, "t": 1, "d": [149,238], "a": 1 },
-						{ "px": [380,220], "src": [20,0], "f": 0, "t": 1, "d": [149,239], "a": 1 },
-						{ "px": [0,160], "src": [80,80], "f": 0, "t": 28, "d": [147,160], "a": 1 }
-					],
-					"seed": 5533664,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Snow",
-					"__type": "IntGrid",
-					"__cWid": 20,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 264,
-					"__tilesetRelPath": "snow/snow-table-20-20.png",
-					"iid": "d92e3934-e4f0-11f1-a4f9-b1e67b6898c6",
-					"levelId": 358,
-					"layerDefUid": 266,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-					],
-					"autoLayerTiles": [],
-					"seed": 3190008,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Entities",
-					"__type": "Entities",
-					"__cWid": 20,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"iid": "d92e3935-e4f0-11f1-a4f9-0b2536346089",
-					"levelId": 358,
-					"layerDefUid": 31,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [],
-					"autoLayerTiles": [],
-					"seed": 5627369,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "Background",
-					"__type": "Tiles",
-					"__cWid": 20,
-					"__cHei": 12,
-					"__gridSize": 20,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": 239,
-					"__tilesetRelPath": "bg-texture-1-table-20-20.png",
-					"iid": "d92e6040-e4f0-11f1-a4f9-0da0983f8858",
-					"levelId": 358,
-					"layerDefUid": 240,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"intGridCsv": [],
-					"autoLayerTiles": [],
-					"seed": 4113469,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				}
-			],
-			"__neighbours": [ { "levelIid": "e7b1dc40-e4f0-11f1-8fa3-5910604e781e", "dir": "s" }, { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "w" }, { "levelIid": "dd304af0-e4f0-11f1-8678-dbffee7b903c", "dir": "e" }, { "levelIid": "1129ace0-e4f0-11f1-96b2-e353f7e432f6", "dir": "s" } ]
-		},
-		{
-			"identifier": "Level_64",
+			"identifier": "Level_62",
 			"iid": "282e6000-e4f0-11f1-a4f9-3b4c7a482ca2",
 			"uid": 359,
 			"worldX": 3140,
-			"worldY": 1120,
+			"worldY": 1840,
 			"worldDepth": 0,
 			"pxWid": 400,
 			"pxHei": 240,
@@ -32591,7 +31943,7 @@
 								{ "__identifier": "pickedUp", "__type": "Bool", "__value": false, "__tile": null, "defUid": 77, "realEditorValues": [] }
 							],
 							"__worldX": 3500,
-							"__worldY": 1320
+							"__worldY": 2040
 						}
 					]
 				},
@@ -32624,7 +31976,7 @@
 			"__neighbours": [ { "levelIid": "ee0be3f0-e4f0-11f1-a6b2-4350d45ea8b8", "dir": "n" }, { "levelIid": "c11e9e90-e4f0-11f1-a6b2-93d8dbaff8fe", "dir": "nw" }, { "levelIid": "dbe04a30-e4f0-11f1-a6b2-f38d02142c2b", "dir": "ne" }, { "levelIid": "7d115370-e4f0-11f1-a6b2-3d554159a180", "dir": "w" } ]
 		},
 		{
-			"identifier": "Level_65",
+			"identifier": "Level_63",
 			"iid": "968a6890-e4f0-11f1-8673-f1fc8431c2df",
 			"uid": 382,
 			"worldX": 1140,
@@ -32818,7 +32170,7 @@
 			"__neighbours": [{ "levelIid": "b0862ed0-e4f0-11f1-aa48-83a3255ae8d9", "dir": "e" }]
 		},
 		{
-			"identifier": "Level_66",
+			"identifier": "Level_64",
 			"iid": "3c568fb0-e4f0-11f1-8673-d526ca1beac7",
 			"uid": 383,
 			"worldX": 1140,
