@@ -19,6 +19,10 @@ Dialogues = {
         helperImage = "crank_ccw",
     },
 
+    slamMinDistanceHint = {
+        "You need a certain amount of distance in order to break ground with a slam.",
+    },
+
     -- shown after collecting an item / opening a chest whose LDtk dialogueId is "gotSlam"
     gotSlam = {
         "You learned *Ground Pound*!",
