@@ -51,3 +51,17 @@ function Ladder.findAt(x, bodyTop, feet, margin)
     end
     return nil
 end
+
+-- The top of a ladder that can hold up a body spanning left..right with its feet within
+-- `tolerance` px of that top. nil if there is none, or if another ladder carries on upwards
+-- from there (e.g. into the room above), since that isn't really a top.
+function Ladder.topUnder(left, right, feet, tolerance)
+    for ladder in pairs(active) do
+        if right > ladder.left and left < ladder.left + ladder.width
+            and math.abs(feet - ladder.top) <= tolerance
+            and not Ladder.findAt(ladder.centerX, ladder.top - 1, ladder.top - 1) then
+            return ladder.top
+        end
+    end
+    return nil
+end

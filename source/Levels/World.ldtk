@@ -20875,22 +20875,6 @@
 							"fieldInstances": [],
 							"__worldX": 500,
 							"__worldY": -220
-						},
-						{
-							"__identifier": "DebugStart",
-							"__grid": [25,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "a810f230-e4f0-11f1-97ea-03d6df6c459d",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [500,40],
-							"fieldInstances": [],
-							"__worldX": 700,
-							"__worldY": -280
 						}
 					]
 				},
@@ -22560,7 +22544,7 @@
 					"autoLayerTiles": [],
 					"seed": 253169,
 					"overrideTilesetUid": null,
-					"gridTiles": [],
+					"gridTiles": [{ "px": [80,220], "src": [0,0], "f": 0, "t": 0, "d": [224], "a": 1 }],
 					"entityInstances": []
 				},
 				{
@@ -24044,6 +24028,22 @@
 							"px": [120,200],
 							"fieldInstances": [],
 							"__worldX": 2060,
+							"__worldY": 1800
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [2,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "a810f230-e4f0-11f1-97ea-03d6df6c459d",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [40,200],
+							"fieldInstances": [],
+							"__worldX": 1980,
 							"__worldY": 1800
 						}
 					]

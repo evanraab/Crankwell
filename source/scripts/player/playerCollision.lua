@@ -11,6 +11,8 @@ local FEET_OFFSET <const> = 15
 local SLOPE_STEP <const> = 11
 -- how close (px) a solid's top must be to the feet for a side hit to count as a floor seam
 local SEAM_TOLERANCE <const> = 1
+-- how close (px) a grounded player's feet must be to a ladder's top to be held up by it
+local LADDER_TOP_TOLERANCE <const> = 1
 
 -- default bounce values
 local DEFAULT_BOUNCE <const> = {
@@ -180,6 +182,26 @@ function PlayerCollision:snapToSlopes(wasGrounded)
     self.onSlope = onSlopeCell
 end
 
+-- A ladder has no collider, so nothing holds the player up while they walk across its top:
+-- gravity would sink them past the edge of the ledge beside it, which then blocks them like
+-- a wall. While grounded and level with a ladder's top, keep them on it instead.
+-- Returns true if the ladder is holding the player up for this move.
+function PlayerCollision:standOnLadderTop()
+    local player = self.player
+    if player.climbing or not player.grounded or player.yVelocity < 0
+        or player.slam.slamPhase then
+        return false
+    end
+    local left = player:getBounds()
+    local rectX, _, rectW = player:getCollideBounds()
+    left += rectX
+    local top = Ladder.topUnder(left, left + rectW, player.y + FEET_OFFSET, LADDER_TOP_TOLERANCE)
+    if not top then return false end
+    player:moveTo(player.x, top - FEET_OFFSET)
+    player.yVelocity = 0
+    return true
+end
+
 -- Moves the player by its velocity and applies the results of any collisions
 function PlayerCollision:moveAndCollide()
 
@@ -188,6 +210,7 @@ function PlayerCollision:moveAndCollide()
 
     local player = self.player
     local wasGrounded = player.grounded
+    local onLadderTop = self:standOnLadderTop()
     self.feetBeforeMove = player.y + FEET_OFFSET
     self.xBeforeMove = player.x
     local goalX = player.x + player.xVelocity
@@ -281,7 +304,7 @@ function PlayerCollision:moveAndCollide()
     end
 
     -- a snag only happens while standing on the seam, so the player is still grounded
-    if snagged then
+    if snagged or onLadderTop then
         player.touchingGround = true
         player.doubleJumpAvailable = true
     end

@@ -54,6 +54,7 @@ local CLIMB_SPEED = 1.5           -- px/frame up or down
 local CLIMB_CENTER_SPEED = 2      -- px/frame max while sliding onto the ladder's centre
 local LADDER_GRAB_MARGIN = 4      -- px either side of a ladder column that still grabs it
 local LADDER_LET_GO_PUSH = 1.5    -- sideways speed when stepping off a ladder mid-climb
+local LADDER_TOP_STEP = 4         -- px below a ladder's top that still steps off onto the ledge
 local LADDER_REGRAB_FRAMES = 12   -- after letting go, held Up can't grab straight back on
 local BODY_TOP_OFFSET = 5         -- sprite centre to the top of the collide rect
 
@@ -498,9 +499,14 @@ function Player:updateClimb()
         self.globalFlip = (dir < 0) and 1 or 0
         self:stopClimbing()
         self.yVelocity = 0
-        if self.grounded or math.abs(self:feetY() - ladder.top) <= 1 then
-            -- standing at the bottom, or at the top: walk straight off. At the top, counting
-            -- as grounded lets the collision treat the ledge's edge as floor, not a wall.
+        local atTop = math.abs(self:feetY() - ladder.top) <= LADDER_TOP_STEP
+            and not self.collision:headBlockedAt(ladder.top)
+        if self.grounded or atTop then
+            -- standing at the bottom, or at the top: walk straight off. At the top, being
+            -- grounded and level with it lets PlayerCollision:standOnLadderTop hold us up.
+            if atTop then
+                self:moveTo(self.x, ladder.top - FEET_OFFSET_Y)
+            end
             self.grounded = true
             self.touchingGround = true
             self.coyoteTimer = COYOTE_FRAMES
@@ -535,9 +541,10 @@ function Player:updateClimb()
     if self.dead or not self.climbing then return end -- hazards can kill or knock off
     self.xVelocity = 0
 
-    -- climbed down onto the floor. Only once centred: starting down from the top, the
-    -- player can still be touching the ledge's edge while sliding onto the ladder.
-    if dy > 0 and self.grounded and self.y == yBefore and math.abs(dx) < 1 then
+    -- climbed down onto the floor. Not at the ladder's top: starting down from there, the
+    -- player can still be touching the ledge's edge while sliding onto the ladder's centre.
+    if dy > 0 and self.grounded and self.y == yBefore and math.abs(dx) < 1
+        and self:feetY() > ladder.top + 1 then
         self:stopClimbing()
         self.yVelocity = 0
         self:changeToIdleState()
