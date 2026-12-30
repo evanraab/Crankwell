@@ -35,6 +35,30 @@ local function imageFor(direction)
     return images[direction]
 end
 
+-- The art hangs a few px past its tile (the base sinks into the ground), so a spike on a
+-- room's edge would show in the neighbouring room. Returns the image with whatever falls
+-- outside `room` (world rect) left blank; same size, so placement and hitbox don't change.
+local clippedImages = {}
+local function clipToRoom(image, direction, imageX, imageY, room)
+    local w, h = image:getSize()
+    local left = math.max(0, room.x - imageX)
+    local top = math.max(0, room.y - imageY)
+    local right = math.min(w, room.x + room.width - imageX)
+    local bottom = math.min(h, room.y + room.height - imageY)
+    if left == 0 and top == 0 and right == w and bottom == h then return image end
+
+    local key = table.concat({ direction, left, top, right, bottom }, ",")
+    if not clippedImages[key] then
+        local clipped = gfx.image.new(w, h)
+        gfx.pushContext(clipped)
+        gfx.setClipRect(left, top, right - left, bottom - top)
+        image:draw(0, 0)
+        gfx.popContext()
+        clippedImages[key] = clipped
+    end
+    return clippedImages[key]
+end
+
 local function isWallAt(x, y)
     for _, s in ipairs(gfx.sprite.querySpritesAtPoint(x, y)) do
         if s.isWall then return true end
@@ -64,7 +88,8 @@ Spike.instantKill = true
 
 --- LDtk fields (optional):
 ---   direction  SpikeDirection   Up/Down/Left/Right; empty = detect from the touching wall
-function Spike:init(x, y, entity)
+--- `levelRect`: the LDtk level's world rect (x, y, width, height)
+function Spike:init(x, y, entity, levelRect)
     local fields = entity and entity.fields or {}
     local direction = ANGLES[fields.direction] and fields.direction or detectDirection(x, y)
     local angle = ANGLES[direction]
@@ -79,7 +104,7 @@ function Spike:init(x, y, entity)
     local imageY = y + PIVOT - (h / 2 + py)
 
     self:setZIndex(Z_INDEXES.Hazzard)
-    self:setImage(image)
+    self:setImage(clipToRoom(image, direction, imageX, imageY, levelRect))
     self:setCenter(0, 0)
     self:moveTo(imageX, imageY)
     self:add()

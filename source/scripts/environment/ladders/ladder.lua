@@ -41,15 +41,23 @@ end
 
 -- The ladder whose column contains x (with `margin` px of slack on each side) and that
 -- overlaps the vertical span bodyTop..feet. nil if there is none.
+-- Where several match, the column nearest x wins, then the highest ladder: a ladder that
+-- carries on into the room above is two ladders meeting at the edge, and picking the lower
+-- one there would stop the climb at its top. (pairs() visits them in no fixed order.)
 function Ladder.findAt(x, bodyTop, feet, margin)
     margin = margin or 0
+    local best, bestDistance = nil, nil
     for ladder in pairs(active) do
         if x >= ladder.left - margin and x <= ladder.left + ladder.width + margin
             and feet >= ladder.top and bodyTop < ladder.top + ladder.height then
-            return ladder
+            local distance = math.abs(x - ladder.centerX)
+            if not best or distance < bestDistance
+                or (distance == bestDistance and ladder.top < best.top) then
+                best, bestDistance = ladder, distance
+            end
         end
     end
-    return nil
+    return best
 end
 
 -- The top of a ladder that can hold up a body spanning left..right with its feet within
