@@ -7,6 +7,7 @@ local LANDING_GRACE_PIXELS <const> = 6
 -- player.y to the bottom edge of the collide rect (32x32 sprite, centred, rect 6,11,19,20)
 local FEET_OFFSET <const> = 15
 -- how far above the feet a wall's top can be and still be walked onto from a slope
+-- (half the hitbox width, plus this frame's horizontal movement: see isSlopeStep)
 local SLOPE_STEP <const> = 11
 -- how close (px) a solid's top must be to the feet for a side hit to count as a floor seam
 local SEAM_TOLERANCE <const> = 1
@@ -26,6 +27,7 @@ function PlayerCollision:init(player)
     self.stompGrace = 0
     self.onSlope = false
     self.feetBeforeMove = 0
+    self.xBeforeMove = 0
 end
 
 function PlayerCollision:getResponse(other)
@@ -80,7 +82,9 @@ function PlayerCollision:isSlopeStep(other)
     local _, spriteY = other:getBounds()
     local _, rectY = other:getCollideBounds()
     local top = spriteY + rectY
-    return top < self.feetBeforeMove and top >= self.feetBeforeMove - SLOPE_STEP
+    -- the hitbox's side also moves this far ahead of the feet during the move
+    local step = SLOPE_STEP + math.abs(self.player.xVelocity)
+    return top < self.feetBeforeMove and top >= self.feetBeforeMove - step
 end
 
 -- Walking along a floor made of separate sprites (e.g. level walls then breakable blocks),
@@ -111,6 +115,25 @@ function PlayerCollision:dropSeamSnags(collisions, length, wasGrounded)
     return kept, keptLength, snagged
 end
 
+-- Would standing with the feet at feetY push the player's head into a level wall? Only the
+-- row at the top of the hitbox is checked: the stair-step walls under a slope never reach it.
+function PlayerCollision:headBlockedAt(feetY)
+    local player = self.player
+    local left, top = player:getBounds()
+    local rx, ry, rw = player:getCollideBounds()
+    local headY = top + ry + (feetY - FEET_OFFSET - player.y)
+    -- inset sideways so a wall beside the player doesn't count
+    for _, other in ipairs(gfx.sprite.querySpritesInRect(left + rx + 1, headY, rw - 2, 1)) do
+        if other.isWall then
+            local _, wallY = other:getBounds()
+            local _, wallRectY, _, wallRectH = other:getCollideBounds()
+            -- a ceiling that only touches the head doesn't count
+            if wallY + wallRectY + wallRectH > headY + 0.01 then return true end
+        end
+    end
+    return false
+end
+
 -- Slope tiles have no wall sprite, so after moving, put the player's feet on the
 -- diagonal: lift them when they've sunk into a slope (walking uphill or landing) and
 -- pull them down when they were grounded and the slope drops away (walking downhill),
@@ -136,6 +159,16 @@ function PlayerCollision:snapToSlopes(wasGrounded)
     if gap < 0 then
         -- deeper than this means we came in from the side, not from above or along it
         if -gap > player.yVelocity + speedX + 2 then return end
+        -- the slope runs up under a low ceiling: stop there instead of wedging into it
+        if self:headBlockedAt(surface) then
+            player:moveTo(self.xBeforeMove, self.feetBeforeMove - FEET_OFFSET)
+            player.xVelocity = 0
+            player.yVelocity = 0
+            player.touchingWall = true
+            player.touchingGround = wasGrounded
+            self.onSlope = wasOnSlope
+            return
+        end
     elseif gap > 0 then
         if not wasGrounded or gap > speedX + 2 then return end
     end
@@ -156,6 +189,7 @@ function PlayerCollision:moveAndCollide()
     local player = self.player
     local wasGrounded = player.grounded
     self.feetBeforeMove = player.y + FEET_OFFSET
+    self.xBeforeMove = player.x
     local goalX = player.x + player.xVelocity
     local _, _, collisions, length = player:moveWithCollisions(goalX, player.y + player.yVelocity)
     local snagged

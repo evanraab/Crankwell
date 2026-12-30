@@ -80,13 +80,20 @@ local function surfaceIn(kind, px, left, top, size)
 end
 
 -- The y of the ground under px for feet at feetY: looks at the cell the feet are in and,
--- if that is empty, the cell below. Returns surfaceY and the cell kind, or nil.
+-- if that is empty, the cell below (or if it is solid, a slope right above it). Returns surfaceY and the cell kind, or nil.
 function Slopes.surfaceBelow(px, feetY)
     local kind, left, top, size = cellAt(px, feetY - 1)
     if not left then return nil end
     if not kind then
         kind, left, top, size = cellAt(px, top + size)
         if not kind then return nil end
+    elseif kind == "Solid" then
+        -- Walking uphill across a tile edge, the feet dip into the block under the next
+        -- slope tile before they're snapped up; the ground there is that slope, not the block.
+        local aboveKind, aboveLeft, aboveTop = cellAt(px, top - 1)
+        if SLOPE_KINDS[aboveKind] then
+            kind, left, top = aboveKind, aboveLeft, aboveTop
+        end
     end
     return surfaceIn(kind, px, left, top, size), kind
 end
