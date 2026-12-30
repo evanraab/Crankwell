@@ -14,7 +14,7 @@ local TABLE_PATH <const> = "images/hazzards/retractingSpikes/retracting-spikes"
 local FALLBACK_IMAGE_PATH <const> = "images/hazzards/spikes/spike"
 local FALLBACK_FRAMES <const> = 6
 
--- Matches Spike's hitbox when fully extended (relative to the 32x32 image).
+-- Hitbox when fully extended (relative to the 32x32 image).
 local COLLIDE_RECT <const> = { 5, 10, 12, 12 }
 
 local PHASE_DOWN <const> = 1

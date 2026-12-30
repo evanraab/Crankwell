@@ -4,10 +4,9 @@ local gfx <const> = playdate.graphics
 local spikeImage <const> = gfx.image.new("images/hazzards/spikes/spike")
 
 local TILE <const> = 20
--- The art is drawn from the tile's top-left, so this is the tile centre in image coords
-local PIVOT <const> = TILE / 2
--- Hitbox of an upright spike, relative to the tile's top-left
-local HITBOX <const> = { x = 5, y = 10, w = 12, h = 12 }
+local PIVOT <const> = TILE / 2 -- tile centre, which the art and hitbox turn about
+-- Hitbox of an upright spike, relative to the tile's top-left (the art fills the tile)
+local HITBOX <const> = { x = 4, y = 6, w = 12, h = 14 }
 
 -- Clockwise turn (degrees) from the upright art to point each way
 local ANGLES <const> = { Up = 0, Right = 90, Down = 180, Left = 270 }
@@ -35,42 +34,49 @@ local function imageFor(direction)
     return images[direction]
 end
 
--- The art hangs a few px past its tile (the base sinks into the ground), so a spike on a
--- room's edge would show in the neighbouring room. Returns the image with whatever falls
--- outside `room` (world rect) left blank; same size, so placement and hitbox don't change.
-local clippedImages = {}
-local function clipToRoom(image, direction, imageX, imageY, room)
-    local w, h = image:getSize()
-    local left = math.max(0, room.x - imageX)
-    local top = math.max(0, room.y - imageY)
-    local right = math.min(w, room.x + room.width - imageX)
-    local bottom = math.min(h, room.y + room.height - imageY)
-    if left == 0 and top == 0 and right == w and bottom == h then return image end
-
-    local key = table.concat({ direction, left, top, right, bottom }, ",")
-    if not clippedImages[key] then
-        local clipped = gfx.image.new(w, h)
-        gfx.pushContext(clipped)
-        gfx.setClipRect(left, top, right - left, bottom - top)
-        image:draw(0, 0)
-        gfx.popContext()
-        clippedImages[key] = clipped
+-- The LDtk level containing a world position. Remembers the last one found, since a level's
+-- spikes are all created together.
+local levelNames, lastLevel
+local function levelAt(x, y)
+    local function contains(name)
+        local r = LDtk.get_rect(name)
+        return x >= r.x and x < r.x + r.width and y >= r.y and y < r.y + r.height
     end
-    return clippedImages[key]
+    if lastLevel and contains(lastLevel) then return lastLevel end
+    levelNames = levelNames or LDtk.get_level_names()
+    for _, name in ipairs(levelNames) do
+        if contains(name) then
+            lastLevel = name
+            return name
+        end
+    end
+    return nil
 end
 
+-- True if the tile at a world position is tagged Solid. Reads the level data rather than the
+-- wall sprites, so it also works in a neighbouring room that hasn't been loaded yet.
 local function isWallAt(x, y)
-    for _, s in ipairs(gfx.sprite.querySpritesAtPoint(x, y)) do
-        if s.isWall then return true end
+    local level = levelAt(x, y)
+    if not level then return false end
+    local rect = LDtk.get_rect(level)
+    local col, row = (x - rect.x) // TILE, (y - rect.y) // TILE
+    for layerName, layer in pairs(LDtk.get_layers(level) or {}) do
+        local id = layer.tiles and layer.tiles[row * layer.tilemap_width + col + 1] or 0
+        if id > 0 then
+            local solidIDs = LDtk.get_tileIDs(level, "Solid", layerName)
+            if solidIDs and table.indexOfElement(solidIDs, id) then return true end
+        end
     end
     return false
 end
 
 -- Points away from whichever neighbouring tile is solid: floor first, then ceiling, then
--- walls. Needs the level's walls to exist already (GameScene adds tiles before entities).
+-- walls. The neighbour can be in the next room, for a spike on its room's edge. The bottom of
+-- the room always counts as floor, so spikes lining a pit there don't turn to its side walls.
 local function detectDirection(x, y)
     local cx, cy = x + PIVOT, y + PIVOT
-    if isWallAt(cx, cy + TILE) then return "Up" end
+    local onBottomRow = levelAt(cx, cy) ~= levelAt(cx, cy + TILE)
+    if onBottomRow or isWallAt(cx, cy + TILE) then return "Up" end
     if isWallAt(cx, cy - TILE) then return "Down" end
     if isWallAt(cx - TILE, cy) then return "Right" end
     if isWallAt(cx + TILE, cy) then return "Left" end
@@ -88,32 +94,23 @@ Spike.instantKill = true
 
 --- LDtk fields (optional):
 ---   direction  SpikeDirection   Up/Down/Left/Right; empty = detect from the touching wall
---- `levelRect`: the LDtk level's world rect (x, y, width, height)
-function Spike:init(x, y, entity, levelRect)
+function Spike:init(x, y, entity)
     local fields = entity and entity.fields or {}
     local direction = ANGLES[fields.direction] and fields.direction or detectDirection(x, y)
     local angle = ANGLES[direction]
     self.direction = direction
 
-    local image = imageFor(direction)
-    local w, h = image:getSize()
-
-    -- The image turns about its own centre; place it so the tile centre stays put
-    local px, py = rotate(PIVOT - w / 2, PIVOT - h / 2, angle)
-    local imageX = x + PIVOT - (w / 2 + px)
-    local imageY = y + PIVOT - (h / 2 + py)
-
     self:setZIndex(Z_INDEXES.Hazzard)
-    self:setImage(clipToRoom(image, direction, imageX, imageY, levelRect))
+    self:setImage(imageFor(direction))
     self:setCenter(0, 0)
-    self:moveTo(imageX, imageY)
+    self:moveTo(x, y)
     self:add()
 
-    -- Turn the hitbox about the tile centre too, then make it relative to the image
+    -- Turn the hitbox about the tile centre along with the art
     local ax, ay = rotate(HITBOX.x - PIVOT, HITBOX.y - PIVOT, angle)
     local bx, by = rotate(HITBOX.x + HITBOX.w - PIVOT, HITBOX.y + HITBOX.h - PIVOT, angle)
-    local left = math.min(ax, bx) + PIVOT + x - imageX
-    local top = math.min(ay, by) + PIVOT + y - imageY
+    local left = math.min(ax, bx) + PIVOT
+    local top = math.min(ay, by) + PIVOT
     self:setTag(TAGS.Hazzard)
     self:setCollideRect(left, top, math.abs(bx - ax), math.abs(by - ay))
 end
