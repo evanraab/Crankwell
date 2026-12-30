@@ -79,7 +79,6 @@ end
 
 function Checkpoint:activate()
     self.active = true
-    self:setPromptVisible(false)
     local w, h = self:getSize()
     self:setImage(self:makeImage(w, h, true))
     self:playSaveEffect()
@@ -118,7 +117,8 @@ function Checkpoint:deactivate()
     self:setImage(self:makeImage(w, h, false))
 end
 
--- Saving is deliberate: stand at the checkpoint and press Down on the D-pad
+-- Saving is deliberate: stand at the checkpoint and press Down on the D-pad.
+-- Works on the active checkpoint too, to refill hearts.
 function Checkpoint:update()
     local player
     for _, s in ipairs(self:overlappingSprites()) do
@@ -128,7 +128,7 @@ function Checkpoint:update()
         end
     end
 
-    self:setPromptVisible(player ~= nil and not self.active)
+    self:setPromptVisible(player ~= nil)
 
     if player and playdate.buttonJustPressed(playdate.kButtonDown) then
         if Checkpoint.onActivated then

@@ -489,9 +489,14 @@ function GameScene:setActiveLevel(level_name, loadNow)
     end
 end
 
+-- Saving also refills the player's hearts. Saving again at the current checkpoint is allowed.
 function GameScene:setCheckpoint(cp)
+    self.player:heal(self.player.health.max)
     local old = self.checkpoint
-    if old and old.sprite == cp then return end
+    if old and old.sprite == cp then
+        cp:playSaveEffect() -- already the respawn point, so just show that it saved
+        return
+    end
     if old and old.sprite then
         old.sprite:deactivate() -- harmless if its level has since unloaded
     end
