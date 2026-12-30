@@ -7,8 +7,8 @@ local RUN_DECEL = 0.4    -- per frame; used when no input or reversing
 local RUN_REDUCE = 0.32   -- decel when above max speed with input in the same direction
 local AIR_MULT = 0.65
 -- Slopes are 45 degrees and xVelocity is only the horizontal part of the move, so full run
--- speed downhill covers ~1.41x the distance. 0.71 (1/sqrt 2) matches flat-ground speed.
-local DOWNHILL_SPEED_MULT = 0.71
+-- speed on one covers ~1.41x the distance. 0.71 (1/sqrt 2) matches flat-ground speed.
+local SLOPE_SPEED_MULT = 0.71
 
 local FLUTTER_ACCEL = 0.15
 local FLUTTER_DRAG = 0.4
@@ -107,8 +107,8 @@ function PlayerMovement:handleGroundInput(player)
     end
 
     local maxSpeed = self.maxSpeed
-    if dir ~= 0 and player.roll:slopeRiseDir(player) == -dir then
-        maxSpeed *= DOWNHILL_SPEED_MULT
+    if player.collision.onSlope then
+        maxSpeed *= SLOPE_SPEED_MULT
     end
     self:applyHorizontal(player, dir, 1, maxSpeed)
 
