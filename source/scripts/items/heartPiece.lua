@@ -10,7 +10,7 @@
 HeartPiece = {}
 class("HeartPiece").extends(Collectible)
 
-local BOTTOM_PADDING <const> = 4 -- same 20x20 art as the heart: drawing ends at row 15
+local BOTTOM_PADDING <const> = -10
 
 function HeartPiece:init(x, y, entity)
     HeartPiece.super.init(self, x, y, entity, "images/items/hearts/heart-piece")

@@ -20874,6 +20874,22 @@
 							],
 							"__worldX": 360,
 							"__worldY": 100
+						},
+						{
+							"__identifier": "HeartPiece",
+							"__grid": [15,5],
+							"__pivot": [0,0],
+							"__tags": ["Pickup"],
+							"__tile": null,
+							"__smartColor": "#B55088",
+							"iid": "70dea7e0-e4f0-11f1-97ea-0bc1a1c02e49",
+							"width": 20,
+							"height": 20,
+							"defUid": 360,
+							"px": [300,100],
+							"fieldInstances": [],
+							"__worldX": 500,
+							"__worldY": -220
 						}
 					]
 				},
