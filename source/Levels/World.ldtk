@@ -20865,7 +20865,7 @@
 							"px": [160,420],
 							"fieldInstances": [
 								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1.5, "__tile": null, "defUid": 44, "realEditorValues": [] },
-								{ "__identifier": "maxDistance", "__type": "Float", "__value": 0, "__tile": null, "defUid": 73, "realEditorValues": [] },
+								{ "__identifier": "maxDistance", "__type": "Float", "__value": 6, "__tile": null, "defUid": 73, "realEditorValues": [{ "id": "V_Float", "params": [6] }] },
 								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] },
 								{ "__identifier": "hidden", "__type": "Bool", "__value": false, "__tile": null, "defUid": 361, "realEditorValues": [] },
 								{ "__identifier": "triggerId", "__type": "String", "__value": null, "__tile": null, "defUid": 362, "realEditorValues": [] },

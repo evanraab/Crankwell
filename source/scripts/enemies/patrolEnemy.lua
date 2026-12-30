@@ -15,6 +15,10 @@ local SLOPE_SPEED_MULT <const> = 0.71
 -- extra px of slack when matching the feet to a slope's surface
 local SLOPE_TOLERANCE <const> = 2
 
+-- How far (px) a slope lifts the enemy so its uphill foot doesn't sink into it. Higher sinks
+-- less but leaves more of a gap under the downhill foot. Keep it below half the hitbox width.
+PatrolEnemy.SLOPE_LIFT = 8
+
 PatrolEnemy.DEBUG = false
 local debugProbes = {}
 
@@ -53,9 +57,9 @@ end
 
 -- Slopes (see scripts/environment/slopes.lua) -------------------------------------------
 -- Slope tiles have no wall sprite, only the stair-stepped blocks under them do. The enemy
--- stands on a slope with the bottom centre of its hitbox, so the uphill bottom corner is
--- inside those blocks: isSlopeStep lets it through them and snapToSlope puts the feet on
--- the diagonal. Same approach as PlayerCollision.
+-- stands SLOPE_LIFT above the diagonal, measured at the bottom centre of its hitbox, so the
+-- uphill bottom corner is inside those blocks: isSlopeStep lets it through them and
+-- snapToSlope sets the height. Same approach as PlayerCollision, plus the lift.
 
 -- True for a level wall whose top is only just above the feet while walking on a slope.
 -- Taller walls still block.
@@ -94,6 +98,25 @@ function PatrolEnemy:moveAndCollide(prevX, prevY)
     return hitWall or hitCeiling
 end
 
+-- The height to stand at for feet at feetX, feetY: the highest ground under the centre and
+-- SLOPE_LIFT px to either side. On a slope that is SLOPE_LIFT above the diagonal, and it
+-- eases in and out at the slope's ends. Returns the y and whether it's a slope, or nil.
+function PatrolEnemy:standingSurface(feetX, feetY)
+    local center, kind = Slopes.surfaceBelow(feetX, feetY)
+    if not center then return nil end
+    local best, onSlope = center, Slopes.isSlope(kind)
+    local lift = PatrolEnemy.SLOPE_LIFT
+    for side = -1, 1, 2 do
+        local surface, sideKind = Slopes.surfaceBelow(feetX + side * lift, feetY)
+        -- higher than a 45 degree rise is a wall, not ground
+        if surface and surface < best and center - surface <= lift + 0.5 then
+            best = surface
+            onSlope = onSlope or Slopes.isSlope(sideKind)
+        end
+    end
+    return best, onSlope
+end
+
 -- After a move, puts the feet on the slope under them: up when they sank into it (walking
 -- uphill, landing), down when it drops away (walking downhill). Solid cells count only right
 -- after being on a slope, to finish the step onto the flat ground at either end.
@@ -102,9 +125,8 @@ function PatrolEnemy:snapToSlope(prevX, prevY, wasGrounded, wasOnSlope)
     self.onSlope = false
 
     local feetX, feetY, halfWidth = self:getFeet()
-    local surface, kind = Slopes.surfaceBelow(feetX, feetY)
+    local surface, onSlopeCell = self:standingSurface(feetX, feetY)
     if not surface then return false end
-    local onSlopeCell = Slopes.isSlope(kind)
     if not (onSlopeCell or wasOnSlope) then return false end
 
     local gap = surface - feetY -- > 0: ground is below the feet, < 0: feet are inside it
@@ -154,14 +176,15 @@ end
 
 -- Is there a slope at probeX (or, when leaving a slope, the flat ground at its end) that the
 -- enemy can walk onto? The leading foot is half a hitbox ahead of the centre, so at 45
--- degrees the ground there can be that much lower than the feet.
+-- degrees the ground there can be that much, plus the slope lift, lower than the feet.
 function PatrolEnemy:isSlopeAhead(probeX)
     local _, feetY, halfWidth = self:getFeet()
-    local surface, kind = Slopes.surfaceBelow(probeX, feetY)
+    -- surfaceBelow only looks one cell down, so start from where the feet are without the lift
+    local surface, kind = Slopes.surfaceBelow(probeX, feetY + PatrolEnemy.SLOPE_LIFT)
     if not surface then return false end
     local drop = math.abs(surface - feetY)
     if self.onSlope or Slopes.isSlope(kind) then
-        return drop <= halfWidth + SLOPE_TOLERANCE + 1
+        return drop <= halfWidth + PatrolEnemy.SLOPE_LIFT + SLOPE_TOLERANCE + 1
     end
     -- the seam between a block and a slope: a probe exactly on the block's edge misses its sprite
     return drop < 1
