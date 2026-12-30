@@ -238,6 +238,9 @@ function Enemy:clampToRoom(goalX, goalY)
     return x, y, (x ~= goalX) or (y ~= goalY)
 end
 
+-- True for a wall this enemy is walking over on a slope (see PatrolEnemy); never by default
+function Enemy:isSlopeStep(other) return false end
+
 -- Moves the sprite, resolves collisions, returns true if a wall was hit
 function Enemy:moveAndCollide(prevX, prevY)
     local goalX, goalY, hitBorder = self:clampToRoom(prevX + self.xVelocity, prevY + self.yVelocity)
@@ -249,7 +252,8 @@ function Enemy:moveAndCollide(prevX, prevY)
         local collision = collisions[i]
         local tag = collision.other:getTag()
         -- own bullets (ProjectileEnemy) are overlaps, not walls to turn around at
-        if tag ~= TAGS.Player and tag ~= TAGS.Pickup and collision.other.owner ~= self then
+        if tag ~= TAGS.Player and tag ~= TAGS.Pickup and collision.other.owner ~= self
+        and not self:isSlopeStep(collision.other) then
             if collision.normal.y ~= 0 and self.affectedByGravity then
                 self.fallSpeed = 0
                 self.yVelocity = 0

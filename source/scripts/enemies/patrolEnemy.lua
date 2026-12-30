@@ -9,6 +9,12 @@ PatrolEnemy.PATROL_ENEMY_SHEET = "images/enemies/enemy-table-16-16"
 
 PatrolEnemy.TURN_PAUSE_FRAMES = 20
 
+-- Slopes are 45 degrees and xVelocity is only the horizontal part of the move, so slow it
+-- down to keep the speed along the slope the same as on flat ground (same as the player)
+local SLOPE_SPEED_MULT <const> = 0.71
+-- extra px of slack when matching the feet to a slope's surface
+local SLOPE_TOLERANCE <const> = 2
+
 PatrolEnemy.DEBUG = false
 local debugProbes = {}
 
@@ -21,6 +27,9 @@ function PatrolEnemy:init(x, y, entity, sheetPath)
 
     -- optional pause
     self.turnPause = (entity.fields and entity.fields.turnPause) or PatrolEnemy.TURN_PAUSE_FRAMES
+
+    self.onSlope = false
+    self.feetBeforeMove = 0
 end
 
 function PatrolEnemy:update()
@@ -33,6 +42,129 @@ function PatrolEnemy:update()
     if not self.isLedgeEnemy then
         self:patrol(prevX, prevY)
     end
+end
+
+-- World position of the feet (bottom centre of the collide rect), plus half the rect's width
+function PatrolEnemy:getFeet()
+    local x, y = self:getPosition()
+    local cx, cy, cw, ch = self:getCollideRect():unpack()
+    return x + cx + cw / 2, y + cy + ch, cw / 2
+end
+
+-- Slopes (see scripts/environment/slopes.lua) -------------------------------------------
+-- Slope tiles have no wall sprite, only the stair-stepped blocks under them do. The enemy
+-- stands on a slope with the bottom centre of its hitbox, so the uphill bottom corner is
+-- inside those blocks: isSlopeStep lets it through them and snapToSlope puts the feet on
+-- the diagonal. Same approach as PlayerCollision.
+
+-- True for a level wall whose top is only just above the feet while walking on a slope.
+-- Taller walls still block.
+function PatrolEnemy:isSlopeStep(other)
+    if not (self.onSlope and other.isWall) then return false end
+    local _, spriteY = other:getBounds()
+    local _, rectY = other:getCollideBounds()
+    local top = spriteY + rectY
+    local _, _, halfWidth = self:getFeet()
+    local step = halfWidth + math.abs(self.xVelocity) + 1
+    return top < self.feetBeforeMove and top >= self.feetBeforeMove - step
+end
+
+function PatrolEnemy:collisionResponse(other)
+    if self:isSlopeStep(other) then
+        return gfx.sprite.kCollisionTypeOverlap
+    end
+    return PatrolEnemy.super.collisionResponse(self, other)
+end
+
+function PatrolEnemy:moveAndCollide(prevX, prevY)
+    if not self.affectedByGravity then
+        return PatrolEnemy.super.moveAndCollide(self, prevX, prevY)
+    end
+
+    local wasGrounded, wasOnSlope = self.onGround, self.onSlope
+    local _, feetY = self:getFeet()
+    self.feetBeforeMove = feetY
+
+    local fullSpeed = self.xVelocity
+    if wasOnSlope then self.xVelocity = fullSpeed * SLOPE_SPEED_MULT end
+    local hitWall = PatrolEnemy.super.moveAndCollide(self, prevX, prevY)
+    self.xVelocity = fullSpeed
+
+    local hitCeiling = self:snapToSlope(prevX, prevY, wasGrounded, wasOnSlope)
+    return hitWall or hitCeiling
+end
+
+-- After a move, puts the feet on the slope under them: up when they sank into it (walking
+-- uphill, landing), down when it drops away (walking downhill). Solid cells count only right
+-- after being on a slope, to finish the step onto the flat ground at either end.
+-- Returns true if a low ceiling is in the way, which counts as a wall.
+function PatrolEnemy:snapToSlope(prevX, prevY, wasGrounded, wasOnSlope)
+    self.onSlope = false
+
+    local feetX, feetY, halfWidth = self:getFeet()
+    local surface, kind = Slopes.surfaceBelow(feetX, feetY)
+    if not surface then return false end
+    local onSlopeCell = Slopes.isSlope(kind)
+    if not (onSlopeCell or wasOnSlope) then return false end
+
+    local gap = surface - feetY -- > 0: ground is below the feet, < 0: feet are inside it
+    local reach = math.abs(self.xVelocity) + SLOPE_TOLERANCE
+    if gap < 0 then
+        -- deeper than this means it came in from the side, not from above or along the slope
+        if -gap > reach + math.abs(feetY - self.feetBeforeMove) then return false end
+        if self:isHeadBlocked(gap) then
+            self:moveTo(prevX, prevY)
+            self.fallSpeed = 0
+            self.yVelocity = 0
+            self.onGround = wasGrounded
+            self.onSlope = wasOnSlope
+            return true
+        end
+    elseif onSlopeCell and self.onGround then
+        -- landed with a corner on one of the blocks under the slope: settle onto the slope
+        if gap > halfWidth + SLOPE_TOLERANCE then return false end
+    elseif not wasGrounded or gap > reach then
+        return false
+    end
+
+    self:moveBy(0, gap)
+    self.fallSpeed = 0
+    self.yVelocity = 0
+    self.onGround = true
+    self.onSlope = onSlopeCell
+    return false
+end
+
+-- Would moving by dy (up) push the head into a level wall?
+function PatrolEnemy:isHeadBlocked(dy)
+    local x, y = self:getPosition()
+    local cx, cy, cw = self:getCollideRect():unpack()
+    local headY = y + cy + dy
+    -- inset sideways so a wall beside the enemy doesn't count
+    for _, other in ipairs(gfx.sprite.querySpritesInRect(x + cx + 1, headY, cw - 2, 1)) do
+        if other.isWall then
+            local _, wallY = other:getBounds()
+            local _, rectY, _, rectH = other:getCollideBounds()
+            -- a ceiling that only touches the head doesn't count
+            if wallY + rectY + rectH > headY + 0.01 then return true end
+        end
+    end
+    return false
+end
+
+-- Is there a slope at probeX (or, when leaving a slope, the flat ground at its end) that the
+-- enemy can walk onto? The leading foot is half a hitbox ahead of the centre, so at 45
+-- degrees the ground there can be that much lower than the feet.
+function PatrolEnemy:isSlopeAhead(probeX)
+    local _, feetY, halfWidth = self:getFeet()
+    local surface, kind = Slopes.surfaceBelow(probeX, feetY)
+    if not surface then return false end
+    local drop = math.abs(surface - feetY)
+    if self.onSlope or Slopes.isSlope(kind) then
+        return drop <= halfWidth + SLOPE_TOLERANCE + 1
+    end
+    -- the seam between a block and a slope: a probe exactly on the block's edge misses its sprite
+    return drop < 1
 end
 
 -- Returns true if there is solid ground just ahead of the leading foot
@@ -53,6 +185,7 @@ function PatrolEnemy:isGroundAhead()
             break
         end
     end
+    found = found or self:isSlopeAhead(probeX)
 
     if PatrolEnemy.DEBUG then
         debugProbes[#debugProbes + 1] = { x = probeX, y = probeY, found = found }
@@ -76,10 +209,11 @@ function PatrolEnemy:isHazardAhead()
         local other = sprites[i]
         if other:getTag() == TAGS.Hazzard then
             -- sprite bounds can be bigger than the hitbox; test the real hitbox
-            local bounds = other:getCollideBounds()
-            local bx, by, bw, bh
-            if bounds then bx, by, bw, bh = bounds:unpack() end
-            if bw and probeX >= bx and probeX <= bx + bw and probeY >= by and probeY <= by + bh then
+            -- (getCollideBounds is relative to the sprite, so convert to world coordinates)
+            local spriteX, spriteY = other:getBounds()
+            local bx, by, bw, bh = other:getCollideBounds()
+            bx, by = spriteX + bx, spriteY + by
+            if probeX >= bx and probeX <= bx + bw and probeY >= by and probeY <= by + bh then
                 return true
             end
         end

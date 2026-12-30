@@ -20834,6 +20834,46 @@
 							],
 							"__worldX": 560,
 							"__worldY": 40
+						},
+						{
+							"__identifier": "DebugStart",
+							"__grid": [25,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF00FF",
+							"iid": "b9680120-e4f0-11f1-9fd9-875243c66e06",
+							"width": 20,
+							"height": 20,
+							"defUid": 256,
+							"px": [500,40],
+							"fieldInstances": [],
+							"__worldX": 700,
+							"__worldY": -280
+						},
+						{
+							"__identifier": "PatrolEnemy",
+							"__grid": [8,21],
+							"__pivot": [0,0],
+							"__tags": ["Enemy"],
+							"__tile": null,
+							"__smartColor": "#FF0044",
+							"iid": "46445a90-e4f0-11f1-a5bf-cdb94874d240",
+							"width": 20,
+							"height": 20,
+							"defUid": 43,
+							"px": [160,420],
+							"fieldInstances": [
+								{ "__identifier": "xVelocity", "__type": "Float", "__value": 1.5, "__tile": null, "defUid": 44, "realEditorValues": [] },
+								{ "__identifier": "maxDistance", "__type": "Float", "__value": 0, "__tile": null, "defUid": 73, "realEditorValues": [] },
+								{ "__identifier": "isLedgeEnemy", "__type": "Bool", "__value": false, "__tile": null, "defUid": 107, "realEditorValues": [] },
+								{ "__identifier": "hidden", "__type": "Bool", "__value": false, "__tile": null, "defUid": 361, "realEditorValues": [] },
+								{ "__identifier": "triggerId", "__type": "String", "__value": null, "__tile": null, "defUid": 362, "realEditorValues": [] },
+								{ "__identifier": "revealStyle", "__type": "String", "__value": "rise", "__tile": null, "defUid": 363, "realEditorValues": [] },
+								{ "__identifier": "revealDistance", "__type": "Float", "__value": null, "__tile": null, "defUid": 364, "realEditorValues": [] }
+							],
+							"__worldX": 360,
+							"__worldY": 100
 						}
 					]
 				},
@@ -29447,22 +29487,6 @@
 							],
 							"__worldX": 1160,
 							"__worldY": 560
-						},
-						{
-							"__identifier": "DebugStart",
-							"__grid": [13,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF00FF",
-							"iid": "b9680120-e4f0-11f1-9fd9-875243c66e06",
-							"width": 20,
-							"height": 20,
-							"defUid": 256,
-							"px": [260,200],
-							"fieldInstances": [],
-							"__worldX": 1400,
-							"__worldY": 600
 						}
 					]
 				},
