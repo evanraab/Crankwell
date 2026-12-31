@@ -17154,6 +17154,22 @@
 							],
 							"__worldX": 4400,
 							"__worldY": 2600
+						},
+						{
+							"__identifier": "Checkpoint",
+							"__grid": [10,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FEAE34",
+							"iid": "92fda0c0-e4f0-11f1-8127-b5964e7ad962",
+							"width": 20,
+							"height": 20,
+							"defUid": 129,
+							"px": [200,440],
+							"fieldInstances": [],
+							"__worldX": 4540,
+							"__worldY": 2760
 						}
 					]
 				},
