@@ -1,6 +1,10 @@
 local pd <const> = playdate
 local gfx <const> = pd.graphics
 
+-- item images
+local heartImage <const> = gfx.image.new("images/items/hearts/player-heart")
+
+
 --- @class Shop : playdate.graphics.sprite
 --- @overload fun(...): Shop
 Shop = {}
