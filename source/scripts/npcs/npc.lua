@@ -27,11 +27,16 @@ NpcTypes = {
     },
     badBunny = {
         image = "images/characters/badBunny/bad-bunny",
-        collideRect = { 18, 4, 30, 60 }, -- the 64x64 image has empty space around the bunny
+        collideRect = { 18, 4, 30, 60 },
         -- once he has made the deal, a player carrying the key gets the "you got it" talk
         dialogueWhenHas = { item = "key_DoorKey", dialogueId = "badBunnyKeyReturn", from = "badBunnyAfterDeal" },
         dialogueId = "badBunnyIntro",
     },
+    shopNPC = {
+        image = "images/characters/badBunny/bad-bunny",
+        collideRect = { 18, 4, 30, 60 },
+        
+    }
 }
 
 local GRAVITY <const> = 0.6
